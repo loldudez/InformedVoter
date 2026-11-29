@@ -103,6 +103,28 @@ export function mainCandidates(pres, min = 2) {
     .map((a) => ({ ...candById(pres, a.id), avg: a }));
 }
 
+// A declared candidate's place in the first-round average, 1 for the highest; equal
+// averages (as published, to a tenth) share a place. null when no poll tested them.
+export function rankOf(pres, id) {
+  const list = pres?.r1.average.candidates || [];
+  const me = list.find((a) => a.id === id);
+  return me ? 1 + list.filter((a) => a.avg > me.avg).length : null;
+}
+
+// "3e position" / "3rd": a place, so the French agrees with "position", never with the
+// person (the data has no gender).
+export function place(n) {
+  const en = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+  return L(n === 1 ? '1re position' : `${n}e position`, `${n}${en}`);
+}
+
+// Second-round match-ups ranked by vote share: the closest first (the trailing
+// candidate's average share, highest first), then the most polled.
+export function rankDuels(duels) {
+  const low = (d) => Math.min(d.average.a, d.average.b);
+  return [...duels].sort((x, y) => (low(y) - low(x)) || (y.average.polls - x.average.polls));
+}
+
 // The ids of the declared candidates.
 export const runningIds = (pres) => new Set((pres?.candidates || []).filter((c) => c.declared).map((c) => c.id));
 

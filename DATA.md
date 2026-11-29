@@ -791,6 +791,7 @@ one, and a France failure never triggers the U.S. restore.
 |---|---|---|
 | 2027 presidential dates and declared candidates | French Wikipedia, "Élection présidentielle française de 2027" (infobox and the "Candidats déclarés" tables), cross-checked against franceinfo's tracker of declared candidates and the hand check in `candidats_2027.py` | `update_presidentielle.py`, daily |
 | First- and second-round polls | French Wikipedia, "Liste de sondages sur l'élection présidentielle française de 2027", each row linked to its notice at the Commission des sondages (or matched to one in the Commission's list of notices) | same |
+| Election news (`#/fr/actualites`) | The RSS feeds of franceinfo (its presidential-election feed whole, its elections and politics feeds filtered), France 24, RFI, LCP and Public Sénat | `update_news.py` → `data/fr/actualites.json`, every hour (its own scheduled task) and every refresh; see "News" below |
 | Candidates' and leaders' photos | Wikidata (P18) and Commons, with author and license | `frwiki.photos` (`scripts/lib/wikiphotos.py`), cached a day |
 | Parties: leader, position, ideology, seats, site | Each party's French Wikipedia infobox, "current" part only | `partis.py`, daily |
 | Who sits in Parliament: deputies and senators with their group, party, constituency and seat; the chambers' presidents; the government | The Assemblée nationale's open data (AMO10) and the Sénat's (`senateurs.json`, `ODSEN_GENERAL.csv`), Licence Ouverte; French Wikipedia's tables of each chamber's groups (presidents, declared positions); Wikidata (President P35, Prime Minister P6, chamber presidents P488) | `parlement.py`, daily |
@@ -799,13 +800,13 @@ one, and a France failure never triggers the U.S. restore.
 | Largest cities | geo.api.gouv.fr (INSEE populations), five per region, two overseas | same |
 | Address to commune | Géoplateforme geocoder (IGN), in the browser, after consent | `js/fr/geocode.js` |
 | Candidates' positions on the 144 questions | Programs, campaign sites, party documents, speeches, interviews and press reports, read by hand | `positions_2027.py` (no network), every run |
-| "Les grands enjeux": economy, inflation, immigration, crime, wealth gap, education, salaries | Eurostat (JSON-stat API), the OECD (SDMX API), the World Bank (API, with the UN's migrant estimates and UNODC's homicide rates), the U.S. BLS (public API), the Interior Ministry's crime statistics (SSMSI, on data.gouv.fr); INSEE's, the ONS's and PISA's published figures typed in `enjeux_sources.py` | `enjeux.py` → `data/fr/enjeux.json`, daily; see "Les grands enjeux" below |
+| "Les grands enjeux": economy, inflation, immigration, crime, wealth gap, education, salaries | Eurostat (JSON-stat API, monthly asylum applications included), the OECD (SDMX API), the World Bank (API, with the UN's migrant estimates and UNODC's homicide rates), the U.S. BLS (public API), INSEE's macroeconomic database (BDM, SDMX: monthly consumer prices), the Interior Ministry's crime statistics (SSMSI, on data.gouv.fr: yearly by region, monthly for France); INSEE's, the ONS's and PISA's published figures typed in `enjeux_sources.py` | `enjeux.py` → `data/fr/enjeux.json`, daily; see "Les grands enjeux" below |
 
 **Who is running.** Only declared candidates are listed, averaged and compared; people
-polls test without a candidacy (Hollande, Villepin, Bardella) keep their values in the
-poll tables' line-ups and nowhere else. Wikipedia's "Candidats déclarés" table is the daily aggregator, cross-checked every day
+polls test without a candidacy (Hollande, Bardella) keep their values in the poll
+tables' line-ups and nowhere else. Wikipedia's "Candidats déclarés" table is the daily aggregator, cross-checked every day
 against franceinfo's tracker of declared candidates; `scripts/fr/candidats_2027.py`
-records the check made person by person on Nov. 2, 2026: each candidate with the
+records the check made person by person (on Nov. 2, 2026, and again on Nov. 28): each candidate with the
 article that reports their own announcement, and the people polls test or trackers list
 who aren't running, with the reason and its source. Someone checked as declared stays
 declared unless franceinfo marks them withdrawn or neither tracker lists them any more;
@@ -816,8 +817,15 @@ eight people: franceinfo left out Zemmour and Bertrand (both announced) and list
 Lassalle (whose statement was conditional on a fundraiser); Wikipedia still listed
 Cazeneuve (who said on Oct. 21 that he would help Glucksmann win) and left out Branco, Legendre, Billetdoux,
 Collovati and Rohou. That gave 35 declared candidates of the 47 people listed or tested.
-Positions of people who aren't running (Villepin, Cazeneuve, Bardella) stay on their own
-pages for reference and count nowhere else.
+The Nov. 28 check found Teddy Riner (Nov. 9, franceinfo) and Dominique de Villepin
+(Nov. 20, LCP) declared and François Ruffin withdrawn (Nov. 21, Ouest-France; franceinfo
+marks him "Retiré"). franceinfo's tracker (updated Nov. 25) now lists Zemmour and adds
+Joël Chevé (La France adulte) and Serge Tinland, whom Wikipedia doesn't list, so they were
+checked in by hand like Branco and the others; Wikipedia's table dropped Egger and
+Mikolajczak with no withdrawal reported, and franceinfo still lists both, so they stay.
+That gives 38 declared candidates of the 50 people listed or tested. Positions of people
+who aren't running (Ruffin, Cazeneuve, Bardella) stay on their own pages for reference
+and count nowhere else.
 
 **Polls.** A row counts only with its notice at the Commission des sondages. Wikipedia
 links most rows to it; a row linked to the pollster's own page instead gets the one
@@ -832,7 +840,45 @@ before the latest poll, and shows the lowest-to-highest range beside it. "<1" co
 0.5, and a value cell that names someone else ("6,5 / Hollande (PS)") goes to that
 person. Second-round match-ups need two declared candidates and are averaged the same
 way; one not polled in 60 days is shown as stale. There are no win probabilities. Polls
-refresh every day (44 first-round polls and 7 match-ups on Nov. 2).
+refresh every day (44 first-round polls and 7 match-ups on Nov. 2; 55 and 7 on Nov. 28,
+11 of the 55 in the window from Oct. 29 to Nov. 26).
+
+**Ranking** (owner's request, Nov. 28: "re-rank candidates by percentage of vote ... for
+the first round and second round"). The first-round average lists the declared candidates
+from the highest share down, each with their place ("3e position sur 17": `rankOf` and
+`place` in `js/fr/data.js`; equal averages, to the tenth, share a place), on the
+presidential page, the home page and each candidate's page; the presidential page names
+the declared candidates no poll in the window tested under the chart, in alphabetical
+order (21 on Nov. 28). The second-round match-ups run from the closest down (the trailing
+candidate's average share, highest first, then the most polled: `rankDuels`), and each
+card puts whoever leads on top (`duelSides`).
+
+**News** (`#/fr/actualites`, "L'actualité de l'élection" in the France menu; owner's
+request, Nov. 28: "major news regarding the election ... from nonbiased sources to be
+updated every hour"). `scripts/fr/update_news.py` reads the RSS feeds of the public
+broadcasters, franceinfo (France Télévisions and Radio France), France 24 and RFI (France
+Médias Monde), which the law of Sept. 30, 1986 on freedom of communication binds to
+honest, independent and pluralistic news, and of the parliamentary channels, LCP and
+Public Sénat. No commercial outlet is read, so no owner's choice of stories comes in, and
+the page says that no outlet is neutral in everything. Every story of franceinfo's
+presidential-election feed counts; from the other feeds, a story counts when it is about
+the presidential election ("présidentielle", polls, sponsorships, either round; another
+country's presidential election doesn't count) or names a declared candidate beside a
+campaign word. Each keeps its headline, the outlet's own summary cut to 220 characters,
+its link and date, the declared candidates it names and its topics, found from keywords
+(polls, investigations and courts, sponsorships, candidacies, endorsements and alliances,
+debates and interviews, programs; the first match is its topic, "campagne" when none
+matches). Stories stay 14 days, at most 200, with the previous file's merged in; a run
+where no feed answers keeps the old file. The page filters by topic, candidate and outlet
+and shows headlines and summaries as published, in French (`lang="fr"`). The feeds send
+no CORS headers, so browsers read the snapshot, again after ten minutes on the site. The
+scheduled task "\InformedVoter\Informed Voter news (France)" runs the script every hour at
+:05 and publishes the file alone (`publish.py news`); the cloud workflow
+`.github/workflows/news-fr.yml` runs at :20 and, on its schedule, only when the live file
+is over 100 minutes old. The full refresh runs it too. `data/fr/actualites.json` has
+`updated`, `maxAgeDays`, `feeds` (`name`, `url`, `items`: stories read from it) and `items`
+(`title`, `link`, `source`, `published`, `summary`, `topic`, `topics`, `candidates`); 96
+stories from all seven feeds on Nov. 28.
 
 **Parliament** (`#/fr/parlement`, and `#/congress` for the U.S.). Each chamber is a
 half-circle of seats (`js/components/hemicycle.js`) filled left to right by group: in the
@@ -869,14 +915,15 @@ numbered as given; the English is a labelled translation.
 `scripts/fr/positions_2027.py` holds every position by hand and writes
 `data/fr/positions.json`: for each candidate id, question id → `{stance, source, quote}`.
 Stances run from +2 (très favorable / tout à fait d'accord) to -2, as the visitor's
-answers do. As of Nov. 2, 2026 it covers 27 of the 35 declared candidates, 851
-positions (902 with Villepin, Cazeneuve and Bardella, kept for reference), from 3
-(Mikolajczak, until Équinoxe's program on Nov. 4) and 4 (Egger) to 80 (Tondelier). Eight
-declared candidates have no program or usable statement yet (Platret, Durif, Lalanne,
-Mathieu, Mlekuz, Billetdoux, Collovati, Rohou). Each source records the day it was read
-and its quotes checked (`accessed`: Oct. 28, or Nov. 2 for the candidates in `LATER` and
-sources wrapped in `later()`); a candidate page shows its latest, and the About page the
-latest across declared candidates.
+answers do. As of Nov. 28, 2026 it covers 28 of the 38 declared candidates, 921
+positions (989 with Ruffin, who withdrew on Nov. 21, Cazeneuve and Bardella, kept for
+reference), from 3 (Mikolajczak) and 4 (Egger) to 80 (Tondelier). Ten declared candidates
+have no program or usable statement yet (Platret, Durif, Lalanne, Mathieu, Mlekuz,
+Billetdoux, Collovati, Rohou, Chevé, Tinland). Each source records the day it was read
+and its quotes checked (`accessed`: Oct. 28; Nov. 2 for the candidates in `LATER` and
+sources wrapped in `later()`; Nov. 28 for sources wrapped in `nov28()`, which `accessed()`
+leaves as written); a candidate page shows its latest, and the About page the latest
+across declared candidates.
 
 - **Sources.** The candidate's program, campaign site, own speeches, op-eds and
   interviews, and their party's program or booklets (Rassemblement national,
@@ -898,10 +945,21 @@ latest across declared candidates.
   Polony, Pleinchamp's report of her remarks at the Sommet de l'élevage. Sites that refuse
   scripts (generationecologie.fr) were read in the browser pane; the text read there was
   saved to the check's cache so the quotes could be compared all the same.
+- **New programs, read on Nov. 28.** Mélenchon's L'Avenir en commun in its 2027 edition
+  (Nov. 6, chapter by chapter on melenchon2027.fr; what it doesn't repeat stays cited from
+  the 2025 edition), Villepin's « Réussir à nouveau » (258 proposals, Nov. 20, on
+  lafrancehumaniste.fr, cited by proposal number), Philippe's « Croire en nous » (volume
+  1, 142 proposals, Nov. 18), cited theme by theme from edouardphilippe.fr because the
+  booklet is sent only in exchange for a name and an email address (that form is never
+  filled in), Lisnard's program as Le Figaro Magazine published it, reposted by his party
+  (Nov. 27), Le Pen's LCP interview and LCP's account of the RN's pension reform (Nov. 15
+  and 17), and Riner's first proposals, from LCP's summary and a France 24 report (Nov. 10
+  and 26; he has no program yet).
 - **Quotes.** Copied word for word, at most 25 words, and checked against the source's
   text (on the cited PDF page) before they go in. A press report that describes a
   proposal without quoting the candidate is cited with `quote: null`, and the page
-  says it is a press summary.
+  says it is a press summary. A program's new edition can reword a proposal, so a quote
+  is checked against the edition it cites.
 - **Stances.** Taken from what the text says, never from party or reputation. Where a
   proposal answers a question only partly (repealing a law that sped up evictions, a
   bigger EU budget that may come from its own resources), the stance is ±1. A candidate
@@ -926,14 +984,42 @@ quote)` to their list (sources through the helpers at the top of each block), an
 the script; it checks ids, stances, https links and quote length. The quote check
 against the source text was done with scratch tools (fetch the page or PDF, extract
 the text with pypdf, compare after normalizing spaces, apostrophes and quotation
-marks); do the same for new quotes.
+marks); do the same for new quotes. Saved page text turns inline tags into spaces
+("vote</span>, sans" reads "vote , sans"), so the check drops a space before `,` `.` `)`
+and after `(`; a quote that matches only on letters and digits (PDF text that splits
+words) is checked by eye.
+
+Every cited link was opened again on Nov. 28 (225 of them; scratch `link_check.py` reads
+each answer's status and where its redirects land). All answer with the page cited except
+on sites that refuse scripts, two RN pages behind a JavaScript check and three on
+generationecologie.fr (403), all five opened in the browser pane instead. A link that now redirects
+somewhere else counts as dead: its positions were re-read on the new page (Solution
+Démocratique's under `/notre-solution/`, a Europe 1 article whose address changed with
+its headline) or replaced (Philippe's four "priorités" pages, which now lead to his
+program's index).
 
 ### Les grands enjeux (France)
 
-`scripts/fr/enjeux.py` writes `data/fr/enjeux.json` (20 blocks, about 146 KB) once a
+`scripts/fr/enjeux.py` writes `data/fr/enjeux.json` (23 blocks, about 193 KB) once a
 day from `refresh_all.py`; the page is `js/fr/views/enjeux.js` (`#/fr/enjeux?t=<tab>`,
 in the France menu), seven tabs: economy, inflation, immigration, crime, the wealth gap,
 education and salaries in France.
+
+- **The latest months** (owner's request, Nov. 28: "updating the major issues statistics
+  up to this month if possible"). Three monthly blocks bring the inflation, immigration
+  and crime tabs up to the newest month published. `insee_cpi`: INSEE's consumer price
+  index (its macroeconomic database, BDM, over SDMX with no key; all items and its main
+  groups, 2025 base, annual change), whose provisional estimate for a month comes out on
+  that month's last working days (status "P", kept as Eurostat's "p" and shown as
+  provisional), two weeks before the final figure and Eurostat's HICP for the month.
+  `asylum_m`: Eurostat's first-time asylum applicants by month (`migr_asyappctzm`, EU
+  countries only, a month or two behind, per 100,000 inhabitants on the page). `crime_m`:
+  the SSMSI's monthly series for France (its "base des séries chronologiques" on
+  data.gouv.fr: seasonally and working-day adjusted except homicides, revised every
+  month, through the month before last). On Nov. 28 that meant November's consumer
+  prices (provisional) and October for the HICP, asylum and crime. A line chart whose
+  values can't go below zero starts its axis there (`floor` in `drawLine`, an option the
+  U.S. charts don't use): the padded axis had dipped under zero.
 
 - **One source per comparison.** Every country in a chart comes from the same source
   wherever one exists (Eurostat for EU countries, the OECD or the World Bank where the

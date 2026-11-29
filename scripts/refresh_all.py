@@ -174,6 +174,7 @@ def guarded_races(backup):
 def main():
     log("refresh started")
     run(["scripts/update_news.py"])
+    run(["scripts/fr/update_news.py"])  # also hourly on its own (task "Informed Voter news (France)")
     if older_than(DATA / "inflation.json", DAILY_HOURS):
         run(["scripts/update_inflation.py"])
     for script in sorted((ROOT / "scripts" / "research").glob("*.py")):

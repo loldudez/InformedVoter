@@ -3,7 +3,7 @@
 import { html, raw, initials } from '../util.js';
 import { icon } from '../icons.js';
 import { L } from '../i18n.js';
-import { partyColor, partyKey, fmtNum, fmtPctFr, daysUntil, fmtDay, fmtSourceDate, photoSrc, candById, pollDates } from './data.js';
+import { partyColor, partyKey, fmtNum, fmtPctFr, daysUntil, fmtDay, fmtSourceDate, photoSrc, candById, pollDates, rankOf } from './data.js';
 
 // A candidate's photo in gray, blended into the page, with the photographer's credit
 // (Commons licenses require it) in its tooltip; initials when there is no photo.
@@ -34,11 +34,15 @@ export function countdown(iso, { label, small = false } = {}) {
   </div>`;
 }
 
-// Horizontal bars of the first-round poll average, in each candidate's party color.
-export function averageBars(pres, rows, { max = null } = {}) {
+// Horizontal bars of the first-round poll average, in each candidate's party color,
+// highest first. `ranked` numbers each row by its place in the average (equal averages
+// share one); a candidate tested in only some of the polls says in how many.
+export function averageBars(pres, rows, { max = null, ranked = false } = {}) {
   const top = max ?? Math.max(...rows.map((r) => r.avg.hi), 10);
   const n = (x) => fmtNum(x, x % 1 ? 1 : 0);
-  return html`<div class="fr-bars" role="list">${rows.map((r) => html`<div class="fr-bar-row" role="listitem">
+  const total = pres.r1.average.polls;
+  return html`<div class="fr-bars${ranked ? ' ranked' : ''}" role="list">${rows.map((r) => html`<div class="fr-bar-row" role="listitem">
+    ${ranked ? html`<span class="rank num" title="${L('Place dans la moyenne des sondages', 'Place in the poll average')}">${rankOf(pres, r.id)}</span>` : ''}
     ${candPhoto(r, { size: 40 })}
     <div class="mid">
       <div class="who"><b><a href="#/fr/candidat/${r.id}">${r.name}</a></b>${partyChip(r)}</div>
@@ -46,20 +50,29 @@ export function averageBars(pres, rows, { max = null } = {}) {
         <span class="range" style="left:${(r.avg.lo / top) * 100}%;width:${Math.max(0.6, ((r.avg.hi - r.avg.lo) / top) * 100)}%"></span>
         <span class="fill" style="width:${(r.avg.avg / top) * 100}%;background:${partyColor(r.party)}"></span>
       </div>
+      ${r.avg.polls < total ? html`<div class="tiny faint">${L(`Dans ${r.avg.polls} des ${total} sondages`, `In ${r.avg.polls} of the ${total} polls`)}</div>` : ''}
     </div>
     <div class="val num">${fmtPctFr(r.avg.avg)}<span class="tiny faint" title="${L('Du sondage le plus bas au plus haut', 'Lowest to highest poll')}">${n(r.avg.lo)}–${n(r.avg.hi)}</span></div>
   </div>`)}</div>`;
 }
 
-// One second-round match-up as a two-sided bar, with its average and poll count.
+// The two sides of a match-up, the one ahead in its average first:
+// [[candidate, average share, key in each poll], [the other]].
+export function duelSides(duel, pres) {
+  const a = [candById(pres, duel.a), duel.average.a, 'a'], b = [candById(pres, duel.b), duel.average.b, 'b'];
+  return duel.average.b > duel.average.a ? [b, a] : [a, b];
+}
+
+// One second-round match-up as a two-sided bar, with its average and poll count; the
+// candidate ahead is on top and on the left of the bar.
 export function duelCard(duel, pres, { current = true } = {}) {
-  const a = candById(pres, duel.a), b = candById(pres, duel.b);
   const av = duel.average;
   const last = duel.polls[0];
-  const side = (c, v) => html`<div class="duel-row">${candPhoto(c, { size: 40 })}<div class="who"><b>${c.name}</b>${partyChip(c)}</div><div class="pct num">${fmtPctFr(v)}</div></div>`;
+  const [[a, va], [b, vb]] = duelSides(duel, pres);
+  const side = (c, v) => html`<div class="duel-row">${candPhoto(c, { size: 40 })}<div class="who"><b><a href="#/fr/candidat/${c.id}">${c.name}</a></b>${partyChip(c)}</div><div class="pct num">${fmtPctFr(v)}</div></div>`;
   return html`<div class="fr-duel${current ? '' : ' stale'}">
-    ${side(a, av.a)}${side(b, av.b)}
-    <div class="duel-bar" aria-hidden="true"><span style="width:${av.a}%;background:${partyColor(a.party)}"></span><span style="width:${av.b}%;background:${partyColor(b.party)}"></span></div>
+    ${side(a, va)}${side(b, vb)}
+    <div class="duel-bar" aria-hidden="true"><span style="width:${va}%;background:${partyColor(a.party)}"></span><span style="width:${vb}%;background:${partyColor(b.party)}"></span></div>
     <div class="tiny faint">${av.polls > 1
       ? L(`Moyenne de ${av.polls} sondages publiés du ${fmtDay(av.from, { year: false })} au ${fmtDay(av.to)}`, `Average of ${av.polls} polls published ${fmtDay(av.from, { year: false })} to ${fmtDay(av.to)}`)
       : L(`Un seul sondage récent : ${last.pollster}, ${last.dates}`, `One recent poll: ${last.pollster}, ${pollDates(last.dates)}`)}${duel.absent ? L(' · candidat absent du premier tour', ' · includes someone not running') : ''}${current ? '' : L(' · pas testé depuis plus de deux mois', ' · not tested in over two months')}</div>

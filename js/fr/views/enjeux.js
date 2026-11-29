@@ -3,9 +3,10 @@
 // salaries), France beside Germany, Belgium, Italy, Spain, the Netherlands, the United
 // Kingdom and the United States, and where the declared candidates stand on the
 // questionnaire's questions on each topic. data/fr/enjeux.json is rebuilt every day by
-// scripts/fr/enjeux.py (Eurostat, the OECD, the World Bank, the BLS and the Interior
-// Ministry's statistics service); INSEE's, the ONS's and PISA's published figures are
-// typed in scripts/fr/enjeux_sources.py.
+// scripts/fr/enjeux.py (Eurostat, the OECD, the World Bank, the BLS, the Interior
+// Ministry's statistics service and, since Nov. 28, 2026, INSEE's database for the
+// latest month's prices); INSEE's, the ONS's and PISA's published figures are typed in
+// scripts/fr/enjeux_sources.py.
 //
 // France is drawn in ink (--text-1) and other countries in gray (--other): every hue on
 // France pages stands for a party, so the country in focus takes none. The pair passes
@@ -185,9 +186,12 @@ function compareCard(m) {
   </section>`;
 }
 
-function chartOpts(name, fmt, axis, freq, baseline) {
+// A chart whose values are all zero or more (counts, rates, shares) keeps its axis at
+// zero or above.
+function chartOpts(name, fmt, axis, freq, baseline, values = []) {
   const f = DATES[freq || 'A'];
-  return { height: 240, yFormat: axis || fmt, tipFormat: fmt, baseline: baseline ?? null, label: name, xFormat: f.axis, tipDate: f.tip, emptyText: L('Pas de données.', 'No data.') };
+  const floor = values.length && values.every((v) => v.y == null || v.y >= 0) ? 0 : null;
+  return { height: 240, yFormat: axis || fmt, tipFormat: fmt, baseline: baseline ?? null, floor, label: name, xFormat: f.axis, tipDate: f.tip, emptyText: L('Pas de données.', 'No data.') };
 }
 
 function drawLines(root, m) {
@@ -197,7 +201,7 @@ function drawLines(root, m) {
   const draw = () => {
     const series = [{ name: cname('FR'), ...ctyLine('FR'), values: points(m.series.FR, m.since) }];
     if (sel?.value && m.series[sel.value]) series.push({ name: cname(sel.value), ...ctyLine(sel.value), values: points(m.series[sel.value], m.since) });
-    lineChart(host, { series, ...chartOpts(m.title, m.fmt, m.axis, m.freq, m.baseline) });
+    lineChart(host, { series, ...chartOpts(m.title, m.fmt, m.axis, m.freq, m.baseline, series.flatMap((s) => s.values)) });
   };
   sel?.addEventListener('change', () => { picks[`vs:${m.id}`] = sel.value; draw(); });
   draw();
@@ -207,7 +211,7 @@ function drawLines(root, m) {
 function drawSingle(host, { name, values, fmt, axis, freq, baseline, ref }) {
   const series = [{ name, ...ctyLine('FR'), values }];
   if (ref) series.push({ name: ref.name, color: cssVar('--other'), values: ref.values });
-  lineChart(host, { series, ...chartOpts(name, fmt, axis, freq, baseline) });
+  lineChart(host, { series, ...chartOpts(name, fmt, axis, freq, baseline, series.flatMap((s) => s.values)) });
 }
 
 // Where the declared candidates stand on the topic's questions, each name linking to
@@ -308,11 +312,50 @@ const HICP_PARTS = [
   ['TOT_X_NRG_FOOD', 'Tout sauf énergie, alimentation, alcool et tabac', 'All but energy, food, alcohol and tobacco'],
 ];
 
+// INSEE's consumer price index (scripts/fr/enjeux.py, insee_cpi): its provisional
+// estimate for a month comes out at the month's end, two weeks before Eurostat's HICP.
+const CPI_PARTS = [
+  ['00', 'Ensemble des prix', 'All items'],
+  ['NRG', 'Énergie', 'Energy'],
+  ['ALIM', 'Alimentation', 'Food'],
+  ['SERV', 'Services', 'Services'],
+  ['MANUF', 'Produits manufacturés', 'Manufactured goods'],
+  ['TABAC', 'Tabac', 'Tobacco'],
+];
+
+function inseeCard(b) {
+  const cpi = b.insee_cpi?.series || {};
+  const now = last(cpi['00']);
+  if (!now) return { rows: [], now: null, card: '' };
+  const rows = CPI_PARTS.filter(([k]) => cpi[k]?.length).map(([k, f, e]) => {
+    const s = cpi[k], l = last(s), before = s.length > 1 ? s[s.length - 2] : null;
+    return { key: k, label: L(f, e), value: l[1], text: sPct(l[1]), focus: true,
+      sub: before ? L(`${fmtPeriod(before[0])} : ${sPct(before[1])}`, `${fmtPeriod(before[0])}: ${sPct(before[1])}`) : '' };
+  });
+  const provisional = String(now[2] || '').includes('p');
+  const title = L(`Le dernier mois connu : ${fmtPeriod(now[0])}`, `The latest month: ${fmtPeriod(now[0])}`);
+  const card = html`<section class="card stack enj-card" id="enj-insee">
+    <div><h3 style="margin:0">${title}</h3>
+      <p class="small muted" style="margin:4px 0 0">${provisional
+        ? L('L’estimation provisoire de l’Insee, publiée à la fin du mois, deux semaines avant les chiffres définitifs et ceux d’Eurostat. Elle porte sur l’indice des prix à la consommation (IPC), la référence nationale, et non sur l’IPCH des comparaisons européennes.',
+          'INSEE’s provisional estimate, published at the end of the month, two weeks before the final figures and Eurostat’s. It covers the consumer price index (CPI), the national reference, not the HICP used for the European comparisons.')
+        : L('Le dernier mois publié par l’Insee pour l’indice des prix à la consommation (IPC), la référence nationale, et non l’IPCH des comparaisons européennes.',
+          'The latest month INSEE has published for the consumer price index (CPI), the national reference, not the HICP used for the European comparisons.')}</p></div>
+    <div><div class="eyebrow" style="margin-bottom:8px">${L('Hausse sur un an, et celle du mois précédent', 'Rise over a year, and the previous month’s')}</div>${bars(rows, { label: title })}</div>
+    ${tableView(title, rows, L('Poste', 'Type'), L('Mois précédent', 'Previous month'))}
+    ${sourcesLine([b.insee_cpi?.source])}
+  </section>`;
+  return { rows, now, provisional, card };
+}
+
 function inflation(d) {
   const b = d.blocks;
   const prices = { ...b.hicp?.series, ...b.cpi_ukus?.series };
   const parts = b.hicp?.parts || {};
   const fr = last(prices.FR), eu = last(prices.EU), food = last(parts.CP01), energy = last(parts.NRG);
+  const insee = inseeCard(b);
+  // INSEE's month leads the tiles while Eurostat hasn't published it yet.
+  const ahead = insee.now && (!fr || insee.now[0] > fr[0]);
   const cards = [{
     id: 'inflation', title: L('Inflation sur un an', 'Inflation over twelve months'),
     lead: L('Hausse des prix à la consommation par rapport au même mois de l’année précédente.', 'Rise in consumer prices compared with the same month a year earlier.'),
@@ -327,15 +370,18 @@ function inflation(d) {
   const poste = pick('poste', kinds.map(([k]) => k), kinds[0]?.[0]);
   return {
     intro: L('La hausse des prix en France et chez ses voisins, et ce qui la tire.', 'Rising prices in France and next door, and what drives them.'),
-    blocks: ['hicp', 'cpi_ukus'],
+    blocks: ['hicp', 'cpi_ukus', 'insee_cpi'],
     cards,
     body: html`${tiles(
-      fr && tile(L('Inflation en France', 'Inflation in France'), sPct(fr[1]), L(`sur un an, ${fmtPeriod(fr[0])}`, `over a year, ${fmtPeriod(fr[0])}`)),
+      ahead && tile(L(`France, ${fmtPeriod(insee.now[0])}`, `France, ${fmtPeriod(insee.now[0])}`), sPct(insee.now[1]),
+        L(`sur un an, d’après l’Insee (IPC${insee.provisional ? ', estimation provisoire' : ''})`, `over a year, per INSEE (CPI${insee.provisional ? ', provisional estimate' : ''})`)),
+      fr && tile(L('Inflation en France', 'Inflation in France'), sPct(fr[1]), L(`sur un an, ${fmtPeriod(fr[0])} (IPCH)`, `over a year, ${fmtPeriod(fr[0])} (HICP)`)),
       eu && tile(L('Union européenne', 'European Union'), sPct(eu[1]), fmtPeriod(eu[0])),
       energy && tile(L('Énergie, en France', 'Energy, in France'), sPct(energy[1]), fmtPeriod(energy[0])),
-      food && tile(L('Alimentation, en France', 'Food, in France'), sPct(food[1]), fmtPeriod(food[0])),
+      !ahead && food && tile(L('Alimentation, en France', 'Food, in France'), sPct(food[1]), fmtPeriod(food[0])),
     )}
     ${cards.map((m) => compareCard(m))}
+    ${insee.card}
     <section class="card stack enj-card">
       <div><h3 style="margin:0">${L('En France, poste par poste', 'In France, by type of spending')}</h3>
         <p class="small muted" style="margin:4px 0 0">${L('Inflation sur un an de chaque grand poste de dépenses, comparée à l’ensemble des prix.', 'Inflation over a year for each main type of spending, compared with all prices.')}</p></div>
@@ -350,6 +396,8 @@ function inflation(d) {
         'Inflation measures the rise in prices over twelve months. For the European Union it is the harmonised index of consumer prices (HICP), computed the same way in every member country. INSEE also publishes the consumer price index (CPI), the national reference: the two are close but not identical.'),
       L('Royaume-Uni et États-Unis : leurs indices nationaux, d’après l’OCDE. Le CPI britannique suit la méthode de l’IPCH ; celui des États-Unis compte aussi le logement des propriétaires, que l’IPCH laisse de côté.',
         'United Kingdom and United States: their national indices, from the OECD. The British CPI follows the HICP method; the American one also counts owner-occupied housing, which the HICP leaves out.'),
+      L('Le dernier mois : l’Insee publie une estimation provisoire à la fin de chaque mois, puis les chiffres définitifs vers le milieu du mois suivant, en même temps qu’Eurostat. Le chiffre définitif peut différer de l’estimation.',
+        'The latest month: INSEE publishes a provisional estimate at the end of each month, then the final figures around the middle of the next month, at the same time as Eurostat. The final figure can differ from the estimate.'),
       L('Une inflation de 3 % ne veut pas dire que chaque prix monte de 3 % : c’est une moyenne sur un panier de dépenses, et chaque ménage a le sien.', 'Inflation of 3% doesn’t mean every price rises by 3%: it is an average over a basket of spending, and each household has its own.'),
     ])}`,
     mount(root) {
@@ -394,12 +442,29 @@ function perThousand(counts, pop) {
   return out;
 }
 
+// Monthly counts -> per 100,000 inhabitants, with the World Bank's population that year
+// (the latest year's for months past it). Eurostat's flag ("p") stays on each month.
+function perMonth(counts, pop) {
+  const out = {};
+  for (const [c, s] of Object.entries(counts || {})) {
+    const ps = pop?.[c];
+    if (!ps?.length) continue;
+    out[c] = s.map(([p, n, flag]) => {
+      const y = String(p).slice(0, 4), base = (ps.find(([py]) => py === y) || last(ps))[1];
+      return [p, Math.round((1e6 * n) / base) / 10, ...(flag ? [flag] : [])];
+    });
+  }
+  return out;
+}
+
 function immigration(d) {
   const b = d.blocks, pop = b.population?.series;
   const perm = b.migration?.permanent || {};
   const permCounts = Object.fromEntries(Object.entries(perm).map(([c, ys]) => [c, Object.keys(ys).sort().map((y) => [y, total(ys[y])])]));
   const permRate = perThousand(permCounts, pop);
   const asylumRate = perThousand(b.migration?.asylum, pop);
+  const asylumMonth = perMonth(b.asylum_m?.series, pop);
+  const asyM = last(b.asylum_m?.series?.FR);
   const share = last(b.migrant_share?.series?.FR);
   const pc = last(permCounts.FR), pr = last(permRate.FR), asy = last(b.migration?.asylum?.FR);
   const permits = b.permits_fr?.series || {}, pt = last(permits.TOTAL);
@@ -427,18 +492,26 @@ function immigration(d) {
       lead: L('Personnes ayant demandé l’asile dans l’année, rapportées à la population.', 'People who applied for asylum during the year, relative to the population.'),
       series: asylumRate, freq: 'A', since: '2015', vs: 'DE', fmt: num1, axis: num1, sources: [b.migration?.source_asylum, b.population?.source],
     },
+    {
+      id: 'asile-mois', title: L('Premières demandes d’asile chaque mois, pour 100 000 habitants', 'First-time asylum applications each month, per 100,000 people'),
+      lead: L('Les chiffres les plus récents : personnes demandant l’asile pour la première fois dans le pays, mois par mois (pays de l’Union européenne seulement). Certains pays transmettent leurs chiffres plus tard que d’autres.',
+        'The most recent figures: people applying for asylum in the country for the first time, month by month (European Union countries only). Some countries report later than others.'),
+      series: asylumMonth, freq: 'M', since: '2023-01', vs: 'DE', fmt: num1, axis: num1, barsTitle: L('Dernier mois connu', 'Latest month'),
+      sources: [b.asylum_m?.source, b.population?.source],
+    },
   ];
   const catTitle = L(`En France, par motif d’entrée${pc ? ` (${pc[0]})` : ''}`, `In France, by reason for entry${pc ? ` (${pc[0]})` : ''}`);
   const permitTitle = L('Premiers titres de séjour délivrés en France', 'First residence permits issued in France');
   const titre = pick('titres', kinds.map(([k]) => k), 'TOTAL');
   return {
     intro: L('Combien de personnes s’installent en France, pour quels motifs, et comment la France se compare.', 'How many people settle in France, why, and how France compares.'),
-    blocks: ['population', 'migrant_share', 'migration', 'permits_fr'],
+    blocks: ['population', 'migrant_share', 'migration', 'permits_fr', 'asylum_m'],
     cards,
     body: html`${tiles(
       share && tile(L('Nés à l’étranger', 'Born abroad'), pct(share[1]), L(`de la population en ${share[0]} (ONU)`, `of the population in ${share[0]} (UN)`)),
       pc && tile(L('Entrées à titre permanent', 'Permanent-type inflows'), fmtInt(pc[1]), L(`en ${pc[0]}, soit ${num1(pr[1])} pour 1 000 habitants (OCDE)`, `in ${pc[0]}, or ${num1(pr[1])} per 1,000 people (OECD)`)),
-      asy && tile(L('Demandes d’asile', 'Asylum applications'), fmtInt(asy[1]), L(`en ${asy[0]} (OCDE)`, `in ${asy[0]} (OECD)`)),
+      asy && tile(L('Demandes d’asile', 'Asylum applications'), fmtInt(asy[1]), html`${L(`en ${asy[0]} (OCDE)`, `in ${asy[0]} (OECD)`)}${asyM
+        ? L(` · ${fmtInt(asyM[1])} premières demandes en ${fmtPeriod(asyM[0])} (Eurostat)`, ` · ${fmtInt(asyM[1])} first-time applications in ${fmtPeriod(asyM[0])} (Eurostat)`) : ''}`),
       pt && tile(L('Premiers titres de séjour', 'First residence permits'), fmtInt(pt[1]), L(`délivrés en ${pt[0]} (Eurostat)`, `issued in ${pt[0]} (Eurostat)`)),
     )}
     ${compareCard(cards[0])}
@@ -451,6 +524,7 @@ function immigration(d) {
       ${sourcesLine([b.migration?.source])}
     </section>
     ${compareCard(cards[2])}
+    ${compareCard(cards[3])}
     <section class="card stack enj-card">
       <div><h3 style="margin:0">${permitTitle}</h3>
         <p class="small muted" style="margin:4px 0 0">${L('Titres délivrés pour la première fois dans l’année, étudiants compris, selon le motif.', 'Permits issued for the first time during the year, students included, by reason.')}</p></div>
@@ -466,6 +540,8 @@ function immigration(d) {
       L('Entrées à titre permanent (OCDE) : personnes autorisées à s’installer durablement, y compris les citoyens européens qui viennent librement ; les étudiants et les travailleurs temporaires n’y figurent pas. L’OCDE harmonise ces chiffres pour qu’ils se comparent d’un pays à l’autre.',
         'Permanent-type inflows (OECD): people allowed to settle for the long term, including EU citizens moving freely; students and temporary workers are not included. The OECD standardises these figures so they compare across countries.'),
       L('Toutes les demandes d’asile ne mènent pas à une protection. Les chiffres de l’OCDE et d’Eurostat ne comptent pas exactement de la même façon que ceux du ministère de l’Intérieur.', 'Not every asylum application leads to protection. The OECD’s and Eurostat’s figures don’t count exactly as the Interior Ministry’s do.'),
+      L('Les chiffres mensuels d’Eurostat ne comptent que les premières demandes déposées dans le pays : une personne qui en dépose une nouvelle après un refus n’y figure pas. Les plus récents sont parfois provisoires.',
+        'Eurostat’s monthly figures count only first applications lodged in the country: someone applying again after a refusal isn’t included. The most recent ones are sometimes provisional.'),
     ])}`,
     mount(root) {
       const sel = root.querySelector('[data-pick="titres"]'), host = root.querySelector('[data-chart="titres"]');
@@ -524,6 +600,42 @@ function crimeRows(inds) {
   });
 }
 
+// The SSMSI's monthly series (scripts/fr/enjeux.py, crime_m): the last twelve months
+// against the twelve before. The series run month after month with no gaps.
+function monthlyCrimeRows(series) {
+  const sum = (s) => s.reduce((t, r) => t + r[1], 0);
+  return CRIMES.filter(([k]) => series[k]?.series?.length >= 24).map(([k, en]) => {
+    const m = series[k], s = m.series, cur = sum(s.slice(-12)), prev = sum(s.slice(-24, -12));
+    return { key: k, label: L(k.replace(/'/g, '’'), en), unit: L(...(UNITS[m.unit] || [m.unit, m.unit])), adjusted: m.adjusted,
+      from: s[s.length - 12][0], to: last(s)[0], cur, prev, pct: prev ? change(cur, prev) : null, series: s };
+  });
+}
+
+function monthlyCrimeCard(b, cur) {
+  const rows = monthlyCrimeRows(b.crime_m?.series || {});
+  if (!rows.length) return { rows, card: '' };
+  const { from, to } = rows[0];
+  const pickKey = pick('crimeM', rows.map((r) => r.key), rows.some((r) => r.key === cur) ? cur : rows[0].key);
+  const title = L(`Les douze derniers mois, jusqu’en ${fmtPeriod(to)}`, `The last twelve months, through ${fmtPeriod(to)}`);
+  const card = html`<section class="card stack enj-card" id="enj-crime-mois">
+    <div><h3 style="margin:0">${title}</h3>
+      <p class="small muted" style="margin:4px 0 0">${L(
+        `Faits enregistrés de ${fmtPeriod(from)} à ${fmtPeriod(to)}, comparés aux douze mois précédents, d’après les séries mensuelles du SSMSI, plus récentes que le bilan annuel. Le graphique montre chaque mois depuis 2019.`,
+        `Offences recorded from ${fmtPeriod(from)} to ${fmtPeriod(to)}, compared with the twelve months before, from the SSMSI’s monthly series, more recent than the yearly figures. The chart shows every month since 2019.`,
+      )}</p></div>
+    <label class="enj-vs small muted">${L('Infraction', 'Offence')} <select class="input enj-select" data-pick="crimeM">${rows.map((r) => html`<option value="${r.key}" ${r.key === pickKey ? 'selected' : ''}>${r.label}</option>`)}</select></label>
+    <div class="enj-line" data-chart="crimeM"></div>
+    <div class="table-wrap"><table class="data"><caption class="sr-only">${title}</caption>
+      <thead><tr><th>${L('Infraction', 'Offence')}</th><th class="r">${L('12 derniers mois', 'Last 12 months')}</th><th class="r">${L('12 mois précédents', 'Previous 12 months')}</th><th class="r">${L('Évolution', 'Change')}</th></tr></thead>
+      <tbody>${rows.map((r) => html`<tr>
+        <td>${r.label}<div class="tiny faint">${r.unit}${r.adjusted ? '' : L(', données brutes', ', raw figures')}</div></td>
+        <td class="r">${fmtInt(r.cur)}</td><td class="r">${fmtInt(r.prev)}</td>
+        <td class="r">${r.pct != null ? sPct(r.pct, 1) : '—'}</td></tr>`)}</tbody></table></div>
+    ${sourcesLine([b.crime_m?.source])}
+  </section>`;
+  return { rows, card, pickKey };
+}
+
 function criminalite(d) {
   const b = d.blocks, inds = b.crime_fr?.indicators || {};
   const rows = crimeRows(inds);
@@ -543,9 +655,10 @@ function criminalite(d) {
   }];
   const title = L('Faits enregistrés en France, par type', 'Offences recorded in France, by type');
   const cur = pick('crime', rows.map((r) => r.key), 'Violences physiques hors cadre familial');
+  const monthly = monthlyCrimeCard(b, cur);
   return {
-    intro: L('Les infractions enregistrées par la police et la gendarmerie depuis 2016, et les homicides comparés entre pays.', 'Offences recorded by the police and the gendarmerie since 2016, and homicide compared across countries.'),
-    blocks: ['crime_fr', 'homicide'],
+    intro: L('Les infractions enregistrées par la police et la gendarmerie depuis 2016, mois par mois jusqu’aux derniers chiffres publiés, et les homicides comparés entre pays.', 'Offences recorded by the police and the gendarmerie since 2016, month by month up to the latest published figures, and homicide compared across countries.'),
+    blocks: ['crime_fr', 'crime_m', 'homicide'],
     cards,
     body: html`${tiles(
       crimeTile('Homicides', L('Homicides', 'Homicides')),
@@ -568,6 +681,7 @@ function criminalite(d) {
           <td class="r">${r.yoy != null ? sPct(r.yoy, 1) : '—'}</td></tr>`)}</tbody></table></div>
       ${sourcesLine([b.crime_fr?.source])}
     </section>
+    ${monthly.card}
     ${cards.map((m) => compareCard(m))}
     ${notes([
       L('Ces chiffres comptent les faits enregistrés par la police et la gendarmerie, pas tous les faits commis : ils montent aussi quand les victimes portent plainte plus souvent ou quand les forces de l’ordre font plus de contrôles. L’enquête annuelle « Vécu et ressenti en matière de sécurité » du ministère de l’Intérieur mesure aussi les faits qui ne sont pas déclarés.',
@@ -575,6 +689,8 @@ function criminalite(d) {
       afd ? L(`Usage de stupéfiants : depuis septembre 2020, il peut être sanctionné par une amende forfaitaire délictuelle (AFD), ce qui a fait nettement augmenter les faits enregistrés (${fmtInt(afd.n)} amendes en ${afd.year}).`,
         `Drug use: since September 2020 it can be punished with an on-the-spot criminal fine (amende forfaitaire délictuelle, AFD), which sharply raised the number of offences recorded (${fmtInt(afd.n)} fines in ${afd.year}).`) : '',
       L('Taux : pour 1 000 habitants, pour 1 000 logements pour les cambriolages, et pour 100 000 habitants pour les faits les plus rares, avec la population que donne le SSMSI pour chaque année.', 'Rates: per 1,000 people, per 1,000 homes for burglaries and per 100,000 people for the rarest offences, using the population the SSMSI gives for each year.'),
+      monthly.rows.length ? L('Séries mensuelles : le SSMSI les corrige des variations saisonnières et des jours ouvrables (CVS-CJO), sauf les homicides, et les révise chaque mois. Leurs totaux sur douze mois ne correspondent donc pas exactement au bilan annuel, et les derniers mois peuvent encore changer.',
+        'Monthly series: the SSMSI adjusts them for seasonal and working-day effects, except homicides, and revises them every month. Their twelve-month totals therefore don’t exactly match the yearly figures, and the latest months can still change.') : '',
       L('Comparaisons internationales : les homicides sont l’infraction la mieux comparable ; l’ONUDC ne les compte pas tout à fait comme le ministère de l’Intérieur, et les années disponibles diffèrent.', 'International comparisons: homicide compares best; UNODC doesn’t count it exactly as the Interior Ministry does, and the years available differ.'),
     ])}`,
     mount(root) {
@@ -587,6 +703,15 @@ function criminalite(d) {
       };
       sel.addEventListener('change', () => { picks.crime = sel.value; draw(); });
       draw();
+      const selM = root.querySelector('[data-pick="crimeM"]'), hostM = root.querySelector('[data-chart="crimeM"]');
+      if (!selM || !hostM) return;
+      const byKeyM = Object.fromEntries(monthly.rows.map((r) => [r.key, r]));
+      const drawM = () => {
+        const r = byKeyM[selM.value];
+        drawSingle(hostM, { name: `${r.label} (${r.unit})`, values: points(r.series, '2019-01'), fmt: fmtInt, axis: fmtInt, freq: 'M' });
+      };
+      selM.addEventListener('change', () => { picks.crimeM = selM.value; drawM(); });
+      drawM();
     },
   };
 }

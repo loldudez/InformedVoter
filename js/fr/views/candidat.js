@@ -7,7 +7,7 @@ import { html } from '../../util.js';
 import { icon } from '../../icons.js';
 import { L } from '../../i18n.js';
 import { frStore } from '../store.js';
-import { loadPres, loadPositions, candById, fmtDay, fmtPctFr, statusLabel, lastRead } from '../data.js';
+import { loadPres, loadPositions, candById, fmtDay, fmtPctFr, statusLabel, lastRead, rankOf, place } from '../data.js';
 import { candPhoto, partyChip, partyName, sourceLink, candidacySource } from '../components.js';
 import { FR_CATEGORIES, FR_QUESTIONS, catTitle } from '../questions.js';
 import { compareFr, MIN_COMPARED } from '../match.js';
@@ -50,7 +50,8 @@ export const candidat = {
     const read = lastRead(mine);
     const answers = frStore.get().answers;
     const avg = pres.r1.average.candidates.find((a) => a.id === c.id);
-    const wiki = c.article ? `https://fr.wikipedia.org/wiki/${encodeURIComponent(c.article.replace(/ /g, '_'))}` : null;
+    // People without an article are keyed by their name (`wiki: false`): no link then.
+    const wiki = c.article && c.wiki !== false ? `https://fr.wikipedia.org/wiki/${encodeURIComponent(c.article.replace(/ /g, '_'))}` : null;
     return html`<div class="wrap page stack-lg" style="max-width:1000px">
       <nav class="crumbs"><a href="#/fr">${L('France', 'France')}</a><span>/</span><a href="#/fr/presidentielle?tour=c">${L('Présidentielle 2027', '2027 presidential election')}</a><span>/</span><span>${c.name}</span></nav>
       <section class="card fr-cand-head">
@@ -61,7 +62,7 @@ export const candidat = {
           <div class="row" style="gap:8px">${partyChip(c)}${c.party && partyName(c) ? html`<span class="small muted">${partyName(c)}</span>` : ''}</div>
           ${c.role ? html`<div class="small muted" style="margin-top:6px">${c.role}</div>` : ''}
           <div class="row small" style="gap:14px;margin-top:8px">
-            ${avg ? html`<span>${L('Moyenne des sondages :', 'Poll average:')} <b>${fmtPctFr(avg.avg)}</b></span>` : ''}
+            ${avg ? html`<span>${L('Moyenne des sondages :', 'Poll average:')} <b>${fmtPctFr(avg.avg)}</b> (${place(rankOf(pres, c.id))} ${L('sur', 'of')} ${pres.r1.average.candidates.length})</span>` : ''}
             ${c.declared ? candidacySource(c) : ''}
             ${wiki ? sourceLink(wiki, 'Wikipédia') : ''}
           </div>

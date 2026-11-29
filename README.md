@@ -49,7 +49,7 @@ titled "Informed Voter test site" to stop it.
 | Inflation and interest rates (BLS, Federal Reserve, Freddie Mac via FRED) | |
 | Party values (from each party's platform) and leadership (verified Oct 2026) | |
 | Who sits in the U.S. House and Senate (the House Clerk's member list; Wikipedia for senators and leaders), refreshed daily | |
-| **France:** the 2027 presidential election's dates and its 35 declared candidates only (each checked against a news report of their own announcement and franceinfo's tracker; people polls test who aren't running stay out of the average and the comparison), every published poll for both rounds (each linked to its official notice at the Commission des sondages), 12 parties with their leaders, position and ideology, and who sits in the Assemblée nationale and the Sénat (the chambers' own open data), and the official figures behind seven major issues (Eurostat, the OECD, the World Bank, BLS, the Interior Ministry's crime statistics, INSEE), all refreshed daily; photos from Wikidata and Commons with credits; IGN region and department maps; the election calendar with a source for each date; sourced positions on the 144 French questions for 27 declared candidates (851 positions, each quote checked against its source), a page per candidate, and "Comparer avec mes opinions" as on the U.S. side: a ranking, then agreements, differences and unknown positions side by side | Eight declared candidates have no program or usable statement yet (Platret, Durif, Lalanne and others); most candidates cover 10 to 80 of the 144 questions, and the rest stay undocumented rather than guessed |
+| **France:** the 2027 presidential election's dates and its 38 declared candidates only (each checked against a news report of their own announcement and franceinfo's tracker; people polls test who aren't running stay out of the average and the comparison), every published poll for both rounds (each linked to its official notice at the Commission des sondages), with the candidates ranked by their average share in the first round and the match-ups from the closest in the second, 12 parties with their leaders, position and ideology, and who sits in the Assemblée nationale and the Sénat (the chambers' own open data), and the official figures behind seven major issues (Eurostat, the OECD, the World Bank, BLS, the Interior Ministry's crime statistics, INSEE), up to the latest month published for prices, asylum and crime, all refreshed daily; the election news from the public broadcasters and the parliamentary channels, every hour; photos from Wikidata and Commons with credits; IGN region and department maps; the election calendar with a source for each date; sourced positions on the 144 French questions for 28 declared candidates (921 positions, each quote checked against its source), a page per candidate, and "Comparer avec mes opinions" as on the U.S. side: a ranking, then agreements, differences and unknown positions side by side | Ten declared candidates have no program or usable statement yet (Platret, Durif, Lalanne and others); most candidates cover 10 to 80 of the 144 questions, and the rest stay undocumented rather than guessed |
 
 Races tagged **LIVE DATA** are refreshed automatically; **SOURCED** races also
 carry researched positions. How the data is built and checked is in
@@ -59,10 +59,11 @@ automatic check from the last refresh.
 ## Features
 
 - **Intro screen**: choose a country. The United States and France are live; the UK and Canada are shown greyed out. A FR | EN switch sits at the top right.
-- **France (`#/fr`)**: countdowns to both rounds of the presidential election (Sunday 18 April and Sunday 2 May 2027); France by region or department, with the largest cities clickable (each opens the race there and the elections that apply); the first-round poll average and every poll and line-up tested; every second-round match-up; the declared candidates in gray photos that blend into the page; the main parties with their leaders; the election calendar (linked from the home page), personal once an address is added; the 144-question "Mes opinions" questionnaire; "Mes élections" with reminders. Under the headline, "Préparer mon vote" opens two choices: see my elections, or help find the candidate right for me (the ranking against the visitor's answers, or the questionnaire first). Candidates and parties are colored by party (LFI purple, RN dark blue, LR blue, Ensemble yellow, Les Écologistes green, and so on).
+- **France (`#/fr`)**: countdowns to both rounds of the presidential election (Sunday 18 April and Sunday 2 May 2027); France by region or department, with the largest cities clickable (each opens the race there and the elections that apply); the first-round poll average, ranked from the highest share with each candidate's place, and every poll and line-up tested; every second-round match-up, the closest first; the declared candidates in gray photos that blend into the page; the main parties with their leaders; the election calendar (linked from the home page), personal once an address is added; the 144-question "Mes opinions" questionnaire; "Mes élections" with reminders. Under the headline, "Préparer mon vote" opens two choices: see my elections, or help find the candidate right for me (the ranking against the visitor's answers, or the questionnaire first). Candidates and parties are colored by party (LFI purple, RN dark blue, LR blue, Ensemble yellow, Les Écologistes green, and so on).
+- **L'actualité de l'élection (`#/fr/actualites`, in the France menu)**: the news about the presidential election from France's public broadcasters (franceinfo, France 24, RFI) and the two parliamentary channels (LCP, Public Sénat), refreshed every hour (see "France's election news every hour"): each outlet's own headline and summary, in French, linking to it, filterable by topic (polls, candidacies, endorsements, programs, sponsorships, debates, investigations), by declared candidate and by outlet, and kept for 14 days.
 - **Parlement français (`#/fr/parlement`, in the France menu)**: the Assemblée nationale and the Sénat as half-circle seat charts, one button for each, colored by group with a key underneath; hover over or tap a seat for the member's name, group, party (deputies only: the Senate publishes groups, not parties), constituency and region. Above the chart: the President of the Republic, the Prime Minister and government, and both chambers' presidents; below it, every member in a searchable list.
 - **U.S. Congress (`#/congress`, in the U.S. menu)**: the House and the Senate the same way, one button for each: Democrats blue, Republicans red, independents gray, with the leaders, the vacancies and every member's state and district. After the election it opens on the 120th Congress (January 2027): the 2026 winners and the senators not up. In both views every seat wears its party's color, and each party's seats run from its most moderate members, nearest the middle, to those furthest left or right, on the outer edge, by how they have voted (Voteview's DW-NOMINATE, built from every roll call a member has cast; since Nov. 28, 2026 the score itself isn't shown, at the owner's request); members new to Congress sit in the middle of their party, independents gray in the middle. Above each chart, a button for each caucus (DSA, Progressive Caucus, Blue Dogs, New Democrats; Freedom Caucus, Main Street, Governance Group, Republican Study Committee) lights up its members wherever they sit and narrows the member list to them. The members come from the caucuses' own rosters where they publish one (the Progressive Caucus, the New Democrats, the Blue Dogs, Main Street, and the Governance Group's PAC), otherwise from Wikipedia, which also gives the members-elect; the note under the chart links each list. Each member's caucuses are in the tooltip and the member list, and each name links to the person's card on their state page.
-- **Les grands enjeux (`#/fr/enjeux`, in the France menu)**: the official figures behind seven debates, one tab each (economy, inflation, immigration, crime, the wealth gap, education, salaries in France), with France next to Germany, Belgium, Italy, Spain, the Netherlands, the UK and the US wherever the figures compare, and what the declared candidates answer on the questionnaire's matching questions. Salaries are measured by the median, never the mean or GDP per head (the page explains why): INSEE's median, deciles and medians for women and men in France, and, next door, median full-time pay, median disposable income, Eurostat's median hourly pay in 17 sectors (no source publishes medians by job for these countries; the averages by job were dropped) and the minimum wage, in euros at French prices or at the exchange rate. Each country takes its flag's color: France navy, Spain yellow, the EU white, Germany gray, Belgium black, Italy green, the Netherlands orange, the UK red and the US light blue.
+- **Les grands enjeux (`#/fr/enjeux`, in the France menu)**: the official figures behind seven debates, one tab each (economy, inflation, immigration, crime, the wealth gap, education, salaries in France), with France next to Germany, Belgium, Italy, Spain, the Netherlands, the UK and the US wherever the figures compare, and what the declared candidates answer on the questionnaire's matching questions. Prices, asylum applications and recorded crime go up to the latest month published (INSEE's monthly consumer prices, with the current month's provisional figure; Eurostat's monthly asylum applications; the Interior Ministry's monthly crime series). Salaries are measured by the median, never the mean or GDP per head (the page explains why): INSEE's median, deciles and medians for women and men in France, and, next door, median full-time pay, median disposable income, Eurostat's median hourly pay in 17 sectors (no source publishes medians by job for these countries; the averages by job were dropped) and the minimum wage, in euros at French prices or at the exchange rate. Each country takes its flag's color: France navy, Spain yellow, the EU white, Germany gray, Belgium black, Italy green, the Netherlands orange, the UK red and the US light blue.
 - **Help button** (bottom right, every page): shortcuts to the main pages (search as you type), short answers, and a form to send a ticket about a question, an error or a data correction, which goes to theinformedvoter.help@gmail.com.
 - **Reminders** in My elections (both countries) and the French calendar: a month, two weeks and/or a week before an election, as a calendar file, and by email from caissonez@informedvoter.io once the mail service is deployed (see below).
 - **Get ready to vote**: the first button on the homepage, as "Préparer mon vote" on the France home page. It opens two choices, "Click here to view my elections" (My elections) and "Click here to help find the best candidate for me" (the My views questionnaire, whose answers My elections then matches against the candidates' sourced positions).
@@ -192,7 +193,8 @@ and the 2028 presidential field (`update_president_2028.py`) are reread once a d
 list of states that have certified (`scripts/research/certified_2026.py`) every run. Then the France section, in files of their own: its candidates and polls, parties,
 Parliament and the figures behind "Les grands enjeux" once a day (at the first run more
 than 20 hours after the last), the
-election calendar and the candidates' positions every run. Last, every run writes
+election calendar, the candidates' positions and the election news every run (the news
+also has an hourly task of its own, below). Last, every run writes
 `data/reminders.json`, the elections email reminders may cover. Each run is logged to
 `data/cache/refresh.log`.
 
@@ -257,6 +259,33 @@ schtasks /Change /TN "\InformedVoter\Informed Voter results" /DISABLE
 
 The open pages re-read the data every 10 minutes too, while any race is being counted.
 
+## France's election news every hour
+
+```
+py scripts/fr/update_news.py
+```
+
+reads the RSS feeds of France's public broadcasters (franceinfo, France 24, RFI) and of
+the two parliamentary channels (LCP, Public Sénat), keeps the stories about the 2027
+presidential election, and writes `data/fr/actualites.json`, the last 14 days of them,
+in about ten seconds. If no feed answers, the old file stays.
+
+On this computer it is scheduled in Windows Task Scheduler as **Informed Voter news
+(France)** (in the InformedVoter folder), every hour at :05 from Nov. 28, 2026 until
+May 31, 2027, four weeks after the second round. It runs with `--publish`, which sends
+that one file to the live site (`py scripts/publish.py news`, see below). The full
+refresh runs it too. To stop it:
+
+```
+schtasks /Change /TN "\InformedVoter\Informed Voter news (France)" /DISABLE
+```
+
+The cloud workflow **France election news** (`.github/workflows/news-fr.yml`) is the
+fallback: at 20 minutes past every hour it rebuilds the file and commits it, but only
+when the live file is more than 100 minutes old, so it stays idle while this computer
+publishes. It runs once its code is pushed from GitHub Desktop, and can be started by
+hand from the repository's Actions tab (France election news, Run workflow).
+
 ## Publishing from this computer
 
 ```
@@ -266,8 +295,9 @@ py scripts/publish.py --dry-run
 The live site, www.informedvoter.io, is GitHub Pages from the repository
 `loldudez/InformedVoter` (branch `main`). This computer sends it the new data itself:
 `update_results.py` after every results run (the four files it rewrites, so results
-reach the site every 10 minutes), and `refresh_all.py` after every full refresh (every
-data file that changed). `scripts/publish.py` works in a clone of its own,
+reach the site every 10 minutes), `refresh_all.py` after every full refresh (every
+data file that changed), and the hourly France news task (`data/fr/actualites.json`
+alone: `py scripts/publish.py news`). `scripts/publish.py` works in a clone of its own,
 `%LOCALAPPDATA%\InformedVoter\publish`, never the GitHub Desktop clone, and commits
 only `data/` (`data/cache/` excepted) as "informed-voter-refresh". Code still reaches
 the site only when it is pushed from GitHub Desktop, so a data file must change in a
@@ -293,8 +323,8 @@ Then `py scripts/publish.py --dry-run` lists what would go out and, when anythin
 would, tries the push: "The sign-in works: a real run would push." The script itself
 never asks for a sign-in, so
 no window opens from the scheduler; until the sign-in is made, each run logs "FAIL
-results: this computer isn't signed in to GitHub for git" in `data/cache/refresh.log`
-and the next one tries again. A push refused because the branch moved (a push from
+results: this computer isn't signed in to GitHub for git" (or "FAIL news", "FAIL all")
+in `data/cache/refresh.log` and the next one tries again. A push refused because the branch moved (a push from
 GitHub Desktop in between) is redone on top of it.
 
 Run these from a Command Prompt or PowerShell opened from the Start menu, never from a
@@ -334,10 +364,13 @@ js/components/help.js (help button), reminders.js (reminders and calendar files)
    people elected or in office), compare.js ("Compare with my views")
 js/fr/        the France section: routes, shell, store, data, map, questions, match, compare, views/
 data/fr/      presidentielle-2027.json, partis.json, parlement.json, calendrier.json,
-              positions.json, enjeux.json, maps/ (generated)
+              positions.json, enjeux.json, actualites.json (the election news), maps/ (generated)
 scripts/fr/   update_presidentielle.py, candidats_2027.py (hand check of who is running),
               partis.py, parlement.py, calendrier.py, positions_2027.py, build_maps_fr.py, frwiki.py,
-              enjeux.py and enjeux_sources.py (the figures behind "Les grands enjeux")
+              enjeux.py and enjeux_sources.py (the figures behind "Les grands enjeux"),
+              update_news.py (the election news, every hour)
+.github/workflows/  refresh.yml (the cloud refresh) and news-fr.yml (France's news when
+              this computer doesn't publish it)
 services/mail/ Code.gs and appsscript.json: the mail service (reminders and tickets), a
               Google Apps Script the owner deploys; data/reminders.json lists the
               elections it may send for (scripts/update_reminders.py)

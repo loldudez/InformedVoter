@@ -4,9 +4,9 @@ French Wikipedia's "Candidats déclarés" table is the daily aggregator, and
 `update_presidentielle.py` cross-checks it every day against franceinfo's tracker of
 declared candidates ("Qui sont les candidats déclarés", a list franceinfo updates as
 candidacies are announced or withdrawn). This file records what was checked person by
-person on Nov. 2, 2026: each declared candidate with the article that reports their
-own announcement, and the people polls test or trackers list who are not running, with
-the reason and its source.
+person on Nov. 2, 2026, and again on Nov. 28: each declared candidate with the article
+that reports their own announcement, and the people polls test or trackers list who are
+not running, with the reason and its source.
 
 How the three combine (in `update_presidentielle.py`):
   * someone checked here as declared stays declared unless franceinfo marks them as
@@ -23,12 +23,18 @@ Lassalle, whose July statement was conditional on a fundraiser. Wikipedia still 
 Cazeneuve, who told Le Figaro on Oct. 21 that he would help Raphaël Glucksmann win, and
 leaves out five people franceinfo lists (Branco, Legendre, Billetdoux, Collovati, Rohou).
 
+Changes found on Nov. 28: Teddy Riner declared on Nov. 9 and Dominique de Villepin on
+Nov. 20 (both trackers list them now); François Ruffin withdrew on Nov. 21 (franceinfo
+marks him "Retiré"). franceinfo's tracker (updated Nov. 25) now lists Zemmour, and adds
+Joël Chevé and Serge Tinland, whom Wikipedia doesn't list; Wikipedia's table no longer
+lists Egger or Mikolajczak, whom franceinfo still does, with no withdrawal reported.
+
     py scripts/fr/candidats_2027.py     (checks the list and prints a summary)
 """
 
 import sys
 
-CHECKED_ON = "2026-11-02"
+CHECKED_ON = "2026-11-28"
 FRANCEINFO_TRACKER = ("https://www.franceinfo.fr/elections/presidentielle/"
                       "portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html")
 
@@ -38,7 +44,7 @@ def src(outlet, title, url, date):
 
 
 TRACKER = src("franceinfo", "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
-              FRANCEINFO_TRACKER, "2026-10-22")
+              FRANCEINFO_TRACKER, "2026-11-25")
 
 # Declared candidates, keyed by their French Wikipedia article (or their name when they
 # have none, with `article: None`). `party` and `role` are given only for people missing
@@ -82,7 +88,11 @@ DECLARED = {
         "RTL", "Christ cosmique, grand monarque et bientôt président de la République ? Le vidéaste complotiste Sylvain Durif se déclare candidat à l'élection de 2027",
         "https://www.rtl.fr/actu/politique/christ-cosmique-grand-monarque-et-bientot-president-de-la-republique-le-videaste-complotiste-sylvain-durif-se-declare-candidat-a-l-election-de-2027-7900664715",
         "2026-08-25")},
-    "Clara Egger": {"source": src(
+    # Wikipedia's table dropped her and Mikolajczak on Nov. 16-17 (and the site with it,
+    # until `party` and `role` were given here); franceinfo's tracker still lists both
+    # (Nov. 25), and no withdrawal has been reported.
+    "Clara Egger": {"article": "Clara Egger", "party": "Solution démocratique", "missing": {"wikipedia"},
+                    "role": "Politologue, enseignante-chercheuse à l’université de Rotterdam", "source": src(
         "Le Dauphiné libéré", "L'Ardéchoise Clara Egger est candidate à l’élection présidentielle pour « rétablir un équilibre démocratique »",
         "https://www.ledauphine.com/politique/2026/05/21/l-ardechoise-clara-egger-est-candidate-a-l-election-presidentielle-pour-retablir-un-equilibre-democratique",
         "2026-05-21")},
@@ -122,7 +132,8 @@ DECLARED = {
         "Le Monde", "Jean-Luc Mélenchon annonce être candidat à l’élection présidentielle pour la quatrième fois, sur une ligne toujours plus antisystème",
         "https://www.lemonde.fr/politique/article/2026/05/03/jean-luc-melenchon-annonce-etre-candidat-a-l-election-presidentielle-pour-la-quatrieme-fois-sur-une-ligne-toujours-plus-antisysteme_6685247_823448.html",
         "2026-05-03")},
-    "Antoine Mikolajczak": {"source": src(
+    "Antoine Mikolajczak": {"article": None, "party": "Équinoxe", "missing": {"wikipedia"},
+                            "role": "Ingénieur, candidat du parti Équinoxe", "source": src(
         "L'Alsace", "Présidentielle 2027. Antoine Mikolajczak, candidat attaché « aux faits » et à « la nuance » de passage à Mulhouse",
         "https://www.lalsace.fr/elections/2026/10/03/antoine-mikolajczak-candidat-attache-aux-faits-et-a-la-nuance",
         "2026-10-03")},
@@ -154,19 +165,21 @@ DECLARED = {
         "Le Figaro", "Présidentielle 2027 : adoubé par ses militants, le communiste Fabien Roussel officialise sa candidature en solitaire",
         "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-adoube-par-ses-militants-le-communiste-fabien-roussel-officialise-sa-candidature-en-solitaire-20260906",
         "2026-09-06")},
-    # "S'il n'y a pas de primaire, moi j'y vais" (May 12); the united-left primary was
-    # abandoned in July, and franceinfo's tracker says he maintains his candidacy.
-    "François Ruffin": {"source": src(
-        "LCP", "Présidentielle 2027: \"S'il n'y a pas de primaire, moi j'y vais\", annonce François Ruffin",
-        "https://lcp.fr/actualites/presidentielle-2027-s-il-n-y-a-pas-de-primaire-moi-j-y-vais-annonce-francois-ruffin",
-        "2026-05-12")},
+    "Teddy Riner": {"source": src(
+        "franceinfo", "\"La résignation n'est pas une option\" : Teddy Riner annonce sa candidature à l'élection présidentielle 2027",
+        "https://www.franceinfo.fr/elections/presidentielle/la-resignation-n-est-pas-une-option-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-2027_8274359.html",
+        "2026-11-09")},
     # Les Écologistes' members vote on Dec. 10-13 on keeping her candidacy or joining a
     # left alliance.
     "Marine Tondelier": {"source": src(
         "franceinfo", "La patronne des Ecologistes, Marine Tondelier, se déclare candidate à l'élection présidentielle de 2027",
         "https://www.franceinfo.fr/elections/presidentielle/la-patronne-des-ecologistes-marine-tondelier-se-declare-candidate-a-l-election-presidentielle-de-2027_7568824.html",
         "2025-10-22")},
-    "Éric Zemmour": {"missing": {"franceinfo"}, "source": src(
+    "Dominique de Villepin": {"source": src(
+        "LCP", "Présidentielle 2027: Dominique de Villepin officiellement candidat à l'Élysée",
+        "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372",
+        "2026-11-20")},
+    "Éric Zemmour": {"source": src(
         "BFMTV", "« Je serai candidat » : Éric Zemmour annonce sur BFMTV qu'il se présentera à l'élection présidentielle",
         "https://www.bfmtv.com/politique/elections/presidentielle/je-serai-candidat-eric-zemmour-annonce-sur-bfmtv-qu-il-se-presentera-a-l-election-presidentielle_AV-202609170947.html",
         "2026-09-17")},
@@ -185,6 +198,11 @@ DECLARED = {
         "RCF Alsace", "Présidentielles : le Mouvement Écologiste indépendant lance sa campagne depuis Strasbourg",
         "https://www.rcf.fr/articles/actualite/presidentielles-le-mouvement-ecologiste-independant-lance-sa-campagne-a",
         "2026-09-11")},
+    # Added to franceinfo's tracker by Nov. 25; not in Wikipedia's table on Nov. 28.
+    "Joël Chevé": {"article": None, "party": "La France adulte", "missing": {"wikipedia"},
+                   "role": "Masseur-kinésithérapeute, fondateur de La France adulte", "source": TRACKER},
+    "Serge Tinland": {"article": None, "party": None, "missing": {"wikipedia"},
+                      "role": "Ancien cadre de l’aéronautique", "source": TRACKER},
 }
 
 # People who are not running: polls test them, or a tracker lists them, but they have
@@ -198,12 +216,12 @@ NOT_RUNNING = {
         "source": src("Le Figaro", "Bernard Cazeneuve au Figaro : «Emmanuel Macron n’est pas responsable de tout, mais il l’est de l’essentiel»",
                       "https://www.lefigaro.fr/elections/presidentielles/bernard-cazeneuve-au-figaro-emmanuel-macron-n-est-pas-responsable-de-tout-mais-il-l-est-de-l-essentiel-20261021",
                       "2026-10-21")},
-    "Dominique de Villepin": {"status": "not-declared",
-        "fr": "Dit « se battre pour être candidat » et cherche ses parrainages, sans avoir déclaré sa candidature.",
-        "en": "Says he is “fighting to be a candidate” and is gathering sponsorships, without having declared.",
-        "source": src("franceinfo", "Présidentielle 2027 : \"Je me bats pour être candidat\", déclare Dominique de Villepin, qui revendique \"plusieurs centaines\" de parrainages",
-                      "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-je-me-bats-pour-etre-candidat-declare-dominique-de-villepin-qui-revendique-plusieurs-centaines-de-parrainages_8169629.html",
-                      "2026-08-30")},
+    "François Ruffin": {"status": "withdrawn",
+        "fr": "A retiré sa candidature le 21 novembre 2026, dans un communiqué souhaitant « bonne campagne » aux « candidats de gauche ».",
+        "en": "Withdrew on Nov. 21, 2026, in a statement wishing the “left-wing candidates” a “good campaign”.",
+        "source": src("Ouest-France", "Présidentielle : François Ruffin retire sa candidature et souhaite « bonne campagne » aux « candidats de gauche »",
+                      "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-francois-ruffin-retire-sa-candidature-2e91a6fc-e5cd-11f1-bd4e-6f30b8f49e21",
+                      "2026-11-21")},
     "François Hollande": {"status": "not-declared",
         "fr": "N’a pas déclaré de candidature ; il dit qu’il se prononcera en décembre ou en janvier.",
         "en": "Hasn’t declared; he says he will decide in December or January.",

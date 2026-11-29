@@ -5,6 +5,7 @@ votes are counted) and refresh_all.py after every full refresh.
 
     py scripts/publish.py            # every data file that changed (after a full refresh)
     py scripts/publish.py results    # the four files a results run rewrites
+    py scripts/publish.py news       # France's election news (scripts/fr/update_news.py, hourly)
     py scripts/publish.py --dry-run  # what would go out, without committing or pushing
 
 It works in a clone of its own (%LOCALAPPDATA%\\InformedVoter\\publish), never the
@@ -42,6 +43,9 @@ REFRESH_LOCK = DATA / "cache" / "refresh.lock"  # held while the race files are 
 CONFIG = Path.home() / ".informed-voter" / "publish.json"
 CLONE = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "InformedVoter" / "publish"
 RESULTS = ["data/races.json", "data/offices.json", "data/control.json", "data/status.json"]
+# What the hourly news task rewrites (owner's request, Nov. 28, 2026: France's election news
+# "updated every hour").
+NEWS = ["data/fr/actualites.json"]
 AUTHOR = ["-c", "user.name=informed-voter-refresh", "-c", "user.email=actions@users.noreply.github.com"]
 # Never prompt: a scheduled run has nobody to answer, and Git Credential Manager would
 # otherwise open a sign-in window every 10 minutes.
@@ -203,15 +207,17 @@ def stage(paths, guard):
 
 
 def publish(which, repo, branch, dry_run=False):
-    paths = RESULTS if which == "results" else data_files()
+    paths = RESULTS if which == "results" else NEWS if which == "news" else data_files()
     message = (f"Results as of {datetime.now():%b %d, %Y %H:%M}" if which == "results"
+               else f"France election news as of {datetime.now():%b %d, %Y %H:%M}" if which == "news"
                else "Refresh election data")
     for attempt in range(1, 4):
         t0 = time.time()
         sync(repo, branch)
         # A results run calls this while it holds the refresh lock itself; a full publish
-        # takes it while copying, so it never copies a race file half-written.
-        changed = stage(paths, guard=which != "results")
+        # takes it while copying, so it never copies a race file half-written. The news
+        # file isn't a race file.
+        changed = stage(paths, guard=which == "all")
         if not changed:
             if dry_run:
                 print(f"{which}: nothing new to publish")
@@ -244,7 +250,7 @@ def publish(which, repo, branch, dry_run=False):
 
 
 def main():
-    which = "results" if "results" in sys.argv[1:] else "all"
+    which = "results" if "results" in sys.argv[1:] else "news" if "news" in sys.argv[1:] else "all"
     dry_run = "--dry-run" in sys.argv[1:]
     if os.environ.get("GITHUB_ACTIONS"):
         return 0  # the cloud workflow commits its own data

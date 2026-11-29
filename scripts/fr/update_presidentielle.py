@@ -18,7 +18,7 @@ Sources, all read through the paced client in frwiki.py:
   * Who is running: Wikipedia's table, cross-checked every day against franceinfo's
     tracker of declared candidates and the hand check in `candidats_2027.py` (see there
     for how they combine). Only declared candidates are shown and averaged; people polls
-    test without a candidacy (Hollande, Villepin, Bardella) keep their poll values in the
+    test without a candidacy (Hollande, Bardella) keep their poll values in the
     line-ups but nowhere else, and second-round match-ups need two declared candidates.
 
 Averages are plain and published as such: a poll counts once however many line-ups
@@ -108,6 +108,30 @@ def head_cand(cell):
     article = next((l["title"] for l in cell["links"]
                     if l["title"] and not l["href"].startswith("http") and last and last in l["title"]), None)
     return short, abbr, article, [l["title"] for l in cell["links"] if l["title"]]
+
+
+def party_of(cell, article):
+    """The party a column header links after the photo and the person's own article
+    ("Arthaud (LO)" links a photo, Nathalie Arthaud, then Lutte ouvrière)."""
+    return next((l["title"] for l in cell["links"] if l["title"] and l["title"] != article
+                 and not l["href"].startswith("http") and "Fichier:" not in l["href"]), None)
+
+
+def header_row(rows, want):
+    """Index of the row that names the candidates: row 0 in the first-round tables since
+    mid-November 2026 (row 1 before, under a row of political families), row 1 in the
+    second-round ones. The first of the top three rows where at least `want` cells after
+    the third name a candidate's article, or None."""
+    for i, row in enumerate(rows[:3]):
+        if sum(1 for c in row[3:] if head_cand(c)[2]) >= want:
+            return i
+    return None
+
+
+def note_row(row):
+    """A full-width row between polls (an announcement, a withdrawal): every cell repeats
+    one text."""
+    return len(row) > 3 and len({W.text(c) for c in row}) == 1
 
 
 def notice_number(url):
@@ -212,20 +236,32 @@ def first_round(html_text, people, parties, notice):
             rows = t["rows"]
             if len(rows) < 4 or W.text(rows[0][0]) != "Sondeur":
                 continue
-            heads = rows[1]
+            h = header_row(rows, 3)
+            if h is None:
+                continue
+            heads = rows[h]
             cols = {}
             for j, c in enumerate(heads):
                 if j < 3 or W.text(c) in ("Autres", "Sondeur", "Date", "Échantillon"):
                     continue
                 short, abbr, article, _ = head_cand(c)
                 if not article:
+                    # A slot such as "Candidat RN": each cell names who was tested there
+                    # ("36 / Bardella"), so only stand-ins are read from it.
+                    if W.text(c).startswith("Candidat"):
+                        cols[j] = None
                     continue
                 cols[j] = article
                 people.setdefault(article, {"short": short, "abbr": abbr})
-                if abbr and len(c["links"]) > 1:
-                    parties.setdefault(abbr, c["links"][1]["title"])
+                party = party_of(c, article)
+                if abbr and party:
+                    parties.setdefault(abbr, party)
             other_col = next((j for j, c in enumerate(heads) if W.text(c) == "Autres"), None)
-            for row in rows[3:]:
+            # The rows under the header: a blank row of party colours, then the polls,
+            # with full-width notes between them.
+            for row in rows[h + 1:]:
+                if note_row(row) or len(row) < len(heads):
+                    continue
                 end = parse_end(W.text(row[1]), year)
                 url, num = notice(row[0], end)
                 if not url or not end:
@@ -237,7 +273,8 @@ def first_round(html_text, people, parties, notice):
                         continue
                     sub = stand_in(row[j])
                     if sub is None:
-                        scen[art] = v
+                        if art:
+                            scen[art] = v
                     elif sub[0]:
                         # The value is the stand-in's, never the column's candidate's.
                         scen[sub[0]] = v
@@ -267,22 +304,26 @@ def second_round(html_text, people, parties, notice):
             continue
         for t in W.tables(sec["html"])[:1]:
             rows = t["rows"]
-            if len(rows) < 4:
+            h = header_row(rows, 2)
+            if len(rows) < 3 or h is None:
                 continue
-            heads = rows[1]
+            heads = rows[h]
             cand_cols = []
             for j, c in enumerate(heads[3:], start=3):
                 short, abbr, article, _ = head_cand(c)
                 if article:
                     cand_cols.append((j, article))
                     people.setdefault(article, {"short": short, "abbr": abbr})
-                    if abbr and len(c["links"]) > 1:
-                        parties.setdefault(abbr, c["links"][1]["title"])
+                    party = party_of(c, article)
+                    if abbr and party:
+                        parties.setdefault(abbr, party)
             if len(cand_cols) != 2:
                 continue
             (ja, a), (jb, b) = cand_cols
             polls = []
-            for row in rows[3:]:
+            for row in rows[h + 1:]:
+                if note_row(row) or len(row) <= max(ja, jb):
+                    continue
                 end = parse_end(W.text(row[1]), section_year(W.text(row[1])) if re.search(r"\d{4}", W.text(row[1])) else date.today().year)
                 url, num = notice(row[0], end)
                 va, vb = number(W.text(row[ja])), number(W.text(row[jb]))
@@ -350,6 +391,10 @@ def declared(html_text):
     sec = W.section_by_title(html_text, "Candidats déclarés")
     out = {}
     for t in W.tables(sec or ""):
+        # Only the candidates' table ("Candidat (nom et âge)"): since November 2026 the
+        # section also holds the televised debates and their guests.
+        if not t["rows"] or not W.text(t["rows"][0][0]).startswith("Candidat"):
+            continue
         for row in t["rows"][1:]:
             cell = row[0]
             links = [l for l in cell["links"] if l["title"] and not l["href"].startswith("http")]
@@ -366,7 +411,8 @@ def declared(html_text):
             # A candidate without an article is keyed by name and links nowhere.
             person = [l for l in links if l["title"].split(" (")[0] in disp or disp in l["title"]]
             article = person[0]["title"] if person else disp
-            party = next((l["title"] for l in links if l not in person[:1]), None)
+            # Villepin's party cell links back to his own article: no party link then.
+            party = next((l["title"] for l in links if l["title"] != article), None)
             role = W.text(row[3]).split("\n")[0].strip() if len(row) > 3 else ""
             slogan = W.text(row[4]).split("\n")[0].strip() if len(row) > 4 else ""
             slogan = "" if slogan.startswith(("Campagne", "Positions")) else slogan
@@ -529,7 +575,9 @@ def main():
 
     # Everyone in Wikipedia's table, the hand check's declared list or the polls; people
     # without a Wikipedia article are keyed by name and link nowhere.
-    extra = {(d.get("article") or n): n for n, d in K.DECLARED.items() if "party" in d}
+    # Someone Wikipedia's table drops stays on the site while the hand check counts them.
+    extra = {(d.get("article") or n): n for n, d in K.DECLARED.items()
+             if "party" in d or "wikipedia" in d.get("missing", set())}
     articles = list(dict.fromkeys(list(decl) + list(extra) + list(people)))
     pics = frwiki.photos([a for a in articles if a not in extra or K.DECLARED[extra[a]].get("article")])
     cands = []

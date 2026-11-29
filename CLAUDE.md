@@ -73,8 +73,9 @@ polls test who isn't running with the reason and its source). A checked person k
 that status unless the trackers clearly change it, anyone else needs both trackers (the
 rules are in that file's docstring and DATA.md), and every disagreement goes to `checks`
 on the About page, to be settled in that file with a source. People polls test without
-a candidacy (Hollande, Villepin, Bardella) keep their values in the poll tables'
-line-ups and their positions on their own pages, and count nowhere else.
+a candidacy (Hollande, Bardella) keep their values in the poll tables' line-ups and their
+positions on their own pages, and count nowhere else, as do candidates who withdrew
+(Ruffin, Nov. 21) or rallied to another (Cazeneuve).
 
 **French polls: averages, never odds, refreshed daily.** Every poll counts once (a
 candidate's median across the line-ups of declared candidates a poll tested), over the
@@ -82,7 +83,29 @@ candidate's median across the line-ups of declared candidates a poll tested), ov
 source (taken from the Commission's list when Wikipedia links the pollster instead). No
 win probabilities: with a dozen candidates and two rounds a model would invent
 precision, as with open primaries. Polls refresh every day, which covers the owner's
-"every week".
+"every week". Since Nov. 28 (owner's request: "re-rank candidates by percentage of vote.
+Doing this for the first round and second round based on candidates available") the
+first-round average runs from the highest share down with each declared candidate's
+place ("3e position sur 17": `rankOf` and `place` in `js/fr/data.js`, equal averages
+sharing one), on the presidential page, the home page and each candidate page, with the
+declared candidates no poll tested named under it; the second round's match-ups of two
+declared candidates run from the closest (`rankDuels`: the trailing side's share, then the
+number of polls), each with its leader on top.
+
+**France's election news, every hour, from public media only** (owner's request, Nov. 28:
+"major news regarding the election" in the menu, "from nonbiased sources to be updated
+every hour"). "L'actualité de l'élection" (`#/fr/actualites`, `js/fr/views/actualites.js`)
+shows the stories `scripts/fr/update_news.py` keeps from the RSS feeds of franceinfo, France
+24 and RFI, which the law of Sept. 30, 1986 binds to honest, independent and pluralistic
+news, and of the parliamentary channels LCP and Public Sénat: no commercial outlet, so no
+owner's choice of stories, and the page says no outlet is neutral in everything. Headlines
+and the outlets' own summaries stay as published (French, `lang="fr"`, linked); topics and
+the declared candidates named are found by keywords, and the page says they can be wrong.
+Stories stay 14 days. The feeds send no CORS headers, so the site shows the snapshot
+(`data/fr/actualites.json`), written every hour at :05 by Task Scheduler's
+"\InformedVoter\Informed Voter news (France)" (until May 31, 2027) and sent alone to the
+live site (`publish.py news`), with `.github/workflows/news-fr.yml` as the fallback (at :20,
+skipped while the live file is under 100 minutes old). The full refresh runs it too.
 
 **Parliaments are half-circle seat charts.** "Parlement français" in the France menu
 (`#/fr/parlement`) and "U.S. Congress" in the U.S. menu (`#/congress`, added Nov. 2 at
@@ -106,7 +129,13 @@ going in; a press summary of a proposal has `quote: None` and says so on the pag
 programmes-2027.fr and votons-2027.fr (independent directories) are only finders, never
 cited. Pages that refuse scripts are read in the browser pane and their text saved for
 the quote check. Partial answers get ±1 (see DATA.md); matching (`js/fr/match.js`) uses
-the U.S. rule.
+the U.S. rule. A new program replaces the older text's rows wherever it states the
+position, re-quoted from the new text (the 2027 edition of Mélenchon's L'Avenir en commun,
+Philippe's « Croire en nous » in place of his "priorités" pages, Villepin's « Réussir à
+nouveau », all read on Nov. 28 and dated with `nov28()`, which `accessed()` keeps), and a
+cited page that now redirects elsewhere is a dead link: re-read on its new address or
+replaced. A program sent only in exchange for a name and an email address (Philippe's
+booklet) is cited from its public pages; the form is never filled in.
 
 **"Comparer avec mes opinions" works like the U.S. "Match with My views".** "Mes
 élections" has the button; it leads to the ranking (`#/fr/elections/comparer`), and a
@@ -136,14 +165,22 @@ sections, next to the minimum wage; the averages by job were removed, not relabe
 Each comparison takes every country from one source wherever one exists; a block whose
 source fails keeps its last values and is flagged `stale`. Each country takes its flag's
 color (owner's request, Nov. 3; see Conventions). Each tab ends with the declared
-candidates' stances on its questions; nothing is inferred from the figures.
+candidates' stances on its questions; nothing is inferred from the figures. Since Nov. 28
+(owner's request: "updating the major issues statistics up to this month if possible")
+inflation, immigration and crime also come by the month: INSEE's consumer price index
+(BDM over SDMX, `insee_cpi`), whose provisional figure for the current month is out at its
+end and is marked "p", Eurostat's monthly first-time asylum applications (`asylum_m`, EU
+countries only) and the SSMSI's monthly series for France (`crime_m`, seasonally adjusted
+except homicides).
 
 **Menus (owner's request, Nov. 3).** The U.S. menu puts "Which country?" just above
 "About the data". The France menu has no "Les prochaines élections" entry (the calendar
 page and `#/fr/calendrier` stay, linked from the home page) and gains "Les grands enjeux".
 Since Nov. 25 the U.S. menu also has "The 2028 presidential field" after "Upcoming
 elections". "What the winners raised" was in it from Nov. 25 to Nov. 27, when the owner
-moved the money onto each politician's card (see that decision).
+moved the money onto each politician's card (see that decision). Since Nov. 28 the France
+menu has "L'actualité de l'élection" ("Major news regarding the election") just after
+"Présidentielle 2027 : les deux tours".
 
 **Donations: PayPal, then Cash App** (owner's request, Nov. 3). Both "Support the site"
 pages (`#/donate`, `#/fr/soutenir`) show "Donate via PayPal" (`DONATE_URL` in
@@ -682,30 +719,48 @@ Wyoming); pending are MN-1's recount and the offices that Iowa's and Connecticut
 legislatures canvass in January (`legislature`). What the winners raised: 467 winners,
 $2.2 billion through Oct. 14.
 
-France (Nov. 2, 2026): the 2027 presidential dates, candidates and polls refresh daily
+France (Nov. 28, 2026): the 2027 presidential dates, candidates and polls refresh daily
 from French Wikipedia (who is running cross-checked with franceinfo and
-`candidats_2027.py`), parties and Parliament daily, the calendar and positions every
-run: 35 declared candidates of the 47 people listed or polled, 44 first-round polls, 7
-second-round match-ups. 27 declared candidates have sourced positions, 851 in all (902
-with Villepin, Cazeneuve and Bardella, kept for reference): Tondelier 80, Mélenchon 63,
-Glucksmann 60, Roussel 51, Attal 48, Dupont-Aignan 47, Lisnard and Asselineau 46,
-Philippe 43, Le Pen, Retailleau and Philippot 41, Branco 38, Legendre 35, Ruffin 34,
-Zemmour 24, Kazib 20, Arthaud and Bertrand 16, Polony, Markovic and Bouamrane 11, Labib
-10, Batho 6, Becht 5, Egger 4, Mikolajczak 3. Asselineau's come from his 2022 program
-(the UPR has published none for 2027), Bardella's from the RN's 2024 programs he led,
-Markovic's from the Parti animaliste's 2022 and 2024 programs (none for 2027), Becht's
-and Polony's from interviews (Sud Radio; Pleinchamp for Polony), Legendre's from his
-manifesto (a Google Doc), Egger's from her party's program, which is limited to
-institutions on purpose, and Mikolajczak's from a tract until Équinoxe's program comes
-out on Nov. 4. Platret, Durif, Lalanne, Mathieu, Mlekuz, Billetdoux, Collovati and Rohou
-have no program or usable statement yet. Each candidate has a page
+`candidats_2027.py`), parties and Parliament daily, the news every hour, the calendar and
+positions every run. Who is running (Nov. 28 check): 38 declared candidates of the 50
+people listed or polled; since Nov. 2 Riner (Nov. 9) and Villepin (Nov. 20) declared,
+Ruffin withdrew (Nov. 21), and Chevé and Tinland joined franceinfo's tracker, while
+Wikipedia dropped Egger and Mikolajczak, who stay. Polls: 55 first-round polls, 11 of
+them in the window (Oct. 29 to Nov. 26), averaging Le Pen 33.7, Mélenchon 17.9, Philippe
+12.2, Glucksmann 11.7, Lisnard 10.2, Attal 7.0, Retailleau 5.9, Zemmour 3.5, Riner 3.4,
+Tondelier 2.5, Dupont-Aignan 2.0, Roussel and Villepin 1.9, Polony 1.7, Asselineau 1.0,
+Arthaud 0.8 and Bouamrane 0.6, with the 21 other declared candidates untested; 7
+second-round match-ups, closest first: Le Pen beats Lisnard 55-45, Philippe 56.4-43.6,
+Attal 56.5-43.5, Glucksmann 57.8-42.2, Retailleau 58-42 (last polled Aug. 25, so shown as
+stale) and Mélenchon 66.9-33.1, and Philippe beats Mélenchon 61-39. 28 declared candidates
+have sourced positions, 921 in all (989 with Ruffin, Cazeneuve and Bardella, kept for
+reference): Tondelier 80, Mélenchon 78, Philippe 63, Glucksmann 60, Villepin 58, Roussel 51,
+Lisnard 50, Attal 48, Dupont-Aignan 47, Asselineau 46, Le Pen 43, Philippot and Retailleau
+41, Branco 38, Legendre 35, Zemmour 24, Kazib 20, Arthaud and Bertrand 16, Bouamrane,
+Markovic and Polony 11, Labib 10, Batho 6, Becht and Riner 5, Egger 4, Mikolajczak 3.
+Mélenchon's come from the 2027 edition of L'Avenir en commun (Nov. 6), Villepin's from
+« Réussir à nouveau » (Nov. 20), Philippe's from « Croire en nous » (Nov. 18, theme by theme
+on his site), Riner's from LCP's account of his proposals and a France 24 report (he has
+no program yet); Asselineau's from his 2022 program (the UPR has published none for 2027),
+Bardella's from the RN's 2024 programs he led, Markovic's from the Parti animaliste's 2022
+and 2024 programs (none for 2027), Becht's and Polony's from interviews (Sud Radio;
+Pleinchamp for Polony), Legendre's from his manifesto (a Google Doc), Egger's from her
+party's program, which is limited to institutions on purpose, and Mikolajczak's from a
+tract. Platret, Durif, Lalanne, Mathieu, Mlekuz, Billetdoux, Collovati, Rohou, Chevé and
+Tinland have no program or usable statement yet. Each candidate has a page
 (`#/fr/candidat/<id>`), dated by the latest day its sources were read (`accessed`, set
-by `READ`, `LATER` and `later()` in `positions_2027.py`). Parliament (Nov. 2 build):
-Assemblée nationale 574 of 577 seats filled, 11 groups and the non-attached; Sénat 348,
-9 groups and three senators in none. "Les grands enjeux" (Nov. 3 build): all 20 blocks
-read, none stale; Eurostat's 2022 median hourly pay in 17 sectors for the six EU
-countries; INSEE's 2025 salaries (median €2,238 net a month, women €2,128, men €2,328),
-the ONS's 2022 and 2026 earnings surveys and PISA 2025 typed in by hand.
+by `READ`, `LATER`, `later()` and `nov28()` in `positions_2027.py`). News (first hourly
+runs, Nov. 28): 96 stories from all seven feeds (LCP 36, franceinfo 35, Public Sénat 11,
+RFI and France 24 7 each). Parliament (Nov. 2 build): Assemblée nationale 574 of 577
+seats filled, 11 groups and the non-attached; Sénat 348, 9 groups and three senators in
+none. "Les grands enjeux" (Nov. 28 build): all 23 blocks read, none stale (193 KB);
+consumer prices up 2.9% over a year in November (INSEE's provisional figure), the HICP
+up 3.7% in October (EU 4.0%), 10,610 first-time asylum applicants in October (15.4 per
+100,000 inhabitants), and over the 12 months to October 1,313 homicide victims (+4.3%)
+and 171,018 recorded victims of sexual violence (+30.5%); Eurostat's 2022 median hourly
+pay in 17 sectors for the six EU countries; INSEE's 2025 salaries (median €2,238 net a
+month, women €2,128, men €2,328), the ONS's 2022 and 2026 earnings surveys and PISA 2025
+typed in by hand.
 
 ## Conventions
 
@@ -911,7 +966,10 @@ the ONS's 2022 and 2026 earnings surveys and PISA 2025 typed in by hand.
 - **Trackers of declared candidates disagree.** On Nov. 2 franceinfo's left out Zemmour
   and Bertrand (both announced) and listed Lassalle (a statement conditional on a
   fundraiser); Wikipedia still listed Cazeneuve (now helping Glucksmann) and missed five
-  people franceinfo had. Neither is enough alone, hence `candidats_2027.py`.
+  people franceinfo had. Neither is enough alone, hence `candidats_2027.py`. On Nov. 28
+  Wikipedia's table had dropped Egger and Mikolajczak with no withdrawal reported anywhere
+  (franceinfo still lists both), and franceinfo's had added two people Wikipedia doesn't
+  list (Chevé, Tinland).
 - **Wikipedia links some poll rows to the pollster's own page** instead of the
   Commission des sondages notice, which used to drop the poll from the average.
   `notice_finder` takes the one vote-intention notice from that pollster filed within ten
@@ -1140,7 +1198,10 @@ the ONS's 2022 and 2026 earnings surveys and PISA 2025 typed in by hand.
   escape: it renders the same but is invisible in a diff, so search for the character.
 - **`L()` must run at render time, and a local `L` hides it.** A label table built when its
   module loads keeps the language of that moment, so tables hold `[fr, en]` pairs or a
-  `_FR` map; a variable named `L` inside a view silently replaced the helper.
+  `_FR` map; a variable named `L` inside a view silently replaced the helper. In French
+  `L()` also returns a plain string (`frType` calls `String()`), so an `html` fragment
+  passed through it is escaped again by the template it lands in: the open-primary race
+  pages' French headline printed its `<span>` tags. Write `raw(L(html…, html…))`.
 - **No feed says which states have certified.** Trackers count states without naming them
   (The Center Square's 22 on Nov. 24), and a deadline says nothing about whether a board
   met; each state is entered by hand from its own announcement.
@@ -1207,6 +1268,40 @@ the ONS's 2022 and 2026 earnings surveys and PISA 2025 typed in by hand.
   Democrats list Puerto Rico's Resident Commissioner under the territory's name alone, and the
   Blue Dogs' and the Governance PAC's pages give names without districts. Each reader needs a
   minimum number of members, so a redesigned page fails loudly and the last read is kept.
+- **French Wikipedia changed its poll tables in mid-November.** The first-round tables lost
+  their row of political families, so the candidates' names moved from row 1 to row 0 (the
+  second-round tables keep row 1), each name cell links a photo, the person and then the
+  party, and full-width notes (an announcement, a withdrawal) sit between polls. Reading
+  row 1 found 0 polls from Nov. 16 to 28, and the old file stayed. `header_row` takes the
+  first of the top three rows that names candidates, `party_of` the link after the
+  person's, and `note_row` skips the notes. The "Candidats déclarés" section also gained
+  tables of televised debates, so `declared()` reads only tables whose first header
+  starts with "Candidat".
+- **Légifrance, Ouest-France and the RN's site refuse scripts**: a bot check, a 403, and a
+  307 to a JavaScript check (Sucuri) on rassemblementnational.fr. None is got around: the
+  pages are read in the browser pane (Ouest-France's report of Ruffin's withdrawal, the RN
+  pages cited for Le Pen).
+- **Eurostat's HICP reaches a month about two weeks after INSEE's provisional CPI**, which
+  comes out on the month's last working days (status "P"). Only INSEE's database gives the
+  current month, so `insee_cpi` carries it, marked "p" like Eurostat's provisional values.
+- **The SSMSI's monthly file** (`serieschrono-datagouv.csv`) is Windows-1252, writes months
+  as "2026M10", mixes yearly and monthly rows (`Periodicite`) and adjusts every series
+  for seasons and working days except homicides.
+- **A padded chart axis can dip under zero**: the monthly counts' axis did. `drawLine` takes
+  `floor` (enjeux.js passes 0 when no value is negative); the U.S. charts don't pass it.
+- **`accessed()` used to date every source of a candidate in `LATER` Nov. 2**, Nov. 28
+  sources included; it now moves only the default Oct. 28 date.
+- **Saved page text puts a space where an inline tag was** ("vote</span>, sans" reads
+  "vote , sans"), so the quote check drops a space before `,` `.` `)` and after `(`. Write
+  the quote as the page prints it.
+- **Programs reword between editions.** The 2027 L'Avenir en commun rephrases many of the
+  2025 edition's proposals, so each quote is checked against the edition it cites, and
+  what the new edition doesn't repeat stays cited from the old one.
+- **Campaign and news sites move pages, and a redirect can hide it.** Philippe's four
+  "priorités" pages now redirect to his program's index (a 200 at the end of a redirect is
+  still a dead link: check where it lands), Solution Démocratique moved its pages under
+  `/notre-solution/`, and Europe 1 changes an article's address when it changes the
+  headline (the old one redirects).
 
 ## Open questions
 
@@ -1230,14 +1325,15 @@ the ONS's 2022 and 2026 earnings surveys and PISA 2025 typed in by hand.
   the five a match percentage needs (Mayes, AZ-AG; Myricks, ID-LG; Brown, MD-AG;
   Ahern, RI-AG). Campaign sites, VOTE411 and newsroom questionnaires, as for House
   challengers, should fill in the rest.
-- France: 27 of the 35 declared candidates have sourced positions (851, Nov. 2, 2026),
+- France: 28 of the 38 declared candidates have sourced positions (921, Nov. 28, 2026),
   but most cover only 10 to 80 of the 144 questions; Mikolajczak (3) and Egger (4) are
-  below the 5 a match percentage needs, and Becht (5) and Batho (6) just above. Eight have
-  none yet (Platret, Durif, Lalanne, Mathieu, Mlekuz, Billetdoux, Collovati, Rohou), and
-  no candidate's text answers q051, q063, q084, q124, q126, q127, q129, q130, q131 or
-  q143. Programs still to come (Équinoxe Nov. 4, Zemmour, the UPR's 2027 one), debates
-  and newsroom questionnaires should fill this in. Parties show Wikipedia's ideology
-  terms; paraphrased program points would need the same research.
+  below the 5 a match percentage needs, and Becht and Riner (5) and Batho (6) just above.
+  Ten have none yet (Platret, Durif, Lalanne, Mathieu, Mlekuz, Billetdoux, Collovati,
+  Rohou, Chevé, Tinland), and no candidate's text answers q051, q063, q084, q129, q130 or
+  q131. Programs still to come (Équinoxe's, Zemmour's, the UPR's 2027 one, Riner's, the
+  second volume of Philippe's), debates and newsroom questionnaires should fill this in.
+  Parties show Wikipedia's ideology terms; paraphrased program points would need the same
+  research.
 - France by address: the commune, department and region are known, but not the
   legislative circonscription (577 districts; needs a district map) or local
   by-elections, so "next elections" is the national calendar filtered by place.
@@ -1296,11 +1392,16 @@ the ONS's 2022 and 2026 earnings surveys and PISA 2025 typed in by hand.
   12) within a 150-minute budget (`INFORMED_VOTER_BUDGET_MINUTES`). All of it reaches the
   cloud when the owner pushes the code from GitHub Desktop; the files missing from the
   repository (`officeholders.json`, `president-2028.json`, `legislators/`, `certified.json`)
-  are built on the first run after that.
-- France's polls: since the night of Nov. 16, `scripts/fr/update_presidentielle.py` parses 0
-  first-round polls (and 31 declared candidates) from French Wikipedia and keeps the old
-  file, so the average here is the Nov. 16 build's and the live site's is Nov. 5's. The
-  article's poll tables have probably changed layout; not looked into yet.
+  are built on the first run after that. On Nov. 28 at 8:56 and 8:57 a.m. CST the owner
+  pushed "Update 3.0" and "Update 3.1": that morning's code, and its data files with it,
+  those four included.
+- France's news and polls on the live site: the code online is the owner's Nov. 28
+  morning push, from before the news page, the polls parser's fix and the ranking, and its
+  France polls file is the Nov. 17 build (34 declared candidates, 50 polls). The hourly
+  news, the Nov. 28 polls and ranking and the new positions reach www.informedvoter.io once
+  this code is pushed from GitHub Desktop (the news workflow then runs in the cloud) or git
+  is signed in on this computer (`publish.py`). The polls parser was fixed on Nov. 28 (see
+  Pitfalls).
 - Governors: the 21 who leave office in January have no positions of their own on the site
   except Newsom, DeSantis and Whitmer (from the 2028 research); the state pages show their
   successors. The 36 elected in 2026 have 10 to 35 positions each (15 the median), well short

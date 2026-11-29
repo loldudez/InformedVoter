@@ -18,7 +18,13 @@ Sources, read once a day by scripts/refresh_all.py:
   * The U.S. Bureau of Labor Statistics (public API, no key): median usual weekly
     earnings of full-time wage and salary workers (Current Population Survey).
   * France's Interior Ministry statistics service (SSMSI), on data.gouv.fr: crimes
-    recorded by the police and the gendarmerie, by region, added up for France.
+    recorded by the police and the gendarmerie, by region, added up for France, and
+    since Nov. 28, 2026 its monthly series for France (through the month before last).
+  * INSEE's macroeconomic database (SDMX, no key), since Nov. 28, 2026: the consumer
+    price index's annual change, all items and its main groups, whose provisional
+    estimate for a month comes out at that month's end, two weeks before Eurostat's.
+  * Eurostat's monthly first-time asylum applicants, since Nov. 28, 2026, the most
+    recent immigration figure (EU countries only).
   * Publications with no API (INSEE's 2025 salaries, the ONS earnings survey, PISA
     2025) are typed in enjeux_sources.py, each checked against its page.
 
@@ -46,6 +52,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -63,6 +70,34 @@ OECD = "https://sdmx.oecd.org/public/rest/data"
 WB = "https://api.worldbank.org/v2/country"
 BLS = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 SSMSI = "https://www.data.gouv.fr/api/1/datasets/621df2954fa5a3b5a023e23c/"
+SSMSI_CHRONO = "https://www.data.gouv.fr/api/1/datasets/62b02e970a264df3467b6c42/"
+INSEE_BDM = "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/"
+
+# INSEE's consumer price index (2025 base), France, all households: the annual change
+# ("glissement annuel") of all items and of its main groups, by series id (idbank).
+INSEE_CPI = {"00": "011814632", "NRG": "011813866", "ALIM": "011813719", "SERV": "011813908",
+             "MANUF": "011813782", "TABAC": "011814112"}
+
+# The SSMSI's monthly series for France, keyed as the yearly indicators: by how the
+# series' title starts, and for physical violence by its "Detail_complementaire".
+CRIME_MONTHLY = {
+    "Cambriolages de logement": "Cambriolages de logement",
+    "Destructions et dégradations volontaires": "Destructions et dégradations volontaires",
+    "Escroqueries et les fraudes": "Escroqueries et fraudes aux moyens de paiement",
+    "Homicides enregistrés": "Homicides",
+    "Trafic de stupéfiants": "Trafic de stupéfiants",
+    "Usage de stupéfiants": "Usage de stupéfiants",
+    "Violences sexuelles": "Violences sexuelles",
+    "Vols avec armes": "Vols avec armes",
+    "Vols d'accessoires sur véhicules": "Vols d'accessoires sur véhicules",
+    "Vols dans les véhicules": "Vols dans les véhicules",
+    "Vols de véhicule": "Vols de véhicule",
+    "Vols sans violence enregistrés": "Vols sans violence contre des personnes",
+    "Vols violents sans arme": "Vols violents sans arme",
+}
+VIOLENCE_MONTHLY = {"Violences physiques hors du cadre familial": "Violences physiques hors cadre familial",
+                    "Violences physiques intrafamiliales": "Violences physiques intrafamiliales"}
+UNIT_ONE = {"Infractions": "Infraction", "Victimes": "Victime", "Véhicules": "Véhicule"}
 
 # The countries compared, keyed as on the page; the OECD and the World Bank use ISO3.
 ISO3 = {"FR": "FRA", "DE": "DEU", "BE": "BEL", "IT": "ITA", "ES": "ESP", "NL": "NLD", "UK": "GBR", "US": "USA"}
@@ -248,6 +283,29 @@ def b_cpi_ukus():
                                "consumer prices (national indices), annual rate"), "series": oecd_series(rows, d=1)}
 
 
+def b_insee_cpi():
+    """INSEE's consumer price index for France: its provisional estimate for a month
+    comes out on that month's last working days (status "P", kept as Eurostat's "p"),
+    two weeks before the final figures and Eurostat's HICP."""
+    names = {v: k for k, v in INSEE_CPI.items()}
+    root = ET.fromstring(get(f"{INSEE_BDM}{'+'.join(INSEE_CPI.values())}?startPeriod=2025-01"))
+    series, updated = {}, ""
+    for s in root.iter():
+        if not s.tag.endswith("Series") or s.get("IDBANK") not in names:
+            continue
+        updated = max(updated, s.get("LAST_UPDATE", ""))
+        pts = [[o.get("TIME_PERIOD"), num(o.get("OBS_VALUE"), 1)] + (["p"] if o.get("OBS_STATUS") == "P" else [])
+               for o in s if o.tag.endswith("Obs") and o.get("OBS_VALUE") not in (None, "", "NaN")]
+        series[names[s.get("IDBANK")]] = sorted(pts)
+    if "00" not in series or not series["00"]:
+        raise ValueError("INSEE: no all-items consumer price index")
+    return {"source": {"fr": "Insee, indice des prix à la consommation (IPC, base 2025), ensemble des ménages, glissement annuel",
+                       "en": "INSEE, consumer price index (CPI, 2025 base), all households, annual rate",
+                       "dataset": "IPC-2025", "updated": updated[:10],
+                       "url": f"https://www.insee.fr/fr/statistiques/serie/{INSEE_CPI['00']}"},
+            "series": series}
+
+
 def b_unemp():
     recs, meta = eurostat("une_rt_m", "2015-01", geo=EU_GEO, s_adj="SA", age="TOTAL", sex="T", unit="PC_ACT")
     return {"source": src_estat(meta, "taux de chômage mensuel (BIT), corrigé des variations saisonnières",
@@ -344,6 +402,15 @@ def b_permits_fr():
             "series": by(recs, key="reason", d=0)}
 
 
+def b_asylum_m():
+    """First-time asylum applicants by month (Eurostat, EU countries only): the latest
+    immigration figure, a month or two behind, and later for some countries."""
+    recs, meta = eurostat("migr_asyappctzm", "2023-01", geo=EU_GEO, citizen="TOTAL", sex="T", age="TOTAL",
+                          applicant="FRST", unit="PER")
+    return {"source": src_estat(meta, "premières demandes d’asile, par mois", "first-time asylum applicants, by month"),
+            "series": by(recs, d=0)}
+
+
 def b_crime_fr():
     meta = json.loads(get(SSMSI))
     res = next(r for r in meta["resources"] if r["format"] == "csv" and r["title"].startswith("REG "))
@@ -376,6 +443,49 @@ def b_crime_fr():
                        "url": meta.get("page") or "https://www.data.gouv.fr/fr/datasets/621df2954fa5a3b5a023e23c/",
                        "updated": (res.get("last_modified") or "")[:10], "file": res["title"]},
             "population": {str(y): n for y, n in sorted(popn.items())}, "indicators": out}
+
+
+def b_crime_m():
+    """The SSMSI's monthly series for France ("base des séries chronologiques"), more
+    recent than the yearly base: seasonally and working-day adjusted (CVS-CJO) except
+    homicides, revised every month."""
+    meta = json.loads(get(SSMSI_CHRONO))
+    res = next(r for r in meta["resources"] if r["format"] == "csv")
+    # The file has been Windows-1252 so far; UTF-8 is tried first in case that changes.
+    raw = get(res["url"], timeout=300)
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252")
+    out = {}
+    for r in csv.DictReader(io.StringIO(text), delimiter=";"):
+        if r["Periodicite"] != "Mensuelle" or r["Zone_geographique"] != "France" or r["Statistique"] != "Nombre":
+            continue
+        title = r["Titre"]
+        if title.startswith("Violences physiques"):
+            key = VIOLENCE_MONTHLY.get(r["Detail_complementaire"])
+        else:
+            key = next((v for k, v in CRIME_MONTHLY.items() if title.startswith(k)), None)
+        if not key or r["Valeurs"] in ("", "NA"):
+            continue
+        period = r["Unite_temps"].replace("M", "-")  # "2026M10" -> "2026-10"
+        s = out.setdefault(key, {"unit": UNIT_ONE.get(r["Unite_de_compte"], r["Unite_de_compte"]),
+                                 "adjusted": "CVS-CJO" in title or "CVS-CJO" in r["Detail_complementaire"],
+                                 "title": title, "points": {}})
+        if s["title"] != title:
+            raise ValueError(f"two monthly series for {key}: {s['title']!r} and {title!r}")
+        s["points"][period] = round(float(r["Valeurs"].replace(",", ".")))
+    if len(out) < 12:
+        raise ValueError(f"the SSMSI's monthly file has {len(out)} of the {len(CRIME_MONTHLY) + 2} series")
+    series = {}
+    for key, s in out.items():
+        pts = sorted(s.pop("points").items())
+        series[key] = s | {"series": [[p, n] for p, n in pts]}
+    return {"source": {"fr": "Ministère de l’Intérieur (SSMSI), base des séries chronologiques, séries mensuelles pour la France",
+                       "en": "Interior Ministry (SSMSI), time-series database, monthly series for France",
+                       "url": meta.get("page") or "https://www.data.gouv.fr/datasets/62b02e970a264df3467b6c42",
+                       "updated": (res.get("last_modified") or "")[:10], "file": res["title"]},
+            "series": series}
 
 
 def b_homicide():
@@ -464,9 +574,10 @@ def b_rates():
 
 
 BLOCKS = {
-    "hicp": b_hicp, "cpi_ukus": b_cpi_ukus, "unemp": b_unemp, "unemp_ukus": b_unemp_ukus, "gdp_q": b_gdp_q,
-    "gdp_a": b_gdp_a, "debt": b_debt, "gdp_pc": b_gdp_pc, "min_wage": b_min_wage, "population": b_population,
-    "migrant_share": b_migrant_share, "migration": b_migration, "permits_fr": b_permits_fr, "crime_fr": b_crime_fr,
+    "hicp": b_hicp, "cpi_ukus": b_cpi_ukus, "insee_cpi": b_insee_cpi, "unemp": b_unemp, "unemp_ukus": b_unemp_ukus,
+    "gdp_q": b_gdp_q, "gdp_a": b_gdp_a, "debt": b_debt, "gdp_pc": b_gdp_pc, "min_wage": b_min_wage,
+    "population": b_population, "migrant_share": b_migrant_share, "migration": b_migration,
+    "permits_fr": b_permits_fr, "asylum_m": b_asylum_m, "crime_fr": b_crime_fr, "crime_m": b_crime_m,
     "homicide": b_homicide, "inequality": b_inequality, "education": b_education, "earnings_eu": b_earnings_eu,
     "earnings_us": b_earnings_us, "rates": b_rates,
 }

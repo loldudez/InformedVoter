@@ -11,10 +11,12 @@ import { candidat } from './views/candidat.js';
 import { comparer } from './views/comparer.js';
 import { parlement } from './views/parlement.js';
 import { enjeux } from './views/enjeux.js';
+import { actualites } from './views/actualites.js';
 
 export const FR_ROUTES = [
   [/^\/fr$/, frHome],
   [/^\/fr\/presidentielle$/, presidentielle],
+  [/^\/fr\/actualites$/, actualites],
   [/^\/fr\/candidat\/([a-z0-9-]+)$/, candidat],
   [/^\/fr\/region\/(\d{2})$/, regionView],
   [/^\/fr\/departement\/(\w{2,3})$/, departementView],

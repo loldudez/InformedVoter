@@ -6,7 +6,7 @@ import { html, raw } from '../../util.js';
 import { icon } from '../../icons.js';
 import { L } from '../../i18n.js';
 import { frStore } from '../store.js';
-import { loadPres, loadRegions, loadDepartements, loadCities, loadCalendar, mainCandidates, isCurrentDuel, fmtDay, fmtInt } from '../data.js';
+import { loadPres, loadRegions, loadDepartements, loadCities, loadCalendar, mainCandidates, isCurrentDuel, rankDuels, fmtDay, fmtInt } from '../data.js';
 import { countdown, averageBars, duelCard } from '../components.js';
 import { drawFrance } from '../map.js';
 import { upcomingFor, electionTile } from '../elections.js';
@@ -27,7 +27,8 @@ export const frHome = {
     const ad = frStore.get().address;
     const mine = cal ? upcomingFor(cal, ad).slice(0, 4) : [];
     const rows = pres ? mainCandidates(pres, 2) : [];
-    const duels = pres ? pres.r2.filter((d) => isCurrentDuel(d, pres)).slice(0, 4) : [];
+    // Ranked by vote share, the closest first (rankDuels).
+    const duels = pres ? rankDuels(pres.r2.filter((d) => isCurrentDuel(d, pres))).slice(0, 6) : [];
     const answered = frStore.answered();
     return html`<div class="wrap page stack-lg">
       <section class="fr-hero card">
@@ -71,7 +72,7 @@ export const frHome = {
             `${pres.r1.average.polls} sondages publiés du ${fmtDay(pres.r1.average.from, { year: false })} au ${fmtDay(pres.r1.average.to)}. Chaque sondage compte une fois ; le trait clair montre l’écart entre sondages.`,
             `${pres.r1.average.polls} polls published ${fmtDay(pres.r1.average.from, { year: false })} to ${fmtDay(pres.r1.average.to)}. Each poll counts once; the light band shows the spread between polls.`,
           )}</p></div>
-          ${averageBars(pres, rows)}
+          ${averageBars(pres, rows, { ranked: true })}
           <a class="btn btn-sm" href="#/fr/presidentielle">${L('Tous les sondages et hypothèses', 'Every poll and line-up')} ${icon.chevronRight()}</a>
         </div>
         <div class="card stack">

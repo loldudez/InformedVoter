@@ -44,17 +44,63 @@ def later(source):
     return {**source, "accessed": READ_LATER}
 
 
+# Sources read on November 28 (Mélenchon's 2027 program, Riner's first statements). A
+# candidate in LATER keeps this date: main() moves only October 28 dates to November 2.
+READ_NOV28 = "2026-11-28"
+
+
+def nov28(source):
+    return {**source, "accessed": READ_NOV28}
+
+
 # Jean-Luc Mélenchon (La France insoumise) ---------------------------------------
-# His campaign site presents L'Avenir en commun (2025 edition) as his program, while a
-# new edition is prepared; its chapter pages no longer load, so the program is cited
-# from the Wayback Machine's copy of the PDF, page by page.
+# L'Avenir en commun's 2027 edition came out on Nov. 6, 2026, as a book and chapter by
+# chapter on his campaign site (melenchon2027.fr/programme/livre/), read on Nov. 28.
+# Positions it states, in the 2025 wording or a new one, cite its chapter; what it
+# doesn't repeat stays cited from the 2025 edition (the Wayback Machine's copy of the
+# PDF, page by page) or the campaign's notes on public accounts and housing.
 AEC = "https://web.archive.org/web/20250603222117/https://programme.lafranceinsoumise.fr/wp-content/uploads/2025/02/A5-PROGRAMME-SITE.pdf"
 CNAP = "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
 BTP = "https://melenchon2027.fr/wp-content/uploads/2026/09/M-27-PLAN-BTP-LOGEMENT.pdf"
+AEC27 = "https://melenchon2027.fr/programme/livre/"
+AEC27_PARTS = {"eco": "pour-une-bifurcation-ecologique-et-sociale", "econ": "une-economie-au-service-des-besoins",
+               "soc": "mettre-en-securite-sociale", "futur": "le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite",
+               "6r": "fonder-la-6e-republique", "monde": "un-monde-ordonne"}
+AEC27_CHAPTERS = {
+    ("eco", 2): "Produire nous-mêmes pour répondre aux besoins",
+    ("eco", 3): "Les grands chantiers de la bifurcation écologique",
+    ("econ", 1): "L’ère d’un nouveau collectivisme",
+    ("econ", 2): "Partager les richesses",
+    ("soc", 1): "À chacun selon ses besoins",
+    ("soc", 2): "Une République de l’égalité réelle et des droits nouveaux",
+    ("soc", 3): "Entrer pleinement dans l’ère de l’émancipation des femmes",
+    ("soc", 4): "Faire triompher l’égalité contre le racisme et les discriminations",
+    ("futur", 1): "Les nouveaux droits de l’espèce : protéger les biens communs",
+    ("futur", 2): "Élever le niveau d’éducation et de savoirs",
+    ("futur", 4): "Faire de la santé un enjeu global",
+    ("6r", 1): "Le pouvoir au peuple",
+    ("6r", 2): "Libertés publiques et sûreté",
+    ("6r", 3): "Une France sans déserts de droits",
+    ("monde", 1): "Se libérer du libéralisme en Europe",
+    ("monde", 2): "Une France indépendante au service de la paix",
+    ("monde", 3): "Les nouvelles coopérations de la diplomatie altermondialiste",
+}
+DOSSIER27 = "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE_0611_PROGRAMME_ST.pdf"
 
 
 def aec(p):
     return src(f"L’Avenir en commun, programme de La France insoumise (2025), p. {p}", f"{AEC}#page={p}", "2025-02")
+
+
+def aec27(part, n):
+    """A chapter of L'Avenir en commun's 2027 edition (published Nov. 6, 2026)."""
+    return nov28(src(f"L’Avenir en commun (édition 2027), chapitre « {AEC27_CHAPTERS[part, n]} », melenchon2027.fr",
+                     f"{AEC27}{AEC27_PARTS[part]}/chapitre{n}", "2026-11-06"))
+
+
+def dossier27(p):
+    return nov28(src(f"Dossier de presse du programme L’Avenir en commun 2027, melenchon2027.fr, p. {p}",
+                     f"{DOSSIER27}#page={p}", "2026-11-07"))
 
 
 def cnap(p):
@@ -69,74 +115,90 @@ def aec2(p):
     return later(aec(p))
 
 
-LFI_ISLAMOPHOBIE = "Mettre en place un plan interministériel pour analyser, prévenir et lutter contre l’islamophobie et l’antisémitisme en France"
-LFI_FOSSILES = "Sortir des énergies carbonées : arrêter les subventions aux énergies fossiles, y compris à l’étranger"
 LFI_CLIM = "installerons en cas de besoin des dispositifs de climatisation moins énergivores"  # schools, EHPAD, hospitals
-LFI_FRAIS = "Abroger l’augmentation des frais d’inscription décidée par Macron pour les étudiants étrangers"
+LFI27_RACISME = "Mettre en œuvre un plan d’action pour analyser, prévenir et lutter contre l’islamophobie, l’antisémitisme et toutes les formes de racisme"
+LFI27_FOSSILES = "Arrêter les subventions aux énergies fossiles, y compris à l’étranger"
+LFI27_GRATUITE = "Instaurer la gratuité de l’enseignement supérieur, de la licence au doctorat, quelle que soit la nationalité des étudiants"
 MELENCHON = [
-    ("q001", -2, aec(10), "La Ve République a fait son temps."),
-    ("q002", 2, aec(11), "Abolir la monarchie présidentielle"),
-    ("q003", 2, aec(11), "Abolir les procédures de « votes forcés » du Parlement comme l’article 49.3 de la Constitution de la Ve République"),
-    ("q004", 2, aec(11), "Élire l’Assemblée nationale au scrutin proportionnel"),
-    ("q005", 2, aec(12), "Donner le droit de vote à 16 ans"),
-    ("q006", 2, aec(12), "mettre en place le vote obligatoire"),
-    ("q007", 2, aec(12), "Instaurer le Référendum d’initiative citoyenne (RIC), par lequel les citoyens qui réunissent suffisamment de signatures peuvent révoquer des élus, proposer ou abroger une loi"),
-    ("q008", 2, aec2(13), "Rendre effectif le principe du non-cumul des mandats et des indemnités, y compris dans le temps"),
-    ("q010", 2, aec(12), "Durcir les règles contre les conflits d’intérêts et interdire le pantouflage"),
-    ("q013", 2, aec(26), "en appliquant le principe de progressivité : plus on gagne d’argent, plus on contribue au bien public"),
-    ("q014", 2, aec(26), "Rétablir et renforcer l’impôt de solidarité sur la fortune (ISF), incluant un volet climatique visant à taxer les gros pollueurs"),
+    ("q001", -2, aec27("6r", 1), "La Ve République a fait son temps."),
+    ("q002", 2, aec27("6r", 1), "Abolir la monarchie présidentielle"),
+    ("q003", 2, aec27("6r", 1), "Abolir les procédures de « votes forcés » du Parlement comme l’article 49.3 de la Constitution de la Ve République"),
+    ("q004", 2, aec27("6r", 1), "Élire l’Assemblée nationale au scrutin proportionnel"),
+    ("q005", 2, aec27("6r", 1), "Donner le droit de vote à 16 ans"),
+    ("q006", 2, aec27("6r", 1), "mettre en place le vote obligatoire"),
+    ("q007", 2, aec27("6r", 1), "Instaurer le référendum d’initiative citoyenne (RIC), par lequel les citoyens qui réunissent suffisamment de signatures peuvent révoquer des élus, proposer ou abroger une loi"),
+    ("q008", 2, aec27("6r", 1), "Rendre effectif le principe du non-cumul des mandats et des indemnités, y compris dans le temps"),
+    ("q010", 2, aec27("6r", 1), "Durcir les règles contre les conflits d’intérêts et interdire le pantouflage"),
+    ("q013", 2, aec27("econ", 2), "en appliquant le principe de progressivité : plus on gagne d’argent, plus on contribue au bien public"),
+    ("q014", 2, aec27("econ", 2), "Rétablir et renforcer l’impôt de solidarité sur la fortune (ISF) incluant un volet climatique visant à taxer les gros pollueurs"),
     ("q017", 2, cnap(9), "Ces mesures d’urgence sociale doivent être complétées par une hausse du SMIC à 1 700 euros net."),
-    ("q019", 1, aec(33), "passer aux 32 heures dans les métiers pénibles ou de nuit, et favoriser leur généralisation par la négociation collective"),
-    ("q020", -2, aec(16), "Accorder aux comités d’entreprise un droit de veto suspensif sur les plans de licenciements"),
-    ("q025", 2, aec2(12), "Supprimer le monopole du déclenchement de poursuites judiciaires par la seule administration fiscale pour toutes les affaires en cas de fraude"),
-    ("q027", 2, aec(48), "Renationaliser la SNCF et refuser la mise en concurrence des lignes de transport"),
-    ("q028", -2, aec(37), "Abroger la réforme d’Emmanuel Macron passant l’âge de départ à la retraite à 64 ans"),
-    ("q029", 2, aec(33), "Rétablir la retraite à 60 ans après quarante années de cotisation"),
-    ("q032", 2, aec(55), "instaurer le « 100 % Sécu » en remboursant à 100 % les soins de santé prescrits"),
+    ("q019", 1, aec27("soc", 1), "passer aux 32 heures dans les métiers pénibles ou de nuit et favoriser leur généralisation par la négociation collective"),
+    ("q020", -2, aec27("econ", 1), "Accorder aux comités d’entreprise un droit de veto suspensif sur les plans de licenciements"),
+    ("q021", 2, dossier27(11), "ils détaillent les programmes d’investissements publics précis que mettra en place le gouvernement insoumis dans le cadre de la planification écologique"),
+    ("q024", 1, aec27("monde", 1), "La suspension pour tous des règles budgétaires des 3 % de déficit, comme pendant la crise du Covid-19"),
+    ("q025", 2, aec27("6r", 1), "Supprimer le monopole de l’administration fiscale sur le déclenchement de poursuites judiciaires pour toutes les affaires de fraude"),
+    ("q026", 1, aec27("eco", 2), "Proposer des contrats de transition agroécologique sur plusieurs années aux agriculteurs, ouvrant droit à un accompagnement public"),
+    ("q027", 2, aec27("eco", 3), "Renationaliser la Société nationale des chemins de fer français (SNCF) et refuser la mise en concurrence des lignes de transport"),
+    ("q028", -2, aec27("soc", 1), "Abroger la réforme Macron passant l’âge de départ à la retraite à 64 ans"),
+    ("q029", 2, aec27("soc", 1), "abaisser l’âge de départ jusqu’à restaurer le droit à la retraite à 60 ans à taux plein pour 40 annuités de cotisations"),
+    ("q031", -2, aec27("soc", 1), "Supprimer les avantages fiscaux de la retraite par capitalisation pour financer le système par répartition"),
+    ("q032", 2, aec27("soc", 1), "Instaurer le « 100 % Sécu » en remboursant à 100 % les soins de santé prescrits"),
     ("q033", 2, cnap(10), "Nous proposons une hausse globale de 3 milliards d’euros du budget des hôpitaux avec au moins 10 000 créations de postes de personnel soignant."),
-    ("q035", -2, aec(35), "Abroger la loi France Travail et l’obligation de réaliser 15h d’activités hebdomadaires contre le revenu de remplacement"),
-    ("q036", 2, aec(20), "Créer un service public de la petite enfance et ouvrir 500 000 places en crèche et modes de garde adaptés sur cinq ans"),
-    ("q039", 2, aec(30), "Interdire les expulsions locatives sans relogement public"),
-    ("q042", 2, aec2(62), "Assumer notre devoir d’humanité envers les réfugiés"),
-    ("q046", 2, aec(62), "régulariser les travailleurs, étudiants, parents d’enfants scolarisés"),
-    ("q054", 2, aec(17), "Ajouter le droit de mourir dans la dignité (y compris avec assistance) et l’accès garanti à des soins palliatifs dans la Constitution"),
-    ("q055", 2, aec2(13), "nous en tenir aux principes très clairs énoncés par la loi de 1905 de séparation des Églises et de l’État"),
-    ("q059", 2, aec2(40), LFI_ISLAMOPHOBIE),
+    ("q035", -2, aec27("soc", 1), "Abroger la loi dite « France Travail » et l’obligation de réaliser 15 heures d’activité hebdomadaire contre un revenu de remplacement"),
+    ("q036", 2, aec27("soc", 3), "Planifier l’ouverture progressive de 500 000 places pour l’accueil des jeunes enfants (crèches publiques, associatives, assistantes maternelles, jardins d’enfants)"),
+    ("q037", 2, aec27("econ", 2), "Augmenter immédiatement le SMIC à 1 700 euros net mensuel et les minima sociaux"),
+    ("q039", 2, aec27("6r", 3), "Interdire les expulsions locatives sans relogement public"),
+    ("q040", -1, aec27("monde", 3), "Faciliter l’accès aux visas et instituer la carte de séjour de dix ans comme titre de séjour de référence"),
+    ("q042", 2, aec27("monde", 3), "Assumer notre devoir d’humanité envers les réfugiés"),
+    ("q045", 1, aec27("soc", 4), "faciliter l’accès à la nationalité française"),
+    ("q046", 2, aec27("monde", 3), "Régulariser les travailleurs, étudiants, parents d’enfants scolarisés sans papiers"),
+    ("q054", 2, aec27("soc", 2), "Ajouter dans la Constitution le droit de mourir dans la dignité (y compris avec assistance) et l’accès garanti à des soins palliatifs"),
+    ("q055", 2, aec27("6r", 1), "nous en tenir aux principes très clairs énoncés par la loi de 1905 de séparation des Églises et de l’État"),
+    ("q059", 2, aec27("soc", 4), LFI27_RACISME),
     ("q060", 2, btp(14), "Nous nous donnerons l’objectif de doubler le nombre annuel de monuments dont l’état s’améliore, en multipliant par deux le budget public dédié."),
     ("q061", 2, aec2(17), "Mettre en oeuvre un plan d’éradication des violences à l’encontre des personnes LGBTI"),
-    ("q062", 2, aec2(40), "Garantir l’égal accès et l’effectivité du droit à l’IVG et le choix de la méthode d’IVG"),
-    ("q065", 2, aec2(40), LFI_ISLAMOPHOBIE),
-    ("q072", -1, aec2(65), "Conditionner la contribution française au budget de l’Union européenne"),
+    ("q062", 2, aec27("soc", 3), "Garantir l’égal accès et l’effectivité du droit à l’IVG, tout comme le choix de la méthode d’IVG"),
+    ("q065", 2, aec27("soc", 4), LFI27_RACISME),
+    ("q072", -1, aec27("monde", 1), "conditionnement de la contribution française au budget européen"),
     ("q073", -2, aec2(62), "Sortir de l’impasse de la politique de Schengen et Frontex"),
-    ("q075", -1, aec2(60), "participer comme observateur au traité d’interdiction des armes nucléaires (TIAN)"),
+    ("q074", -1, aec27("monde", 2), "Rejeter le tribut, exigé par les États-Unis, de 5 % du PIB consacré aux dépenses de défense"),
+    ("q075", -1, aec27("monde", 2), "participer comme observateur au traité sur l’interdiction des armes nucléaires (TIAN)"),
     ("q076", -2, aec(65), "Suspendre la participation (opt-out) de la France à certains programmes comme l’Europe de la défense"),
-    ("q078", 2, aec(63), "Consacrer 0,7 % du revenu national brut à une aide publique au développement"),
+    ("q078", 2, aec27("monde", 3), "Consacrer 0,7 % du revenu national brut à une aide publique au développement"),
     ("q085", 2, aec(61), "Reconnaître l’État de Palestine"),
-    ("q086", -2, aec(61), "interrompre les accords de coopération économique avec Israël et décréter un embargo sur les armes"),
-    ("q088", -2, aec(49), "Sortir du nucléaire : abandonner les projets d’EPR"),
-    ("q089", 2, aec(49), "Pour réduire les émissions de gaz à effet de serre (GES), nous devons atteindre le 100 % d’énergies renouvelables."),
-    ("q090", 2, aec2(49), LFI_FOSSILES),
-    ("q093", -1, aec2(48), "Décréter un moratoire sur les zones à faibles émissions (ZFE) dans leur conception actuelle"),
+    ("q086", -2, aec27("monde", 2), "la rupture de l’accord de coopération économique entre l’UE et Israël, un embargo sur les armes et biens à double usage à destination d’Israël"),
+    ("q088", -2, aec27("eco", 3), "arrêter le programme de nouveau nucléaire (EPR2)"),
+    ("q089", 2, aec27("eco", 3), "Pour réduire les émissions de GES, nous devons atteindre 100 % d’énergies renouvelables."),
+    ("q090", 2, aec27("eco", 3), LFI27_FOSSILES),
+    ("q092", 1, aec27("eco", 3), "Stopper la suppression des lignes ferroviaires du quotidien et en réouvrir, augmenter le nombre et la fréquence des trains"),
+    ("q093", -1, aec27("eco", 3), "Décréter un moratoire sur les zones à faibles émissions (ZFE) dans leur conception actuelle"),
     ("q095", 2, cnap(11), "Il faut d’urgence financer les moyens pour s’adapter aux prochaines canicules, incendies, sécheresses"),
-    ("q097", 2, aec(51), "Planifier la réduction progressive des doses d’engrais et de pesticides, interdire immédiatement les plus dangereux (glyphosate, néonicotinoïdes)"),
+    ("q096", 1, aec27("eco", 3), "Mailler tout le pays de transports publics interconnectés combinant trains, transports collectifs urbains et interurbains, vélos"),
+    ("q097", 2, aec27("futur", 1), "Planifier la réduction progressive des doses d’engrais et de pesticides, interdire immédiatement les plus dangereux (glyphosate, néonicotinoïdes)"),
     ("q098", 1, later(btp(12)), LFI_CLIM),
-    ("q100", 2, aec2(49), LFI_FOSSILES),
-    ("q102", 1, aec2(47), "Mettre en place des défenseurs de la nature chargés de l’eau, l’air, la forêt, la végétalisation et la perméabilité des sols au niveau communal"),
-    ("q105", 1, aec2(21), "réaffirmant la liberté pédagogique, notamment dans le primaire"),
+    ("q100", 2, aec27("eco", 3), LFI27_FOSSILES),
+    ("q102", 1, aec27("6r", 3), "Mettre en place des Défenseurs de la nature, chargés de l’eau, de l’air, de la forêt, de la végétalisation"),
+    ("q103", 2, aec27("futur", 2), "Reconnaître l’expertise enseignante et revaloriser l’ensemble des personnels de l’Éducation nationale"),
+    ("q104", 1, aec27("futur", 2), "Augmenter le nombre de classes et de lycées professionnels et agricoles publics"),
+    ("q105", 1, aec27("futur", 2), "Mettre fin aux techniques du nouveau management public (indicateurs, contrôle, évaluation permanente) et réaffirmer la liberté pédagogique des enseignants"),
     ("q107", 2, cnap(9), "Notre objectif, en un mandat, serait de nous rapprocher de la moyenne européenne (dans le primaire et le secondaire) de 19 élèves par classe"),
     ("q108", 1, later(btp(12)), LFI_CLIM),
-    ("q110", 1, aec2(23), LFI_FRAIS),
-    ("q111", -2, aec2(23), LFI_FRAIS),
-    ("q113", 2, aec(23), "Garantir à tous les bacheliers l’accès sans sélection à la formation de leur choix en démantelant le système Parcoursup"),
-    ("q114", -2, aec2(21), "Suspendre l’expérimentation de l’uniforme"),
-    ("q115", 1, aec(21), "Appliquer un malus au financement public des établissements privés sous contrat"),
+    ("q109", 2, aec27("futur", 2), LFI27_GRATUITE),
+    ("q110", 1, aec27("futur", 2), LFI27_GRATUITE),
+    ("q111", -2, aec27("futur", 2), LFI27_GRATUITE),
+    ("q113", 2, aec27("futur", 2), "Garantir à tous les bacheliers l’accès sans sélection à la formation de leur choix en démantelant le système Parcoursup"),
+    ("q114", -2, aec27("futur", 2), "Mettre fin à l’expérimentation de l’uniforme"),
+    ("q115", 1, aec27("futur", 2), "Appliquer un malus au financement public des établissements privés sous contrat"),
     ("q118", -1, aec2(32), "Interdire dans la loi tout usage des technologies de reconnaissance faciale dans les espaces et établissements publics"),
-    ("q123", -2, aec(56), "Légaliser et encadrer par un monopole d’État la consommation, la production et la vente de cannabis à des fins récréatives"),
-    ("q125", 2, aec2(31), "assurer aux personnes détenues les moyens de se réinsérer dans notre société"),
-    ("q128", -2, aec(18), "Interdire les tasers, les grenades de désencerclement, les « lanceurs de balles de défense 40 » (Flash-Ball)"),
-    ("q135", 2, aec(30), "en limitant les locations de courte durée (de type AirBnB) à 60 jours par an"),
-    ("q139", 2, aec(30), "Construire 200 000 logements publics par an pendant cinq ans aux normes écologiques les plus ambitieuses"),
-    ("q140", 2, aec2(47), "Stopper l’étalement urbain : rapprocher les bassins de vie et les bassins d’emploi"),
+    ("q123", -2, aec27("futur", 4), "Légaliser et encadrer par un monopole d’État la consommation, la production et la vente de cannabis à des fins médicales et récréatives"),
+    ("q125", 2, aec27("6r", 2), "assurer aux personnes détenues les moyens de se réinsérer dans notre société"),
+    # The sentence goes on: "pour la police du quotidien ou la gestion des rassemblements".
+    ("q128", -2, aec27("6r", 2), "Interdire les pistolets à impulsion électrique (tasers), les grenades de désencerclement, les lanceurs de balles de défense (LBD)"),
+    ("q135", 2, aec27("6r", 3), "Lutter contre la spéculation sur le logement en limitant les locations de meublés touristiques de type Airbnb à 60 jours par an"),
+    ("q139", 2, aec27("6r", 3), "Produire 200 000 logements publics par an et 30 000 logements jeunes pendant 5 ans aux normes écologiques les plus ambitieuses"),
+    ("q140", 2, aec27("6r", 3), "Stopper l’étalement urbain : rapprocher les bassins de vie et les bassins d’emploi"),
+    ("q141", 1, aec27("eco", 3), "Rétablir le plan Vélo supprimé par la Macronie et porter les investissements à la hauteur des besoins pour assurer la sécurité des cyclistes"),
+    ("q144", 1, aec27("eco", 3), "Rendre obligatoires le réemploi, le compostage individuel ou collectif, le recyclage (dans cet ordre de priorité)"),
 ]
 
 # Marine Le Pen (Rassemblement national) ---------------------------------------
@@ -169,7 +231,13 @@ def clim(p):
 
 
 LP_RETRAITES = src("Europe 1 : Retraites, Marine Le Pen pour une part de capitalisation « volontaire » (France 3)", "https://www.europe1.fr/economie/retraites-marine-le-pen-pour-une-part-de-capitalisation-volontaire-953651", "2026-06-14")
-LP_BUDGET = src("Europe 1 : ce qu’il faut retenir du contre-budget 2027 présenté par Marine Le Pen", "https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400", "2026-10-06")
+# Europe 1 renamed the article after it came out; its old address redirects here.
+LP_BUDGET = nov28(src("Europe 1 : « 140 milliards d’euros d’économies, déficit public sous les 3 %… Ce qu’il faut retenir du discours de Marine Le Pen qui a présenté le contre-budget 2027 du RN »", "https://www.europe1.fr/politique/140-milliards-deuros-deconomies-deficit-public-sous-les-3-ce-quil-faut-retenir-du-discours-de-marine-le-pen-qui-a-presente-le-contre-budget-2027-du-rn-1126400", "2026-10-06"))
+# LCP's « Brevet présidentiel » interview (Nov. 15, 2026) and its account of the pension
+# reform she presented on Nov. 17, read on Nov. 28.
+LP_BINATIONAL = nov28(src("« “J’ai commis une erreur” : sur LCP, Marine Le Pen regrette avoir défendu la suppression de la binationalité », LCP", "https://lcp.fr/actualites/j-ai-commis-une-erreur-sur-lcp-marine-le-pen-regrette-avoir-defendu-la-suppression-de-la", "2026-11-15"))
+LP_BREVET = nov28(src("« Permis gratuit, APL, climatisation des écoles : Marine Le Pen passe son “Brevet présidentiel” », LCP", "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel", "2026-11-15"))
+LP_PENIBILITE = nov28(src("« Réforme des retraites : pourquoi le RN veut supprimer les critères de pénibilité du travail », LCP", "https://lcp.fr/actualites/reforme-des-retraites-pourquoi-le-rn-veut-supprimer-les-criteres-de-penibilite-du", "2026-11-17"))
 LE_PEN = [
     ("q007", 2, later(rn24(8)), "Instaurer dans la Constitution un RIC législatif"),
     ("q011", 1, LP_BUDGET, None),  # a "règle d'or budgétaire" by referendum, to cut the debt every year (news summary)
@@ -183,7 +251,10 @@ LE_PEN = [
     ("q025", 2, livret(26), "Cette administration sera dédiée à la lutte contre toutes les formes de fraude, qu’elles soient fiscales, sociales"),
     ("q028", -2, LP_RETRAITES, "progressivement, en fonction de l'âge d'entrée sur le marché du travail, on arrive jusqu'à 42 ans et 62 ans"),
     ("q029", 2, LP_RETRAITES, "ceux qui sont entrés avant 20 ans sur le marché du travail peuvent partir avec 40 annuités à 60 ans"),
-    ("q030", 2, later(livret(23)), "prendre en compte la pénibilité réelle des emplois faiblement qualifiés"),
+    # Her Nov. 17 reform drops the arduous-work criteria for a rule by age of entry into
+    # work (from 60 for those who started earliest), which LCP calls their compensation;
+    # her 2024 booklet still promised to count arduous work. So only "plutôt" now.
+    ("q030", 1, LP_PENIBILITE, None),
     ("q031", 1, LP_BUDGET, "je proposerai bientôt la création d'un véritable pilier de capitalisation"),
     ("q035", 1, src("Contre-budget 2027 du groupe RN à l’Assemblée nationale, p. 11", "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf#page=11", "2026-10-15"),
      "Devoir pointer à France Travail une fois par mois pour pouvoir toucher le chômage"),
@@ -191,6 +262,9 @@ LE_PEN = [
     ("q042", -2, later(rneu(5)), "Organiser le traitement des demandes d’asile dans les ambassades et consulats des pays d’origine pour éviter une immigration du fait accompli."),
     ("q046", -2, later(livret(22)), "L’emploi de travailleurs clandestins fera l’objet de poursuites pénales systématiques, et aucune régularisation de complaisance ne sera plus décidée"),
     ("q048", 1, rn24(6), "Ouvrir des négociations avec nos partenaires européens pour réserver la libre-circulation Schengen aux seuls ressortissants européens"),
+    # She dropped the ban on dual nationality in 2022 and now calls having defended it a
+    # mistake; the RN's 2024 program still barred dual nationals from some strategic jobs.
+    ("q049", 1, LP_BINATIONAL, "Il n'y a aucune raison évidemment d'avoir la moindre suspicion à l'égard de ceux qui ont deux nationalités"),
     ("q050", 2, later(rneu(5)), "Expulser les clandestins, islamistes et délinquants étrangers."),
     ("q058", 2, src("L’Avenir (Belga, AFP) : en cas de victoire, Marine Le Pen veut interdire le voile « de manière progressive » (LCI)", "https://www.lavenir.net/actu/monde/2026/09/17/france-en-cas-de-victoire-marine-le-pen-veut-interdire-le-voile-de-maniere-progressive-4BGF3FXFXZBX7OL5YSN42XFUXM/", "2026-09-16"),
      "L'objectif sera d'interdire le voile et nous le ferons si les Français nous en donnent mandat"),
@@ -217,6 +291,9 @@ LE_PEN = [
     ("q108", 2, later(clim(5)), "s'adresse en priorité aux publics les plus vulnérables (crèches, écoles, collèges, lycées, hôpitaux et EHPAD)"),
     ("q113", 1, src("CNews : ce qu’il faut retenir d’« Objectif Élysée 2027 » avec Marine Le Pen", "https://www.cnews.fr/france/2026-10-16/blocus-des-lycees-presidentielle-2027-jordan-bardella-ce-quil-faut-retenir", "2026-10-15"),
      "Suppression ou réforme de Parcoursup, ça revient au même"),
+    # "Des peines plus fermes" and no sentence adjustments beyond six months for assaults
+    # on the person (LCP's account of her answers), so only "plutôt".
+    ("q119", 1, LP_BREVET, None),
     ("q120", 2, rn24(4), "Mise en place des peines planchers pour les récidivistes"),
     ("q140", -2, src("Lettre ouverte de Marine Le Pen aux professionnels de l’immobilier", "https://rassemblementnational.fr/lettre-ouverte/lettre-ouverte-de-marine-le-pen-aux-professionnels-de-limmobilier", "2026-09-21"),
      "Nous supprimerons le ZAN et rendrons aux communes, en particulier aux communes rurales, la maîtrise de leur foncier."),
@@ -274,69 +351,121 @@ ZEMMOUR = [
 ]
 
 # Édouard Philippe (Horizons) -------------------------------------------------------
-# The four "priorités" pages of his campaign site are his program; speeches on his and
-# Horizons' sites and press reports of interviews fill in the rest.
-EP = "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-"
+# His program, « Croire en nous » (volume 1, 142 proposals, presented on Nov. 18, 2026),
+# theme by theme on his campaign site (edouardphilippe.fr/programme/<thème>), read on
+# Nov. 28: each page's headline proposals and its questions and answers. The booklet
+# itself is sent only against a name and an email address, so the theme pages are cited.
+# They replaced the four "priorités" pages cited until then, which now redirect to the
+# program's index. A speech on Horizons' site and a press report fill in the rest.
+# Left out: q047 (his program asks immigrants to learn French but says nothing of
+# funding), q079 (his « service national obligatoire et universel » has civil and
+# military options and is « à ne pas confondre avec un service militaire ») and q101
+# (a stronger carbon price at the EU's borders is a border adjustment, not a carbon tax).
+EPP = "https://www.edouardphilippe.fr/programme/"
+EPP_THEMES = {"securite": "Sécurité", "justice": "Justice", "immigration": "Immigration", "defense": "Défense",
+              "travail": "Travail et salaires", "entreprises": "Entreprises et industrie",
+              "comptes-publics": "Finances publiques", "retraites": "Retraites", "ecole": "École",
+              "famille": "Famille", "protection-de-l-enfance": "Protection de l’enfance", "sante": "Santé",
+              "logement": "Logement", "energie": "Énergie", "adaptation-climatique": "Adaptation climatique"}
+# Each page's "Dernière mise à jour" (the program came out on Nov. 18).
+EPP_UPDATED = {"sante": "2026-11-26", "logement": "2026-11-20"}
 
 
-def ep(page, title):
-    return src(f"« {title} », priorités d’Édouard Philippe (edouardphilippe.fr)", EP + page)
+def epp(theme):
+    """A theme page of « Croire en nous », Édouard Philippe's program."""
+    return nov28(src(f"« Croire en nous », programme d’Édouard Philippe, thème « {EPP_THEMES[theme]} » (edouardphilippe.fr)",
+                     EPP + theme, EPP_UPDATED.get(theme, "2026-11-18")))
 
 
-EP_PROSPERE = ep("prospere", "Pour une France plus prospère")
-EP_CONQUERANTE = ep("conquerante", "Pour une France plus conquérante")
-EP_ENFANTS = ep("attentive-a-ses-enfants", "Pour une France plus attentive à ses enfants")
-EP_SURE = ep("sure", "Pour une France plus sûre")
-EP_ANNONCES = src("Trois principales annonces d’Édouard Philippe à « L’Heure de vérité » (edouardphilippe.fr)", "https://www.edouardphilippe.fr/actualites/trois-principales-annonces-dedouard-philippe-a-lheure-de-verite", "2026-10-08")
-EP_REIMS = later(src("Discours d’Édouard Philippe au conseil national d’Horizons à Reims (horizonsleparti.fr)", "https://horizonsleparti.fr/discours-dedouard-philippe-lors-du-conseil-national-a-reims-10-mai-2026/", "2026-05-10"))
+EP_REIMS = nov28(src("Discours d’Édouard Philippe au conseil national d’Horizons à Reims (horizonsleparti.fr)", "https://horizonsleparti.fr/discours-dedouard-philippe-lors-du-conseil-national-a-reims-10-mai-2026/", "2026-05-10"))
 PHILIPPE = [
-    ("q009", 1, src("Discours d’Édouard Philippe au meeting de l’Adidas Arena (horizonsleparti.fr)", "https://horizonsleparti.fr/discours-dedouard-philippe-lors-de-son-grand-meeting-a-ladidas-arena-5-juillet-2026/", "2026-07-05"),
-     "décentralisons cette compétence, faisons confiance aux collectivités territoriales"),  # climate policy
-    ("q010", 2, EP_SURE, "Un grand plan anticorruption des fonctionnaires : criblage systématique de toutes les fonctions sensibles"),
-    ("q011", 1, EP_PROSPERE, "Inscrire dans la Constitution une règle d'or de maîtrise des déficits via un référendum"),
-    ("q012", 2, EP_PROSPERE, "Réorganiser massivement l'État en regroupant ou privatisant les agences et opérateurs enchevêtrés, et en simplifiant drastiquement les procédures."),
-    ("q019", -2, EP_ANNONCES, "Les 35 heures uniformes pour tout le monde ont fait stagner le salaire des travailleurs."),
-    ("q022", 2, EP_PROSPERE, "Supprimer un tiers des fonctionnaires partant à la retraite, soit plus de 250 000 postes sur le quinquennat."),
-    ("q024", -2, later(EP_PROSPERE), "Inscrire dans la Constitution une règle d'or de maîtrise des déficits via un référendum"),
+    # Housing powers for mayors, not a general transfer, so only "plutôt".
+    ("q009", 1, epp("logement"), "Il veut confier aux maires la responsabilité pleine et entière de mettre en place ou non l’encadrement des loyers, d’attribuer les logements sociaux"),
+    # Screening against traffickers' corruption, not transparency rules for officials.
+    ("q010", 1, epp("securite"), "protéger les forces de l’ordre et tous les agents exposés contre la corruption des trafiquants, grâce à un criblage systématique des fonctions sensibles"),
+    ("q011", 1, epp("comptes-publics"), "Inscrire dans la Constitution une « règle d’or » budgétaire adoptée par référendum dès le début du quinquennat."),
+    ("q012", 2, epp("comptes-publics"), "Édouard Philippe veut réorganiser massivement l’État et simplifier drastiquement les procédures notamment grâce à l’IA."),
+    # Production taxes rather than the corporate income tax, so only "plutôt".
+    ("q016", 1, epp("entreprises"), "Un pacte fiscal massif : 50 milliards d’euros d’impôts de production en moins contre 50 milliards d’euros d’aides en moins."),
+    ("q019", -2, epp("entreprises"), "mettre fin aux 35 h en permettant aux entreprises de fixer librement le temps de travail par accord d’entreprise"),
+    ("q022", 2, epp("comptes-publics"), "Ramener le déficit sous 2,5 % de la richesse nationale à la fin du quinquennat, soit près de 150 milliards d’économies."),
+    ("q024", -2, epp("comptes-publics"), "Ramener le déficit sous 2,5 % de la richesse nationale à la fin du quinquennat"),
+    ("q026", 1, epp("entreprises"), "un « super Dutreil agricole » qui défiscalise les transmissions et aide les jeunes à s’installer"),
     # He wants 65: against keeping 64, but from the other side, so only "plutôt".
-    ("q028", -1, EP_PROSPERE, "porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans en moins de dix ans"),
-    ("q029", -2, EP_PROSPERE, "porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans en moins de dix ans"),
-    ("q030", 1, EP_PROSPERE, "les départs anticipés pour carrières longues ; négocier la pénibilité avec les partenaires sociaux"),
-    ("q031", 2, EP_PROSPERE, "Généraliser à tous les salariés la retraite par capitalisation collective, qui existe déjà pour les fonctionnaires, et ouvrir un plan d'épargne retraite à chaque Français"),
-    ("q035", 1, EP_PROSPERE, "Réduire à 12 mois maximum la durée d'indemnisation chômage pour les moins de 50 ans"),
-    ("q036", 1, EP_ENFANTS, "Créer le temps partiel parental : passer à 80% payés 100% pendant 2 mois"),
-    ("q040", 2, EP_ANNONCES, "Édouard Philippe se fixe donc l’objectif de diviser au moins l’immigration par deux sur le quinquennat."),
-    ("q042", -2, EP_SURE, "Mettre fin au dévoiement de l'asile en faisant voter chaque année par le Parlement une liste de pays sûrs"),
-    ("q043", 1, EP_SURE, "Utiliser les centres de retour prévus par le règlement européen retour."),
-    ("q046", -1, later(EP_SURE), "Instaurer un « verrou Schengen » : aucun État européen ne doit pouvoir engager seul une régularisation massive au-delà d'un seuil défini collectivement"),
-    ("q047", 1, later(EP_SURE), "Mettre en place une véritable politique d'intégration par la langue, le travail et les valeurs républicaines."),
-    ("q050", 2, EP_SURE, "Être intraitable avec les étrangers délinquants : expulsion immédiate et fin des aides sociales."),
+    ("q028", -1, epp("retraites"), "Porter progressivement l’âge de départ à 65 ans et la durée de cotisation à 45 ans, en moins de dix ans."),
+    ("q029", -2, epp("retraites"), "Porter progressivement l’âge de départ à 65 ans et la durée de cotisation à 45 ans, en moins de dix ans."),
+    ("q030", 1, epp("retraites"), "Les départs anticipés pour carrières longues sont maintenus, et la pénibilité sera négociée avec les partenaires sociaux."),
+    ("q031", 2, epp("retraites"), "Généraliser la capitalisation collective à tous les salariés et ouvrir un plan d’épargne retraite à chaque Français."),
+    ("q032", 2, epp("sante"), "Édouard Philippe ne propose ni déremboursement général, ni hausse du reste à charge."),
+    # An investment plan for hospitals, while « l’objectif n’est pas de dépenser moins,
+    # mais de dépenser mieux »: only "plutôt".
+    ("q033", 1, epp("sante"), "Un plan d’investissement portera sur les bâtiments, les équipements, la protection contre les cyberattaques, la recherche et les conditions de travail des soignants."),
+    # Twelve months instead of eighteen, for those under 50 only.
+    ("q034", -1, epp("travail"), "Limiter à 12 mois l’indemnisation chômage des moins de 50 ans."),
+    ("q035", 1, epp("travail"), "Limiter à 12 mois l’indemnisation chômage des moins de 50 ans."),
+    ("q036", 1, epp("famille"), "Lancer un plan Marshall pour la garde d’enfants."),
+    # Faster proceedings for unpaid rent; nothing said on rehousing.
+    ("q039", -1, epp("logement"), "Il propose de réduire drastiquement la durée des procédures d’impayés et de sanctionner plus durement les mauvais payeurs."),
+    ("q040", 2, epp("immigration"), "Diviser l’immigration légale par deux, pour la ramener au niveau d’il y a 15 ans."),
+    ("q042", -2, epp("immigration"), "Le Parlement voterait chaque année la liste des pays considérés comme sûrs, et l’asile à vie serait supprimé."),
+    ("q043", 1, epp("immigration"), "Il propose d’utiliser les centres de retour prévus par le nouveau règlement européen pour que les décisions d’éloignement soient enfin exécutées."),
+    ("q046", -1, epp("immigration"), "aucun État européen ne pourrait engager seul une régularisation massive au-delà d’un seuil défini ensemble"),
+    ("q048", 1, epp("immigration"), "Édouard Philippe veut que la France reprenne le contrôle de ses frontières"),
+    ("q050", 2, epp("immigration"), "un étranger qui commet un délit doit être expulsé immédiatement et perdre ses aides sociales"),
     ("q055", 2, EP_REIMS, "Choix d’assurer un strict respect de la laïcité républicaine, pour garantir le libre exercice des cultes, sans prosélytisme, obscurantisme religieux, ni religion d’État."),
     ("q067", 2, EP_REIMS, "d’autres populistes, au Royaume-Uni, plongent leur pays, ses entreprises, ses agriculteurs, et ses classes moyennes dans le marasme du Brexit"),
-    ("q070", 1, EP_PROSPERE, "Construire une union européenne des marchés de capitaux pour financer l’innovation et la prospérité européenne."),
-    ("q073", 2, EP_SURE, "un régime européen d'urgence permettant de suspendre l'enregistrement de nouvelles demandes d'asile face à une attaque hybride sur une frontière"),
-    ("q074", 2, EP_SURE, "Massifier nos armées pour garantir la sécurité et la puissance de la France"),
-    ("q077", 2, src("Discours d’Édouard Philippe au meeting de l’Adidas Arena (transcription, edouardphilippe.fr)", "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena", "2026-07-05"),
-     "Aux côtés de l'Ukraine. Sans compromissions, sans ambiguïtés."),
-    ("q088", 2, EP_CONQUERANTE, "Assurer notre souveraineté énergétique en relançant le nucléaire (lancement de 8 EPR supplémentaires en plus des 6 déjà prévus)"),
-    ("q089", 1, EP_CONQUERANTE, "en développant les renouvelables et en électrifiant massivement nos usages"),
-    ("q094", 1, EP_CONQUERANTE, "Verser les mêmes aides pour l’achat d’un véhicule électrique d’occasion qu’on verse pour l’achat d’un véhicule électrique neuf."),
-    ("q095", 1, EP_CONQUERANTE, "Créer un fonds unique d'adaptation au changement climatique, réunissant le fonds Barnier et le Fonds vert, doté de 2 milliards d'euros par an"),
-    ("q097", -1, EP_PROSPERE, "Renforcer la compétitivité de notre agriculture : zéro surtransposition agricole"),
-    ("q098", 2, EP_CONQUERANTE, "Climatiser massivement les lieux accueillant des personnes fragiles."),
-    ("q102", 2, EP_CONQUERANTE, "Donner de l'ombre à nos villes en multipliant les plantations d'arbres"),
-    ("q103", 2, EP_ENFANTS, "Augmenter de 20 % la rémunération moyenne des enseignants sur le quinquennat"),
-    ("q105", 2, EP_ENFANTS, "Faire des chefs d'établissements les véritables patrons de l'école : liberté d'adapter les méthodes et les horaires"),
-    ("q107", 1, EP_ENFANTS, "Réduire les effectifs d'élèves en classe, en maternelle et en primaire."),
-    ("q110", -1, later(EP_SURE), "vérifier que les étudiants étrangers ont les moyens de leurs études"),
-    ("q111", 2, EP_SURE, "appliquer réellement la hausse des droits d'inscription des étudiants extra-européens"),
-    ("q112", 1, src("franceinfo (avec AFP) : Édouard Philippe prône une évolution des rythmes scolaires", "https://www.franceinfo.fr/societe/education/blocage-des-lycees/edouard-philippe-prone-une-evolution-des-rythmes-scolaires-avec-un-apprentissage-concentre-en-matinee-et-des-vacances-plus-courtes_8239537.html", "2026-10-16"),
+    ("q070", 1, epp("entreprises"), "Édouard Philippe veut construire une Union européenne des marchés de capitaux, pour que l’épargne européenne finance l’innovation et la prospérité en Europe."),
+    ("q073", 2, epp("immigration"), "Il propose aussi un régime européen d’urgence pour suspendre les nouvelles demandes quand un pays utilise les migrants pour faire pression sur nos frontières"),
+    ("q074", 2, epp("defense"), "Une loi de massification de nos armées pour avoir plus de soldats, de réservistes, de munitions et de drones."),
+    ("q075", 1, epp("defense"), "Une dissuasion nucléaire modernisée."),
+    # A European preference in arms purchases (at least 1% of the EU's GDP on arms made in
+    # Europe), an industrial rather than an operational cooperation: only "plutôt".
+    ("q076", 1, epp("defense"), "grâce à une vraie préférence européenne en matière d’armements"),
+    ("q077", 2, epp("defense"), "La France prendra toute sa part dans le soutien financier et opérationnel à l’Ukraine"),
+    ("q088", 2, epp("energie"), "Édouard Philippe propose de lancer 8 EPR supplémentaires, en plus des 6 déjà prévus, soit 14 nouveaux réacteurs."),
+    ("q089", 1, epp("energie"), "Relancer le nucléaire et développer les renouvelables là où elles sont efficaces."),
+    # Out of oil and gas through electrification, but « cela ne doit pas se faire au
+    # détriment du pouvoir d’achat des Français »: only "plutôt".
+    ("q090", 1, epp("energie"), "Électrifier massivement nos usages pour sortir du pétrole et du gaz."),
+    ("q094", 1, epp("energie"), "Édouard Philippe veut verser la même aide pour l’achat d’une voiture électrique d’occasion que pour une neuve."),
+    # It merges the Barnier fund and the Fonds vert, so not clearly new money.
+    ("q095", 1, epp("adaptation-climatique"), "Un fonds d’adaptation au changement climatique de 2 milliards d’euros par an."),
+    ("q097", -1, epp("adaptation-climatique"), "Édouard Philippe veut zéro surtransposition agricole : aucune règle française ne viendra plus s’ajouter à celles de l’Union européenne."),
+    ("q098", 2, epp("adaptation-climatique"), "Édouard Philippe veut climatiser massivement les lieux qui accueillent des personnes fragiles."),
+    ("q102", 2, epp("adaptation-climatique"), "Édouard Philippe veut multiplier les plantations d’arbres pour donner de l’ombre à nos villes"),
+    ("q103", 2, epp("ecole"), "Augmenter de 20 % en moyenne le salaire des enseignants pendant le quinquennat."),
+    ("q104", 2, epp("travail"), "Développer l’apprentissage."),
+    ("q105", 2, epp("ecole"), "chaque établissement volontaire sera libre d’adapter ses méthodes, ses horaires, l’organisation de ses classes"),
+    # More places (14,000 a year), not the end of a set number: only "plutôt".
+    ("q106", 1, epp("sante"), "Édouard Philippe veut former 14 000 médecins par an pendant le quinquennat, notamment plus de généralistes, de psychiatres et de pédiatres."),
+    ("q107", 1, epp("ecole"), "Diminuer la taille des classes en maternelle et en primaire."),
+    ("q110", -1, epp("immigration"), "Il propose de vérifier qu’ils ont réellement les moyens de financer leurs études"),
+    ("q111", 2, epp("immigration"), "d’appliquer vraiment la hausse des droits d’inscription prévue pour les étudiants venus hors d’Europe"),
+    ("q112", 1, nov28(src("franceinfo (avec AFP) : Édouard Philippe prône une évolution des rythmes scolaires", "https://www.franceinfo.fr/societe/education/blocage-des-lycees/edouard-philippe-prone-une-evolution-des-rythmes-scolaires-avec-un-apprentissage-concentre-en-matinee-et-des-vacances-plus-courtes_8239537.html", "2026-10-16")),
      "Si on veut réduire un petit peu le nombre d'heures d'apprentissage par jour"),
-    ("q114", 1, EP_ENFANTS, "liberté d'adapter les méthodes et les horaires, d'imposer l'uniforme"),
-    ("q118", 1, later(EP_SURE), "des moyens juridiques d'exception limités dans le temps et dans l'espace, allant jusqu'à l'utilisation ciblée de la reconnaissance faciale"),
-    ("q120", 1, EP_SURE, "Mettre en place des peines planchers pour les infractions les plus graves"),
-    ("q121", 1, later(EP_SURE), "Lever l'excuse de minorité pour les faits en lien avec le narcotrafic et créer la comparution immédiate des mineurs pour ces infractions."),
-    ("q125", 1, later(EP_SURE), "Créer des établissements de réinsertion et de soin pour les mineurs condamnés pour narcotrafic."),
+    # Each university choosing how it selects its students changes access to higher
+    # education, though Parcoursup isn't named: only "plutôt".
+    ("q113", 1, epp("ecole"), "Il assume la sélection à l’université : chaque université décidera de son mode de sélection"),
+    ("q114", 1, epp("ecole"), "Les chefs d’établissement auront la liberté d’imposer l’uniforme"),
+    ("q116", 2, epp("protection-de-l-enfance"), "Réécrire la loi d’interdiction des réseaux sociaux aux moins de 15 ans."),
+    ("q118", 1, epp("securite"), "L’utilisation de la vidéoprotection avec intelligence artificielle pour identifier les casseurs et les criminels."),
+    # Minimum sentences for the gravest violence, but short sentences from the first
+    # offence rather than long ones: only "plutôt".
+    ("q119", 1, epp("justice"), "des peines planchers pour les violences les plus graves"),
+    # Minimum sentences for the gravest offences, not for repeat offenders as such.
+    ("q120", 1, epp("justice"), "Édouard Philippe veut des peines minimales et certaines pour les infractions les plus graves"),
+    ("q121", 1, epp("securite"), "Pour les faits liés au trafic de drogue, il veut lever l’excuse de minorité et permettre la comparution immédiate des mineurs."),
+    ("q123", 2, epp("sante"), "Non, ni dépénalisation ni légalisation."),
+    # Heavier fines for every drug user: the ban stays.
+    ("q124", 2, epp("securite"), "La saisie de l’argent des trafiquants et des amendes plus fortes pour les consommateurs."),
+    ("q125", 1, epp("securite"), "Il propose aussi des établissements de réinsertion et de soin pour les mineurs condamnés, afin de les sortir durablement de l’emprise des trafiquants."),
+    # Modelled on the UK's "Sarah's law": parents may ask the police about one person in
+    # contact with their child, not a public notice. Only "plutôt".
+    ("q126", 1, epp("protection-de-l-enfance"), "Un « droit de savoir » qui permet aux parents de vérifier le passé des adultes proches de leur enfant."),
+    ("q133", 1, epp("logement"), "Affectation aux maires de la TVA sur les logements neufs construits dans leur commune."),
+    ("q139", 1, epp("logement"), "Elles produiront massivement du logement social, du logement intermédiaire et des logements libres, avec des objectifs de production et des moyens associés fixés par contrat."),
+    # The mayor's own power to fine for incivilities, not the municipal police's means.
+    ("q142", 1, epp("securite"), "Un pouvoir de sanction renforcé pour les maires contre les incivilités du quotidien."),
 ]
 
 # Gabriel Attal (Renaissance) -------------------------------------------------------
@@ -653,6 +782,12 @@ def bayeux(p):
     return src(f"Discours de David Lisnard à Bayeux, p. {p}", f"https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/Discours-de-David-Lisnard-a-Bayeux-17062026.pdf#page={p}", "2026-06-17")
 
 
+# His interview with Le Figaro Magazine on his program, published in full on his party's
+# site on Nov. 27, 2026, read on Nov. 28.
+NE_FIGARO = nov28(src("« Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine », Nouvelle Énergie (parti de David Lisnard)",
+                      f"{NE}securite-immigration-david-lisnard-revele-son-programme-presidentiel-au-figaro-magazine/", "2026-11-27"))
+
+
 LISNARD = [
     ("q002", 1, NE_DESTIN, "A l’opposé de l’« hyperprésidentialisme jupitérien », le rôle du Président de la République doit être recentré sur son statut constitutionnel"),
     ("q007", 2, bayeux(9),
@@ -680,6 +815,11 @@ LISNARD = [
      "David Lisnard propose de regrouper l’ensemble des aides sociales en une allocation unique, plafonnée à un pourcentage du SMIC."),
     ("q040", 2, NE_IMMIGRATION, "Diviser par huit la délivrance de titres de séjour"),
     ("q042", -1, NE_IMMIGRATION, "Traiter les demandes d’asiles au sein de nos consulats à l’étranger"),
+    # Detention centres abroad, to be tested, beside asylum hubs: only "plutôt".
+    ("q043", 1, NE_FIGARO, "il faut des hubs de traitement à l’étranger comme il faut des centres de rétention administrative à l’étranger"),
+    # His answer when asked about regularising "plusieurs centaines de milliers de
+    # sans-papiers" (« Non. »); nothing said of case-by-case regularisation.
+    ("q046", -1, NE_FIGARO, "ça donne une prime à l’irrégularité"),
     ("q050", 2, NE_IMMIGRATION, "Expulser systématiquement les étrangers condamnés pour délits graves et les fichés S étrangers"),
     ("q058", 2, NE_SECURITE, "interdiction du voile à l’université"),
     ("q069", 2, bayeux(10), "Il nous faudra suivre la voie ouverte par le Danemark qui a obtenu d’être dispensé des règles communes d’asile et d’immigration."),
@@ -707,6 +847,11 @@ LISNARD = [
      "David Lisnard s’engage à ce que les peines prononcées soient intégralement exécutées, et propose d’instaurer la perpétuité réelle."),
     ("q120", 2, NE_SECURITE, "rétablir les peines planchers pour les récidivistes"),
     ("q121", 2, NE_SECURITE, "Nous voulons abaisser la majorité pénale à 16 ans, inverser le principe de l’excuse de minorité dès 13 ans"),
+    # Said of the October riots and of attacks on the police in general, not of
+    # demonstrations as such, and « Ça ne donne pas évidemment le droit aux policiers de
+    # tuer »: only "plutôt", as for q128, where he adds that the police « doit être contrôlé ».
+    ("q127", 1, NE_FIGARO, "Les délinquants doivent savoir que s’attaquer violemment à un policier, c’est prendre le risque d’y laisser sa peau."),
+    ("q128", 1, NE_FIGARO, "Il faut rétablir une symétrie dans la réplique ciblée, au profit des forces de l’ordre."),
     ("q133", 1, NE_CIVIQUE, "Les recettes fiscales et autres ressources propres doivent redevenir « une part déterminante de l’ensemble de leurs ressources »."),
     ("q139", -1, NE_AMBITION, "une mesure essentielle sera la suppression de l’article 55 de la loi SRU"),
     ("q140", -1, noir(7), "Décentraliser l’objectif ZAN aux EPCI."),
@@ -1123,36 +1268,91 @@ BERTRAND = [
 ]
 
 # Dominique de Villepin (La France humaniste) ----------------------------------------
-# His movement's program ("Projet France 2027") and his speeches and op-eds on its site.
+# His program, « Réussir à nouveau » (258 proposals in 25 chapters, published with his
+# declaration on Nov. 20, 2026, read on Nov. 28), cited proposal by proposal; where it
+# says nothing on a question, his movement's earlier program pages, speeches and op-eds.
 FH = "https://lafrancehumaniste.fr/"
 FH_ECO = src("La France humaniste, « Projet économique : 20 propositions pour 2027 »", f"{FH}programme/economie.html")
-FH_SORBONNE = src("« Le moment français », discours de Dominique de Villepin à la Sorbonne (lafrancehumaniste.fr)", f"{FH}articles/le-moment-francais-sorbonne.html", "2026-03-27")
-FH_SOCIAL = src("« Vers une protection sociale rénovée », La France humaniste", f"{FH}articles/protection-sociale.html", "2025-12-04")
+REUSSIR = f"{FH}programme/reussir-a-nouveau/"
+
+
+def reussir(ch, n=None):
+    """Proposal n of « Réussir à nouveau » (in chapter ch), or the chapter's own text."""
+    title = "« Réussir à nouveau », programme de Dominique de Villepin"
+    if n:
+        return nov28(src(f"{title}, proposition n° {n}", f"{REUSSIR}chapitre-{ch}.html#proposition-{n}", "2026-11-20"))
+    return nov28(src(f"{title}, chapitre {ch}", f"{REUSSIR}chapitre-{ch}.html", "2026-11-20"))
+
+
+VILLEPIN_STASI = "Convoquer une commission des sages sur le modèle de la commission Stasi consacrée à la lutte contre l’antisémitisme, le racisme et l’islamophobie"
 VILLEPIN = [
-    ("q007", 2, FH_SORBONNE, "Nous avons besoin pour débloquer le pays d'un référendum d'initiative citoyenne, inscrit dans un processus législatif rigoureux, préparé par une convention citoyenne permanente."),
-    ("q014", 2, FH_ECO, "Un impôt unique sur le patrimoine des 1 %"),  # from 2.2 million euros, steeply progressive
+    ("q001", 1, reussir(2), "Les institutions de la Constitution de 1958 donnent justement les moyens au Président de la République"),
+    ("q002", -1, reussir(2, 13), "Étendre le domaine réservé du Président de la République aux enjeux de l’Outre-mer, de la culture, ainsi que de l’Intelligence Artificielle"),
+    ("q005", 2, reussir(8, 75), "Abaisser le droit de vote à 16 ans pour créer un temps d’apprentissage civique"),
+    ("q006", 1, reussir(8, 76), "Formuler le principe de l’obligation de vote, sans sanctions, assorti d’une reconnaissance et d’une comptabilisation du vote blanc"),
+    ("q007", 2, reussir(8, 74), "Créer le dispositif du référendum citoyen en permettant sur pétition d’une proportion significative d’électeurs validés par le Conseil Constitutionnel la tenue d’un référendum"),
+    ("q009", 1, reussir(8, 80), "Confier l’aménagement du territoire, y compris la délivrance de permis d’installation d’activités, aux régions"),
+    ("q010", 1, reussir(6, 64), "Créer un pouvoir autonome de sanction administrative de la HATVP pour certaines mobilités irrégulières"),
+    ("q011", 1, reussir(1, 1), "En fixant par loi organique une règle pluriannuelle pour les déficits définissant une trajectoire de déficits pour les cinq années de la législature"),
+    ("q012", 2, reussir(4, 44), "Lancer un plan de simplification et de personnalisation des démarches administratives grâce à l’IA"),
+    ("q014", 2, reussir(1, 10), "En rétablissant l’Impôt sur la Fortune, suivant un barème proche de celui de 2016"),
+    # He would raise net pay by moving non-contributory social contributions to the CSG
+    # (proposal 106) rather than through the minimum wage.
+    ("q017", -1, reussir(12), "Les augmentations mécaniques ou volontaires du SMIC, aussi souhaitables qu’elles puissent être, font courir des risques d’effets indésirables."),
+    ("q021", 2, reussir(23, 233), "Déployer les investissements du Fonds France dans l’économie réelle en priorité vers les projets de réindustrialisation sur le territoire national"),
     # Tax rises and spending cuts together, so only "plutôt".
     ("q022", 1, src("« La dette c’est la défaite : choisir le sursaut », chronique de Dominique de Villepin (lafrancehumaniste.fr)", f"{FH}articles/la-dette-cest-la-defaite.html", "2026-08-21"),
      "il faudra des hausses d’impôt justes et des baisses de dépenses ciblées, à hauteur des besoins, c’est-à-dire pour plus de 120 Mds€ à l’horizon 2031"),
-    ("q028", -1, FH_SORBONNE, "Il supprimerait l’âge légal et reposerait sur une règle de durée de cotisations, avec une prise en compte sérieuse de la pénibilité des métiers."),
-    ("q030", 1, FH_SORBONNE, "Il supprimerait l’âge légal et reposerait sur une règle de durée de cotisations, avec une prise en compte sérieuse de la pénibilité des métiers."),
-    ("q031", 1, FH_ECO, "Rendement garanti, avec un livret universel ouvert à la naissance, abondé par les droits de succession."),
-    ("q032", 1, FH_SOCIAL, "Cette clarification doit être couplée à un bouclier sanitaire limitant le reste à charge annuel d’un ménage en fonction de son revenu."),
+    ("q024", -1, reussir(1, 2), "En dessinant une trajectoire réaliste pour passer sous les 3 % de déficits en 2031 (à 2,9 %)"),
+    ("q026", 2, reussir(22, 222), "Co-construire avec les agriculteurs une stratégie nationale de transformation de l’agriculture française dotée d’1,5 milliard d’euros supplémentaires annuels"),
+    ("q027", 1, reussir(23, 231), "Reprendre en régie directe les autoroutes à la fin des concessions entre 2031 et 2036"),
+    # Proposal 162 is put to a year of consultation and a referendum (proposal 161).
+    ("q028", -1, reussir(16, 162), "Chacun part à l’âge qu’il souhaite en fonction d’une formule de calcul universelle intégrant le nombre de points acquis"),
+    ("q030", 1, reussir(16, 162), "La pénibilité, les écarts d’espérance de vie suivant les voies professionnelles sont pris en compte de façon transparente par des points additionnels"),
+    ("q031", 1, reussir(16, 162), "un étage de solidarité nationale sous forme d’une retraite par capitalisation publique à rendement fixe dans le cadre du Fonds France"),
+    ("q032", 1, reussir(13, 126), "Plafonner le montant du reste à charge annuel des assurés selon leur niveau de revenu"),
+    ("q036", 1, reussir(15, 142), "Formaliser le cadre d’un service public territorial de la petite enfance, avec planification nationale et régionale des besoins d’ouvertures et de fermetures de place"),
+    ("q037", 1, reussir(12, 112), "Proposer des cartes-mobilité distribuées par les maires des communes de moins de 3 500 habitants sur critères de ressources et de besoins"),
+    # Three compulsory tiers; the pension takes in life expectancy, the age is chosen.
+    ("q038", 1, reussir(16, 162), "Dans ce cadre, avancer une clarification du système de retraite autour d’un système à trois étages obligatoires"),
+    ("q043", 1, reussir(6, 53), "Conduire une diplomatie migratoire ambitieuse visant à augmenter fortement la réadmission de personnes sous OQTF par les pays d’origine"),
+    ("q047", 1, reussir(6, 59), "en renforçant les dispositifs d’apprentissage du français"),
+    ("q050", 1, reussir(6, 53), "en priorisant l’expulsion des personnes sous OQTF considérées comme représentant un Trouble à l’Ordre Public"),
+    ("q059", 1, reussir(3, 35), VILLEPIN_STASI),
+    ("q061", 2, reussir(3, 36), "contre les auteurs de discriminations à l’emploi, à l’accès au logement, à l’accès aux services ou aux soins en raison de l’orientation sexuelle, du genre"),
+    ("q065", 1, reussir(3, 35), VILLEPIN_STASI),
     ("q070", 1, src("« Le moment européen : manifeste pour une Europe souveraine », Dominique de Villepin (lafrancehumaniste.fr)", f"{FH}articles/moment-europeen-europe-souveraine.html", "2026-03-06"),
      "La clé, c’est à la fois davantage de ressources propres européennes et l’emprunt mutualisé à l’échelle de l’Union"),
+    ("q074", 2, reussir(6, 50), "préparer la LPM 2031-2036 visant les 3,5 % du PIB consacrés à la défense"),
+    ("q076", 2, reussir(10, 88), "Réformer l’Organisation du Traité de l’Atlantique Nord pour y inscrire un pilier de défense européen"),
+    ("q077", 2, reussir(11, 98), "d’une pérennisation de l’effort de soutien financier et de défense à l’Ukraine"),
+    ("q078", 2, reussir(11, 101), "avec des moyens durablement à hauteur de 0,7 % du PIB français"),
     ("q086", -2, src("« Un génocide à Gaza », tribune de Dominique de Villepin dans Le Monde (reprise sur lafrancehumaniste.fr)", f"{FH}articles/un-genocide-a-gaza.html", "2025-07-31"),
      "en décrétant la suspension immédiate de l’accord d’association entre l’Union européenne et Israël, tant que les violations des droits humains persistent"),
-    ("q088", 2, FH_ECO, "6 EPR2, éolien en mer industrialisé, électrification massive des usages, pour les ménages comme pour l’industrie."),
+    # The six EPR2 yes, further reactors only after a review of costs: "plutôt".
+    ("q088", 1, reussir(1, 6), "Il faudra poursuivre le programme des six EPR2 mais prendre en compte l’ensemble des coûts et options avant de lancer les tranches suivantes."),
     ("q089", 1, FH_ECO, "6 EPR2, éolien en mer industrialisé, électrification massive des usages, pour les ménages comme pour l’industrie."),
-    ("q094", 2, FH_ECO, "1 million de voitures électriques en leasing social, 1 million de pompes à chaleur, dividende climatique."),
-    ("q097", 2, src("« Pour la souveraineté agricole et alimentaire », La France humaniste", f"{FH}articles/souverainete-agricole-et-alimentaire.html", "2026-02-25"),
-     "Il faut réduire de moitié l’usage total des produits phytosanitaires d’ici 2030"),
-    ("q101", 2, src("« Big Bang : la règle républicaine », La France humaniste", f"{FH}articles/big-bang-la-regle-republicaine.html", "2026-08-28"),
-     "Un impôt de justice environnementale fusionnant l’ensemble des taxes existantes, autour du grand principe d’un prix unique du carbone incitant à la décarbonation"),
-    ("q103", 1, src("« Refonder l’école pour refaire société », La France humaniste", f"{FH}articles/refonder-lecole-pour-refaire-societe.html", "2026-09-01"),
-     "Cela permettra à l’horizon de 10 ans l’augmentation des dépenses réelles par élèves d’au moins 20%."),
-    ("q133", 1, FH_ECO, "Une compétence, une collectivité, un impôt voté localement : les maires en première ligne de l’action publique."),
-    ("q139", 1, FH_SOCIAL, "Le quota de logements sociaux doit être relevé dans les zones où les tensions sont les plus fortes"),
+    ("q090", 1, reussir(1, 6), "Ce n’est pas nucléaire ou renouvelable. C’est nucléaire et renouvelable contre les énergies fossiles."),
+    ("q091", 1, reussir(12, 116), "Donner accès aux ménages et aux entreprises à un prix avantageux de l’électricité pour inciter fortement à l’électrification des usages"),
+    ("q094", 2, reussir(12, 114), "Proposer un million de véhicules électriques compacts en leasing social sur le quinquennat"),
+    ("q096", 1, reussir(12, 113), "Encadrer une obligation de desserte universelle quotidienne régulière, à prix unique par kilomètre, entre chaque préfecture et sous-préfecture pour un choc de désenclavement"),
+    ("q097", 2, reussir(22, 219), "Réduire de moitié l’usage des phytosanitaires d’ici 2030 et restaurer haies, bandes enherbées et mares"),
+    ("q098", 1, reussir(25, 251), "de réseaux de froid, d’espaces de fraîcheur et de calme et d’amélioration des bâtiments destinés à l’accueil du public, en priorité scolaire"),
+    ("q101", 2, reussir(1, 4), "En fixant un prix au carbone en France, et autant que possible, dans le monde"),
+    ("q102", 1, reussir(25, 251), "intégrant des objectifs de végétalisation des surfaces et des sols"),
+    ("q103", 2, reussir(20, 189), "Revaloriser les métiers pédagogiques d’au moins 10 %"),
+    ("q104", 2, reussir(20, 202), "Revaloriser les savoirs de la main et les parcours professionnels"),
+    ("q107", 1, reussir(20, 195), "garantissant des classes à plus faibles effectifs là où la priorité sociale est la plus grande"),
+    ("q109", -1, reussir(21), "Sur projet d’établissement, les frais d’inscription universitaires pourront être relevés en instaurant un mécanisme de paiement différé, échelonné et conditionnel"),
+    ("q115", 1, reussir(20, 194), "moduler la prise en charge publique en fonction de la condition sociale des élèves et des publics accueillis"),
+    ("q132", 1, reussir(8, 80), "Confier l’aménagement du territoire, y compris la délivrance de permis d’installation d’activités, aux régions"),
+    ("q133", 1, reussir(8, 77), "Redonner de la liberté aux collectivités territoriales par une autonomie fiscale renforcée, en leur affectant entièrement la nouvelle taxe sur le foncier nu"),
+    ("q139", 2, reussir(12, 108), "Accélérer la production et la rénovation de logements sociaux en créant un statut de logement social coopératif"),
+    ("q140", 2, reussir(22, 221), "Assurer la mise en œuvre effective et solidaire de l’objectif « zéro artificialisation nette »"),
+    ("q141", 1, reussir(25, 252), "en obligeant les documents d’urbanisme (schémas de cohérence territoriale, plans locaux d’urbanisme) à comporter un volet « mouvement » : continuités piétonnes et cyclables"),
+    ("q142", 2, reussir(3, 38), "Créer une véritable politique de la sécurité de proximité en renforçant les polices municipales"),
+    ("q143", 1, reussir(24, 247), "Créer des Maisons des Arts dans chaque bassin de vie, assurant la diffusion de la création artistique et l’accès à la culture"),
+    ("q144", 1, reussir(22, 228), "Structurer et soutenir la filière de l’économie circulaire"),
 ]
 
 # Florian Philippot (Les Patriotes) -------------------------------------------------
@@ -1518,10 +1718,11 @@ EGGER = [
      "elle porte une conception de la présidence fondée sur l’arbitrage, le respect des équilibres des pouvoirs et la garantie d’un État impartial"),
     ("q007", 2, soldem("notre-solution", "Notre solution (et notre stratégie)"),
      "en instaurant deux outils simples mais puissants : l’initiative citoyenne constituante ; le référendum obligatoire pour modifier la Constitution"),
-    ("q009", 2, soldem("proposition-de-revision-legislative-pour-instaurer-la-democratie-directe-dans-les-communes", "Proposition de révision législative pour permettre à la France de se décentraliser par le bas"),
+    # The page moved under "notre-solution/" (read again on Nov. 28).
+    ("q009", 2, nov28(soldem("notre-solution/proposition-de-revision-legislative-pour-instaurer-la-democratie-directe-dans-les-communes", "Proposition de révision législative pour permettre à la France de se décentraliser par le bas")),
      "Ainsi, l’État doit (et non peut) déléguer une compétence à une collectivité qui lui en fait la demande."),
     # Any authority may ask; when a region and a commune both do, the smaller one wins.
-    ("q132", 1, soldem("proposition-de-revision-legislative-pour-instaurer-la-democratie-directe-dans-les-communes", "Proposition de révision législative pour permettre à la France de se décentraliser par le bas"),
+    ("q132", 1, nov28(soldem("notre-solution/proposition-de-revision-legislative-pour-instaurer-la-democratie-directe-dans-les-communes", "Proposition de révision législative pour permettre à la France de se décentraliser par le bas")),
      "Certainement toutes les compétences qui ne sont pas inscrites dans la Constitution, comme par exemple le développement durable, les transports, la sécurité."),
 ]
 
@@ -1624,6 +1825,31 @@ BARDELLA = [
     ("q142", 2, bardella24(6), "Rendre obligatoire la création d’une police municipale pour les communes de plus de 10 000 habitants"),
 ]
 
+# Teddy Riner (sans étiquette) -----------------------------------------------------
+# He announced his candidacy on Nov. 9, 2026, and gave his first proposals to Le
+# Parisien; his program is still to come. LCP's account quotes him word for word, along
+# with two earlier remarks it dates (BFM Business, May 2025; RMC, 2025, on the veil in
+# sport). Le Parisien's interview is behind a paywall, so LCP is the source.
+RINER_LCP = "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
+
+
+def riner_lcp():
+    return nov28(src("« Retraites, salaires, sécurité : que propose Teddy Riner pour la présidentielle ? », LCP",
+                     RINER_LCP, "2026-11-10"))
+
+
+RINER = [
+    ("q016", 1, riner_lcp(), "Je pense aujourd'hui que les sociétés, pour pouvoir créer de l'emploi, c'est un peu compliqué tant qu'il y a autant de taxes"),
+    ("q019", -1, riner_lcp(), "sortir du carcan figé des 35 heures, mais sans le remettre en question"),
+    ("q022", 1, riner_lcp(), "savoir dépenser moins et réinjecter mieux"),
+    ("q058", -1, riner_lcp(), "Pensons plus à l'égalité que s'acharner sur une seule et même religion"),
+    # At the mayors' congress (Nov. 25): stop the money, "ce n'est pas notre guerre";
+    # nothing said on humanitarian aid, so only "plutôt".
+    ("q077", -1, nov28(src("« France : le candidat à la Présidentielle Teddy Riner fait polémique sur l’Ukraine », France 24",
+                           "https://www.france24.com/fr/vid%C3%A9o/20261126-congr%C3%A8s-des-maires-de-france-le-candidat-teddy-riner-fait-pol%C3%A9mique-sur-l-ukraine", "2026-11-26")),
+     "de donner de l'argent que nous n'avons pas"),
+]
+
 CANDIDATES = {
     "jean-luc-melenchon": MELENCHON,
     "marine-le-pen": LE_PEN,
@@ -1655,6 +1881,7 @@ CANDIDATES = {
     "olivier-becht": BECHT,
     "natacha-polony": POLONY,
     "jordan-bardella": BARDELLA,
+    "teddy-riner": RINER,
 }
 
 
@@ -1674,14 +1901,21 @@ def check(cid, rows, valid_ids):
         assert quote is None or (quote and len(quote.split()) <= 25), f"{cid} {qid}: quote over 25 words"
 
 
+def accessed(cid, source):
+    """The candidates in LATER were read on November 2: their sources dated with the
+    default October 28 take that date, and a later one (nov28) stays as written."""
+    if cid in LATER and source.get("accessed") == READ:
+        return {**source, "accessed": READ_LATER}
+    return source
+
+
 def main():
     pres = json.loads(PRES.read_text(encoding="utf-8"))
     valid = {c["id"] for c in pres["candidates"]}
     out = {}
     for cid, rows in CANDIDATES.items():
         check(cid, rows, valid)
-        read = {"accessed": READ_LATER} if cid in LATER else {}
-        out[cid] = {qid: {"stance": s, "source": {**src_, **read}, "quote": q} for qid, s, src_, q in sorted(rows)}
+        out[cid] = {qid: {"stance": s, "source": accessed(cid, src_), "quote": q} for qid, s, src_, q in sorted(rows)}
     OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "candidates": out},
                               ensure_ascii=False, indent=1), encoding="utf-8")
     counts = ", ".join(f"{cid} {len(rows)}" for cid, rows in CANDIDATES.items())

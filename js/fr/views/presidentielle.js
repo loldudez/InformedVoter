@@ -4,8 +4,8 @@
 import { html, raw } from '../../util.js';
 import { icon } from '../../icons.js';
 import { L } from '../../i18n.js';
-import { loadPres, loadPositions, mainCandidates, candById, isCurrentDuel, fmtDay, fmtNum, fmtInt, fmtPctFr, partyColor, pollDates, runningIds, usedScenarios, statusLabel } from '../data.js';
-import { countdown, averageBars, duelCard, candPhoto, partyChip, partyName, sourceLink, candidacySource } from '../components.js';
+import { loadPres, loadPositions, mainCandidates, candById, isCurrentDuel, fmtDay, fmtNum, fmtInt, fmtPctFr, partyColor, pollDates, runningIds, usedScenarios, statusLabel, rankDuels } from '../data.js';
+import { countdown, averageBars, duelCard, duelSides, candPhoto, partyChip, partyName, sourceLink, candidacySource } from '../components.js';
 import { frStore } from '../store.js';
 import { compareFr, MIN_COMPARED } from '../match.js';
 import { wireCompare, QUIZ_URL } from '../compare.js';
@@ -14,8 +14,11 @@ import { researchedCandidates } from './comparer.js';
 const TABS = () => [['1', L('Premier tour', 'First round')], ['2', L('Second tour', 'Second round')], ['c', L('Les candidats', 'The candidates')]];
 
 function firstRound(pres) {
-  const rows = mainCandidates(pres, 1);
+  // Every declared candidate a poll tested in the period, ranked by average.
+  const rows = mainCandidates(pres, 0);
   const cols = rows.slice(0, 11);
+  const polled = new Set(rows.map((r) => r.id));
+  const unpolled = pres.candidates.filter((c) => c.declared && !polled.has(c.id)).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   const val = (v) => (v == null ? html`<span class="faint">—</span>` : v === 0.5 ? '<1' : fmtNum(v, v % 1 ? 1 : 0));
   // Line-ups with people who aren't running are left out unless the average needs
   // them for a declared candidate; those that stay name the non-candidates.
@@ -27,10 +30,11 @@ function firstRound(pres) {
     <div class="card stack">
       <div><h2 style="margin:0">${L('La moyenne des sondages', 'The poll average')}</h2>
       <p class="small muted" style="margin:4px 0 0">${L(
-        `Les candidats déclarés, dans les sondages publiés au cours des ${pres.meta.windowDays} jours avant le plus récent (${pres.r1.average.polls} sondages, du ${fmtDay(pres.r1.average.from, { year: false })} au ${fmtDay(pres.r1.average.to)}). Quand un sondage teste plusieurs hypothèses de candidatures, la valeur médiane du candidat est retenue parmi les hypothèses composées uniquement de candidats déclarés (à défaut, parmi toutes celles où il figure), pour que chaque sondage compte une fois. Le trait clair va du sondage le plus bas au plus haut.`,
-        `The declared candidates, in the polls published in the ${pres.meta.windowDays} days before the latest one (${pres.r1.average.polls} polls, ${fmtDay(pres.r1.average.from, { year: false })} to ${fmtDay(pres.r1.average.to)}). When a poll tests several line-ups, the candidate’s median value is taken from the line-ups made only of declared candidates (failing that, from every line-up that includes them), so each poll counts once. The light band runs from the lowest poll to the highest.`,
+        `Les candidats déclarés, dans les sondages publiés au cours des ${pres.meta.windowDays} jours avant le plus récent (${pres.r1.average.polls} sondages, du ${fmtDay(pres.r1.average.from, { year: false })} au ${fmtDay(pres.r1.average.to)}). Quand un sondage teste plusieurs hypothèses de candidatures, la valeur médiane du candidat est retenue parmi les hypothèses composées uniquement de candidats déclarés (à défaut, parmi toutes celles où il figure), pour que chaque sondage compte une fois. Les candidats sont classés par moyenne ; le trait clair va du sondage le plus bas au plus haut.`,
+        `The declared candidates, in the polls published in the ${pres.meta.windowDays} days before the latest one (${pres.r1.average.polls} polls, ${fmtDay(pres.r1.average.from, { year: false })} to ${fmtDay(pres.r1.average.to)}). When a poll tests several line-ups, the candidate’s median value is taken from the line-ups made only of declared candidates (failing that, from every line-up that includes them), so each poll counts once. Candidates are ranked by their average; the light band runs from the lowest poll to the highest.`,
       )}</p></div>
-      ${averageBars(pres, rows)}
+      ${averageBars(pres, rows, { ranked: true })}
+      ${unpolled.length ? html`<p class="small muted" style="margin:0">${L(`Candidatures que les sondeurs n’ont pas testées sur la période (${unpolled.length}) : `, `Declared candidates no pollster tested in this period (${unpolled.length}): `)}${unpolled.map((c, i) => html`${i ? ', ' : ''}<a href="#/fr/candidat/${c.id}">${c.name}</a>`)}.</p>` : ''}
       <p class="tiny faint" style="margin:0">${L('Un sondage n’est pas une prévision : il mesure les intentions de vote au moment où il est réalisé, avec une marge d’erreur de un à trois points.', 'A poll isn’t a forecast: it measures voting intentions when it is taken, with a margin of error of one to three points.')}</p>
     </div>
     ${pollCheck(pres)}
@@ -75,19 +79,20 @@ function pollCheck(pres) {
 }
 
 function secondRound(pres) {
-  const current = pres.r2.filter((d) => isCurrentDuel(d, pres));
-  const older = pres.r2.filter((d) => !isCurrentDuel(d, pres));
+  // Ranked by vote share: the closest match-up first, the one ahead on top in each.
+  const current = rankDuels(pres.r2.filter((d) => isCurrentDuel(d, pres)));
+  const older = rankDuels(pres.r2.filter((d) => !isCurrentDuel(d, pres)));
   const table = (d) => {
-    const a = candById(pres, d.a), b = candById(pres, d.b);
-    return html`<details class="fr-duel-polls"><summary>${L(`Les ${d.polls.length} sondages`, `All ${d.polls.length} polls`)}</summary>
+    const [[a, , ka], [b, , kb]] = duelSides(d, pres);
+    return html`<details class="fr-duel-polls"><summary>${d.polls.length === 1 ? L('Le sondage', 'The poll') : L(`Les ${d.polls.length} sondages`, `All ${d.polls.length} polls`)}</summary>
       <div class="table-wrap"><table class="data"><thead><tr><th>${L('Sondeur', 'Pollster')}</th><th>${L('Dates', 'Dates')}</th><th class="r">${L('Échantillon', 'Sample')}</th><th class="r">${a.short}</th><th class="r">${b.short}</th></tr></thead>
-      <tbody>${d.polls.map((p) => html`<tr><td><a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.pollster}</a></td><td class="nowrap">${pollDates(p.dates)}</td><td class="r num">${p.n ? fmtInt(p.n) : ''}</td><td class="r num">${fmtNum(p.a, p.a % 1 ? 1 : 0)}</td><td class="r num">${fmtNum(p.b, p.b % 1 ? 1 : 0)}</td></tr>`)}</tbody></table></div>
+      <tbody>${d.polls.map((p) => html`<tr><td><a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.pollster}</a></td><td class="nowrap">${pollDates(p.dates)}</td><td class="r num">${p.n ? fmtInt(p.n) : ''}</td><td class="r num">${fmtNum(p[ka], p[ka] % 1 ? 1 : 0)}</td><td class="r num">${fmtNum(p[kb], p[kb] % 1 ? 1 : 0)}</td></tr>`)}</tbody></table></div>
     </details>`;
   };
   return html`<div class="stack-lg">
     <div class="notice">${icon.info()}<div>${L(
-      'Au second tour, seuls les deux candidats arrivés en tête du premier tour s’affrontent, le dimanche deux semaines plus tard. Les sondeurs testent dès maintenant plusieurs duels possibles ; ce sont des hypothèses, pas des prévisions.',
-      'Only the top two candidates from the first round meet in the second round, two Sundays later. Pollsters already test several possible match-ups; they are hypotheses, not forecasts.',
+      'Au second tour, seuls les deux candidats arrivés en tête du premier tour s’affrontent, le dimanche deux semaines plus tard. Les sondeurs testent dès maintenant plusieurs duels possibles ; ce sont des hypothèses, pas des prévisions. Les duels sont classés du plus serré au plus large, et dans chacun la personne en tête figure en haut.',
+      'Only the top two candidates from the first round meet in the second round, two Sundays later. Pollsters already test several possible match-ups; they are hypotheses, not forecasts. Match-ups are ranked from the closest to the widest, and in each one whoever leads is on top.',
     )}</div></div>
     <div class="grid grid-2">${current.map((d) => html`<div class="card stack-sm">${duelCard(d, pres)}${table(d)}</div>`)}</div>
     ${older.length ? html`<section><h3>${L('Duels moins testés récemment', 'Match-ups not tested recently')}</h3><div class="grid grid-2">${older.map((d) => html`<div class="card stack-sm">${duelCard(d, pres, { current: false })}${table(d)}</div>`)}</div></section>` : ''}

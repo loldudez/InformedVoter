@@ -1,0 +1,60 @@
+# France's election news, every hour (owner's request, Nov. 28, 2026: "major news regarding
+# the election ... updated every hour"). The owner's computer refreshes and publishes it
+# itself (scheduled task "Informed Voter news (France)": scripts/fr/update_news.py
+# --publish); on its schedule this workflow refreshes only when the live file is more than
+# 100 minutes old, so it takes over while that computer is off or not yet signed in to
+# git. It can always be run by hand (Actions > France election news > Run workflow).
+name: France election news
+
+on:
+  schedule:
+    - cron: "20 * * * *"   # every hour (UTC); GitHub often starts these late
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-fr
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip while the owner's computer is publishing
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          from datetime import datetime, timezone
+          try:
+              news = json.load(open("data/fr/actualites.json", encoding="utf-8"))
+              age = (datetime.now(timezone.utc) - datetime.fromisoformat(news["updated"])).total_seconds() / 60
+          except (OSError, ValueError, KeyError):
+              age = float("inf")
+          print(f"The live news was last refreshed {age:.0f} minutes ago.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"skip={'true' if age < 100 else 'false'}\n")
+          EOF
+      - uses: actions/setup-python@v5
+        if: steps.fresh.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+      - name: Refresh the news
+        if: steps.fresh.outputs.skip != 'true'
+        run: python scripts/fr/update_news.py
+      - name: Commit the news
+        if: steps.fresh.outputs.skip != 'true'
+        run: |
+          git config user.name "informed-voter-refresh"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/fr/actualites.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "France election news"
+          # Another workflow or the owner's computer may have pushed in the meantime.
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" || { echo "Couldn't rebase; the next run tries again."; exit 0; }
+          git push -q || echo "The branch moved; the next run tries again."

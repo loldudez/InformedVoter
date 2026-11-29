@@ -53,7 +53,9 @@ export function lineChart(el, opts) {
   el._ro.observe(el);
 }
 
-function drawLine(el, { series, height = 220, yFormat = (v) => fmtNum(v, 1), tipFormat, yDomain, area = false, baseline = null, label = L('Graphique', 'Chart'), endLabels = true, xFormat, tipDate, emptyText = L('Pas encore de données.', 'No data yet.') }) {
+// `floor` (optional) keeps the padded axis from running below a value no series can go
+// under, such as zero for counts.
+function drawLine(el, { series, height = 220, yFormat = (v) => fmtNum(v, 1), tipFormat, yDomain, area = false, baseline = null, floor = null, label = L('Graphique', 'Chart'), endLabels = true, xFormat, tipDate, emptyText = L('Pas encore de données.', 'No data yet.') }) {
   el.innerHTML = '';
   const all = series.flatMap((s) => s.values);
   if (!all.length) {
@@ -78,6 +80,7 @@ function drawLine(el, { series, height = 220, yFormat = (v) => fmtNum(v, 1), tip
     const pad = (hi - lo) * 0.12 || Math.abs(hi) * 0.1 || 1;
     lo -= pad; hi += pad;
     if (baseline != null) { lo = Math.min(lo, baseline); hi = Math.max(hi, baseline); }
+    if (floor != null) lo = Math.max(lo, floor);
   }
   const y = d3.scaleLinear().domain([lo, hi]).nice(4).range([height - m.bottom, m.top]);
 

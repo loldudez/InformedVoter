@@ -12,6 +12,8 @@ import { loadPres, daysUntil, fmtDay, fmtNum, candById, pollDates, runningIds, u
 export const FR_MENU = () => [
   ['#/fr', L('Accueil et carte', 'Home and map'), 'globe'],
   ['#/fr/presidentielle', L('Présidentielle 2027 : les deux tours', '2027 presidential election: both rounds'), 'ballot'],
+  // Owner's request, Nov. 28, 2026: "major news regarding the election", from public media.
+  ['#/fr/actualites', L('L’actualité de l’élection', 'Major news regarding the election'), 'news'],
   ['#/fr/partis', L('Les principaux partis et leurs valeurs', 'The main parties and values'), 'user'],
   ['#/fr/parlement', L('Parlement français', 'French Parliament'), 'parliament'],
   ['#/fr/suivies', L('Élections suivies', 'Starred elections'), 'star'],
