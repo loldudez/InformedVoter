@@ -1,20 +1,20 @@
 {
  "meta": {
-  "updated": "2026-11-17T03:27+00:00",
+  "updated": "2026-11-28T22:50+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 241417168
+    "revid": 241571128
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 241375145
+    "revid": 241718263
    }
   ],
   "windowDays": 30,
-  "candidatesChecked": "2026-11-02",
+  "candidatesChecked": "2026-11-28",
   "crossCheck": {
    "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
    "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
@@ -23,35 +23,10 @@
   "pollCheck": {
    "url": "https://www.commission-des-sondages.fr/notices/",
    "read": true,
-   "newest": 10375,
+   "newest": 10400,
    "missing": []
   },
-  "checks": [
-   {
-    "fr": "Clara Egger est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
-    "en": "Clara Egger is a candidate (checked) but missing from Wikipedia’s list."
-   },
-   {
-    "fr": "Nouveau candidat : Teddy Riner. À vérifier et à ajouter à candidats_2027.py avec sa source.",
-    "en": "New candidate: Teddy Riner. Check and add to candidats_2027.py with a source."
-   },
-   {
-    "fr": "Seul franceinfo liste Joël Chevé comme candidat(e) : à vérifier.",
-    "en": "Only franceinfo lists Joël Chevé as a candidate: to check."
-   },
-   {
-    "fr": "Seul Wikipédia liste Nombre de présences comme candidat(e) : à vérifier.",
-    "en": "Only Wikipédia lists Nombre de présences as a candidate: to check."
-   },
-   {
-    "fr": "Antoine Mikolajczak est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
-    "en": "Antoine Mikolajczak is a candidate (checked) but missing from Wikipedia’s list."
-   },
-   {
-    "fr": "Seul Wikipédia liste Date comme candidat(e) : à vérifier.",
-    "en": "Only Wikipédia lists Date as a candidate: to check."
-   }
-  ]
+  "checks": []
  },
  "rounds": {
   "r1": "2027-04-18",
@@ -65,12 +40,12 @@
   "PP": "Place publique (parti politique)",
   "RE": "Renaissance (parti)",
   "HOR": "Horizons",
-  "NE": "Nouvelle Énergie",
+  "LFH": "La France Humaniste",
   "LR": "Les Républicains",
+  "NE": "Nouvelle Énergie",
   "DLF": "Debout la France",
   "RN": "Rassemblement national",
   "REC": "Reconquête (parti politique)",
-  "LFH": "Dominique de Villepin",
   "PS": "Parti socialiste (France)",
   "D!": "Debout (parti politique)"
  },
@@ -116,7 +91,7 @@
     "outlet": "franceinfo",
     "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
     "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
-    "date": "2026-10-22"
+    "date": "2026-11-25"
    },
    "statusNote": null,
    "wiki": true,
@@ -319,12 +294,12 @@
    "role": "",
    "slogan": "",
    "photo": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Sylvain_Durif.jpg/330px-Sylvain_Durif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "file": "Sylvain Durif.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Sylvain_Durif.jpg",
-    "artist": "ThimGui",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png/330px-Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "Sylvain Durif, sur une aire d'autoroute, en 2013.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Sylvain_Durif,_sur_une_aire_d%27autoroute,_en_2013.png",
+    "artist": "chatzefratz",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
    }
   },
   {
@@ -654,7 +629,14 @@
    "wiki": false,
    "role": "Conseiller régional de Bourgogne-Franche-Comté (depuis 2015)",
    "slogan": "Parlons de la France !",
-   "photo": null
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GPlatret.jpg/330px-GPlatret.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "GPlatret.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:GPlatret.jpg",
+    "artist": "Jérémy Viger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   }
   },
   {
    "id": "natacha-polony",
@@ -723,9 +705,9 @@
    "status": "declared",
    "statusSource": {
     "outlet": "franceinfo",
-    "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
-    "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
-    "date": "2026-10-22"
+    "title": "\"La résignation n'est pas une option\" : Teddy Riner annonce sa candidature à l'élection présidentielle 2027",
+    "url": "https://www.franceinfo.fr/elections/presidentielle/la-resignation-n-est-pas-une-option-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-2027_8274359.html",
+    "date": "2026-11-09"
    },
    "statusNote": null,
    "wiki": true,
@@ -769,34 +751,6 @@
    }
   },
   {
-   "id": "francois-ruffin",
-   "article": "François Ruffin",
-   "name": "François Ruffin",
-   "short": "Ruffin",
-   "party": "D!",
-   "partyName": "Debout (parti politique)",
-   "declared": true,
-   "status": "declared",
-   "statusSource": {
-    "outlet": "LCP",
-    "title": "Présidentielle 2027: \"S'il n'y a pas de primaire, moi j'y vais\", annonce François Ruffin",
-    "url": "https://lcp.fr/actualites/presidentielle-2027-s-il-n-y-a-pas-de-primaire-moi-j-y-vais-annonce-francois-ruffin",
-    "date": "2026-05-12"
-   },
-   "statusNote": null,
-   "wiki": true,
-   "role": "Président de Debout ! (depuis 2025)",
-   "slogan": "",
-   "photo": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fran%C3%A7ois_Ruffin_%28cropped%29.jpg/330px-Fran%C3%A7ois_Ruffin_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "file": "François Ruffin (cropped).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ruffin_(cropped).jpg",
-    "artist": "Thinkerview",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-   }
-  },
-  {
    "id": "marine-tondelier",
    "article": "Marine Tondelier",
    "name": "Marine Tondelier",
@@ -822,6 +776,34 @@
     "artist": "Selbymay",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   }
+  },
+  {
+   "id": "dominique-de-villepin",
+   "article": "Dominique de Villepin",
+   "name": "Dominique de Villepin",
+   "short": "Villepin",
+   "party": "LFH",
+   "partyName": "La France Humaniste",
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "LCP",
+    "title": "Présidentielle 2027: Dominique de Villepin officiellement candidat à l'Élysée",
+    "url": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372",
+    "date": "2026-11-20"
+   },
+   "statusNote": null,
+   "wiki": true,
+   "role": "Président d'honneur de La France humaniste (depuis 2025)",
+   "slogan": "Croire en la France",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Dominique_de_Villepin_%282010%29.jpg/330px-Dominique_de_Villepin_%282010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "Dominique de Villepin (2010).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg",
+    "artist": "Georges Seguin ( Okki)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
    }
   },
   {
@@ -853,35 +835,52 @@
    }
   },
   {
-   "id": "date",
-   "article": "Date",
-   "name": "Date",
-   "short": "Date",
+   "id": "clara-egger",
+   "article": "Clara Egger",
+   "name": "Clara Egger",
+   "short": "Egger",
    "party": null,
-   "partyName": null,
-   "declared": false,
-   "status": "unconfirmed",
-   "statusSource": null,
+   "partyName": "Solution démocratique",
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "Le Dauphiné libéré",
+    "title": "L'Ardéchoise Clara Egger est candidate à l’élection présidentielle pour « rétablir un équilibre démocratique »",
+    "url": "https://www.ledauphine.com/politique/2026/05/21/l-ardechoise-clara-egger-est-candidate-a-l-election-presidentielle-pour-retablir-un-equilibre-democratique",
+    "date": "2026-05-21"
+   },
    "statusNote": null,
-   "wiki": false,
-   "role": "",
+   "wiki": true,
+   "role": "Politologue, enseignante-chercheuse à l’université de Rotterdam",
    "slogan": "",
-   "photo": null
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/ClaraEgger_2021-12-29_18-16-03.jpg/330px-ClaraEgger_2021-12-29_18-16-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "ClaraEgger 2021-12-29 18-16-03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ClaraEgger_2021-12-29_18-16-03.jpg",
+    "artist": "Thomas Binet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
   },
   {
-   "id": "nombre-de-presences",
-   "article": "Nombre de présences",
-   "name": "Nombre de présences",
-   "short": "présences",
+   "id": "antoine-mikolajczak",
+   "article": "Antoine Mikolajczak",
+   "name": "Antoine Mikolajczak",
+   "short": "Mikolajczak",
    "party": null,
-   "partyName": null,
-   "declared": false,
-   "status": "unconfirmed",
-   "statusSource": null,
+   "partyName": "Équinoxe",
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "L'Alsace",
+    "title": "Présidentielle 2027. Antoine Mikolajczak, candidat attaché « aux faits » et à « la nuance » de passage à Mulhouse",
+    "url": "https://www.lalsace.fr/elections/2026/10/03/antoine-mikolajczak-candidat-attache-aux-faits-et-a-la-nuance",
+    "date": "2026-10-03"
+   },
    "statusNote": null,
    "wiki": false,
-   "role": "2",
-   "slogan": "1",
+   "role": "Ingénieur, candidat du parti Équinoxe",
+   "slogan": "",
    "photo": null
   },
   {
@@ -897,7 +896,7 @@
     "outlet": "franceinfo",
     "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
     "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
-    "date": "2026-10-22"
+    "date": "2026-11-25"
    },
    "statusNote": null,
    "wiki": true,
@@ -925,7 +924,7 @@
     "outlet": "franceinfo",
     "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
     "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
-    "date": "2026-10-22"
+    "date": "2026-11-25"
    },
    "statusNote": null,
    "wiki": false,
@@ -946,7 +945,7 @@
     "outlet": "franceinfo",
     "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
     "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
-    "date": "2026-10-22"
+    "date": "2026-11-25"
    },
    "statusNote": null,
    "wiki": false,
@@ -967,7 +966,7 @@
     "outlet": "franceinfo",
     "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
     "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
-    "date": "2026-10-22"
+    "date": "2026-11-25"
    },
    "statusNote": null,
    "wiki": false,
@@ -997,34 +996,76 @@
    "photo": null
   },
   {
-   "id": "dominique-de-villepin",
-   "article": "Dominique de Villepin",
-   "name": "Dominique de Villepin",
-   "short": "Villepin",
+   "id": "joel-cheve",
+   "article": "Joël Chevé",
+   "name": "Joël Chevé",
+   "short": "Chevé",
+   "party": null,
+   "partyName": "La France adulte",
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "franceinfo",
+    "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
+    "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+    "date": "2026-11-25"
+   },
+   "statusNote": null,
+   "wiki": false,
+   "role": "Masseur-kinésithérapeute, fondateur de La France adulte",
+   "slogan": "",
+   "photo": null
+  },
+  {
+   "id": "serge-tinland",
+   "article": "Serge Tinland",
+   "name": "Serge Tinland",
+   "short": "Tinland",
+   "party": null,
+   "partyName": null,
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "franceinfo",
+    "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
+    "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+    "date": "2026-11-25"
+   },
+   "statusNote": null,
+   "wiki": false,
+   "role": "Ancien cadre de l’aéronautique",
+   "slogan": "",
+   "photo": null
+  },
+  {
+   "id": "francois-ruffin",
+   "article": "François Ruffin",
+   "name": "François Ruffin",
+   "short": "Ruffin",
    "party": null,
    "partyName": null,
    "declared": false,
-   "status": "not-declared",
+   "status": "withdrawn",
    "statusSource": {
-    "outlet": "franceinfo",
-    "title": "Présidentielle 2027 : \"Je me bats pour être candidat\", déclare Dominique de Villepin, qui revendique \"plusieurs centaines\" de parrainages",
-    "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-je-me-bats-pour-etre-candidat-declare-dominique-de-villepin-qui-revendique-plusieurs-centaines-de-parrainages_8169629.html",
-    "date": "2026-08-30"
+    "outlet": "Ouest-France",
+    "title": "Présidentielle : François Ruffin retire sa candidature et souhaite « bonne campagne » aux « candidats de gauche »",
+    "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-francois-ruffin-retire-sa-candidature-2e91a6fc-e5cd-11f1-bd4e-6f30b8f49e21",
+    "date": "2026-11-21"
    },
    "statusNote": {
-    "fr": "Dit « se battre pour être candidat » et cherche ses parrainages, sans avoir déclaré sa candidature.",
-    "en": "Says he is “fighting to be a candidate” and is gathering sponsorships, without having declared."
+    "fr": "A retiré sa candidature le 21 novembre 2026, dans un communiqué souhaitant « bonne campagne » aux « candidats de gauche ».",
+    "en": "Withdrew on Nov. 21, 2026, in a statement wishing the “left-wing candidates” a “good campaign”."
    },
    "wiki": true,
    "role": "",
    "slogan": "",
    "photo": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Dominique_de_Villepin_%282010%29.jpg/330px-Dominique_de_Villepin_%282010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "file": "Dominique de Villepin (2010).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg",
-    "artist": "Georges Seguin ( Okki)",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fran%C3%A7ois_Ruffin_%28cropped%29.jpg/330px-Fran%C3%A7ois_Ruffin_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "François Ruffin (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ruffin_(cropped).jpg",
+    "artist": "Thinkerview",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    }
   },
   {
@@ -1229,6 +1270,37 @@
    }
   },
   {
+   "id": "jordan-bardella",
+   "article": "Jordan Bardella",
+   "name": "Jordan Bardella",
+   "short": "Bardella",
+   "party": null,
+   "partyName": null,
+   "declared": false,
+   "status": "not-declared",
+   "statusSource": {
+    "outlet": "Euronews",
+    "title": "« Je suis candidate à l’élection présidentielle », annonce Marine Le Pen sur TF1",
+    "url": "https://fr.euronews.com/my-europe/2026/07/07/je-suis-candidate-a-lelection-presidentielle-annonce-marine-le-pen-sur-tf1",
+    "date": "2026-07-07"
+   },
+   "statusNote": {
+    "fr": "Marine Le Pen est la candidate du Rassemblement national ; les sondeurs testent encore Jordan Bardella à sa place.",
+    "en": "Marine Le Pen is the Rassemblement national’s candidate; pollsters still test Jordan Bardella in her place."
+   },
+   "wiki": true,
+   "role": "",
+   "slogan": "",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Jordan_Bardella_-_Strasbourg_European_Parliament_September_2022_%28Cropped%29.jpg/330px-Jordan_Bardella_-_Strasbourg_European_Parliament_September_2022_%28Cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "Jordan Bardella - Strasbourg European Parliament September 2022 (Cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jordan_Bardella_-_Strasbourg_European_Parliament_September_2022_(Cropped).jpg",
+    "artist": "Raphael ATTAL @BootEXE",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
    "id": "sarah-knafo",
    "article": "Sarah Knafo",
    "name": "Sarah Knafo",
@@ -1296,141 +1368,110 @@
     "license": "Public domain",
     "licenseUrl": null
    }
-  },
-  {
-   "id": "jordan-bardella",
-   "article": "Jordan Bardella",
-   "name": "Jordan Bardella",
-   "short": "Bardella",
-   "party": "RN",
-   "partyName": "Rassemblement national",
-   "declared": false,
-   "status": "not-declared",
-   "statusSource": {
-    "outlet": "Euronews",
-    "title": "« Je suis candidate à l’élection présidentielle », annonce Marine Le Pen sur TF1",
-    "url": "https://fr.euronews.com/my-europe/2026/07/07/je-suis-candidate-a-lelection-presidentielle-annonce-marine-le-pen-sur-tf1",
-    "date": "2026-07-07"
-   },
-   "statusNote": {
-    "fr": "Marine Le Pen est la candidate du Rassemblement national ; les sondeurs testent encore Jordan Bardella à sa place.",
-    "en": "Marine Le Pen is the Rassemblement national’s candidate; pollsters still test Jordan Bardella in her place."
-   },
-   "wiki": true,
-   "role": "",
-   "slogan": "",
-   "photo": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Jordan_Bardella_-_Strasbourg_European_Parliament_September_2022_%28Cropped%29.jpg/330px-Jordan_Bardella_-_Strasbourg_European_Parliament_September_2022_%28Cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "file": "Jordan Bardella - Strasbourg European Parliament September 2022 (Cropped).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Jordan_Bardella_-_Strasbourg_European_Parliament_September_2022_(Cropped).jpg",
-    "artist": "Raphael ATTAL @BootEXE",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-   }
   }
  ],
  "r1": {
   "average": {
-   "from": "2026-10-15",
-   "to": "2026-11-13",
-   "polls": 14,
+   "from": "2026-10-29",
+   "to": "2026-11-26",
+   "polls": 11,
    "candidates": [
     {
-     "avg": 34.1,
+     "avg": 33.7,
      "lo": 30.75,
-     "hi": 36.0,
-     "polls": 14,
+     "hi": 37.5,
+     "polls": 11,
      "id": "marine-le-pen"
     },
     {
-     "avg": 17.3,
-     "lo": 15.0,
+     "avg": 17.9,
+     "lo": 16.0,
      "hi": 20.25,
-     "polls": 14,
+     "polls": 11,
      "id": "jean-luc-melenchon"
     },
     {
-     "avg": 13.7,
-     "lo": 11.5,
-     "hi": 18.5,
-     "polls": 14,
+     "avg": 12.2,
+     "lo": 8.0,
+     "hi": 19.0,
+     "polls": 11,
      "id": "edouard-philippe"
     },
     {
-     "avg": 12.8,
-     "lo": 10.5,
-     "hi": 15.75,
-     "polls": 14,
+     "avg": 11.7,
+     "lo": 10.0,
+     "hi": 16.5,
+     "polls": 11,
      "id": "raphael-glucksmann"
     },
     {
-     "avg": 8.1,
-     "lo": 4.0,
-     "hi": 12.0,
-     "polls": 14,
+     "avg": 10.2,
+     "lo": 7.5,
+     "hi": 14.0,
+     "polls": 11,
      "id": "david-lisnard"
     },
     {
-     "avg": 7.9,
+     "avg": 7.0,
      "lo": 3.5,
-     "hi": 17.0,
-     "polls": 14,
+     "hi": 13.0,
+     "polls": 11,
      "id": "gabriel-attal"
     },
     {
-     "avg": 6.8,
+     "avg": 5.9,
      "lo": 4.0,
-     "hi": 12.25,
-     "polls": 14,
+     "hi": 14.0,
+     "polls": 11,
      "id": "bruno-retailleau"
     },
     {
-     "avg": 3.8,
+     "avg": 3.5,
      "lo": 2.5,
-     "hi": 6.0,
-     "polls": 14,
+     "hi": 4.5,
+     "polls": 11,
      "id": "eric-zemmour"
     },
     {
-     "avg": 3.5,
+     "avg": 3.4,
      "lo": 2.0,
      "hi": 4.5,
-     "polls": 3,
+     "polls": 7,
      "id": "teddy-riner"
     },
     {
-     "avg": 2.7,
+     "avg": 2.5,
      "lo": 1.0,
-     "hi": 6.0,
-     "polls": 14,
+     "hi": 4.5,
+     "polls": 11,
      "id": "marine-tondelier"
     },
     {
-     "avg": 2.3,
-     "lo": 1.5,
-     "hi": 3.0,
-     "polls": 5,
-     "id": "francois-ruffin"
-    },
-    {
-     "avg": 2.2,
+     "avg": 2.0,
      "lo": 1.0,
-     "hi": 3.25,
-     "polls": 14,
+     "hi": 3.0,
+     "polls": 11,
      "id": "nicolas-dupont-aignan"
     },
     {
      "avg": 1.9,
      "lo": 1.0,
      "hi": 3.0,
-     "polls": 14,
+     "polls": 11,
      "id": "fabien-roussel"
     },
     {
-     "avg": 1.6,
+     "avg": 1.9,
+     "lo": 1.0,
+     "hi": 2.75,
+     "polls": 7,
+     "id": "dominique-de-villepin"
+    },
+    {
+     "avg": 1.7,
      "lo": 1.0,
      "hi": 2.5,
-     "polls": 4,
+     "polls": 3,
      "id": "natacha-polony"
     },
     {
@@ -1441,10 +1482,10 @@
      "id": "francois-asselineau"
     },
     {
-     "avg": 0.6,
-     "lo": 0.0,
+     "avg": 0.8,
+     "lo": 0.5,
      "hi": 1.0,
-     "polls": 14,
+     "polls": 11,
      "id": "nathalie-arthaud"
     },
     {
@@ -1458,8 +1499,259 @@
   },
   "polls": [
    {
+    "pollster": "OpinonWay",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+    "notice": 10400,
+    "dates": "25-26 novembre 2026",
+    "end": "2026-11-26",
+    "n": 912,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 16.0,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 1.0,
+      "raphael-glucksmann": 10.0,
+      "gabriel-attal": 4.0,
+      "edouard-philippe": 8.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 12.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 33.0,
+      "eric-zemmour": 3.0,
+      "karim-bouamrane": 0.5,
+      "teddy-riner": 2.0
+     }
+    ]
+   },
+   {
+    "pollster": "Harris",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf",
+    "notice": 10393,
+    "dates": "18-19 novembre 2026",
+    "end": "2026-11-19",
+    "n": 2088,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 18.0,
+      "fabien-roussel": 1.0,
+      "marine-tondelier": 1.0,
+      "raphael-glucksmann": 11.0,
+      "gabriel-attal": 4.0,
+      "edouard-philippe": 9.0,
+      "dominique-de-villepin": 1.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 11.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 31.0,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 4.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 1.0,
+      "marine-tondelier": 1.0,
+      "raphael-glucksmann": 11.0,
+      "edouard-philippe": 10.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 11.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 31.0,
+      "eric-zemmour": 4.0,
+      "teddy-riner": 4.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 1.0,
+      "marine-tondelier": 2.0,
+      "raphael-glucksmann": 11.0,
+      "gabriel-attal": 7.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 5.0,
+      "david-lisnard": 12.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 30.0,
+      "eric-zemmour": 4.0,
+      "teddy-riner": 5.0
+     }
+    ]
+   },
+   {
+    "pollster": "YouGov",
+    "url": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+    "notice": 10382,
+    "dates": "12-17 novembre 2026",
+    "end": "2026-11-17",
+    "n": 952,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 4.0,
+      "raphael-glucksmann": 9.0,
+      "gabriel-attal": 5.0,
+      "edouard-philippe": 8.0,
+      "bruno-retailleau": 6.0,
+      "david-lisnard": 9.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 6.0,
+      "raphael-glucksmann": 10.0,
+      "gabriel-attal": 7.0,
+      "bruno-retailleau": 8.0,
+      "david-lisnard": 10.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 3.0,
+      "marine-tondelier": 4.0,
+      "raphael-glucksmann": 10.0,
+      "edouard-philippe": 9.0,
+      "bruno-retailleau": 7.0,
+      "david-lisnard": 10.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 33.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 22.0,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 12.0,
+      "edouard-philippe": 16.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 40.0,
+      "eric-zemmour": 4.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 17.0,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 5.0,
+      "raphael-glucksmann": 9.0,
+      "gabriel-attal": 4.0,
+      "edouard-philippe": 7.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 6.0,
+      "david-lisnard": 9.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 3.0
+     }
+    ]
+   },
+   {
+    "pollster": "Ifop",
+    "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406",
+    "notice": 10384,
+    "dates": "13-16 novembre 2026",
+    "end": "2026-11-16",
+    "n": 1690,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 0.0,
+      "jean-luc-melenchon": 17.0,
+      "fabien-roussel": 1.5,
+      "marine-tondelier": 2.0,
+      "raphael-glucksmann": 8.0,
+      "gabriel-attal": 4.5,
+      "edouard-philippe": 10.0,
+      "dominique-de-villepin": 1.5,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 8.0,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 3.0,
+      "natacha-polony": 1.0,
+      "teddy-riner": 4.0,
+      "francois-ruffin": 2.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 1.5,
+      "marine-tondelier": 2.5,
+      "raphael-glucksmann": 10.0,
+      "gabriel-attal": 4.0,
+      "edouard-philippe": 11.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 9.0,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 0.0,
+      "jean-luc-melenchon": 19.5,
+      "fabien-roussel": 2.5,
+      "marine-tondelier": 2.5,
+      "raphael-glucksmann": 10.0,
+      "edouard-philippe": 12.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 10.0,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 35.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 2.5,
+      "raphael-glucksmann": 11.0,
+      "gabriel-attal": 9.0,
+      "bruno-retailleau": 5.0,
+      "david-lisnard": 11.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 35.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 19.5,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 2.5,
+      "raphael-glucksmann": 11.0,
+      "edouard-philippe": 14.0,
+      "david-lisnard": 12.0,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 2.5,
+      "marine-tondelier": 3.0,
+      "raphael-glucksmann": 11.5,
+      "edouard-philippe": 15.0,
+      "bruno-retailleau": 7.0,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 36.0,
+      "eric-zemmour": 3.5
+     }
+    ]
+   },
+   {
     "pollster": "Elabe",
-    "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2394",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
     "notice": 10375,
     "dates": "12-13 novembre 2026",
     "end": "2026-11-13",
@@ -1472,11 +1764,11 @@
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 13.5,
       "edouard-philippe": 15.0,
+      "dominique-de-villepin": 2.5,
       "bruno-retailleau": 6.0,
       "nicolas-dupont-aignan": 3.0,
       "marine-le-pen": 33.0,
-      "eric-zemmour": 4.5,
-      "dominique-de-villepin": 2.5
+      "eric-zemmour": 4.5
      },
      {
       "nathalie-arthaud": 1.0,
@@ -1485,11 +1777,11 @@
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 14.0,
       "gabriel-attal": 10.0,
+      "dominique-de-villepin": 3.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 2.5,
       "marine-le-pen": 33.0,
-      "eric-zemmour": 4.5,
-      "dominique-de-villepin": 3.0
+      "eric-zemmour": 4.5
      },
      {
       "nathalie-arthaud": 0.5,
@@ -1510,8 +1802,8 @@
       "fabien-roussel": 1.5,
       "raphael-glucksmann": 14.0,
       "gabriel-attal": 8.5,
-      "david-lisnard": 10.5,
       "bruno-retailleau": 6.0,
+      "david-lisnard": 10.5,
       "nicolas-dupont-aignan": 2.5,
       "marine-le-pen": 32.0,
       "eric-zemmour": 4.0,
@@ -1523,8 +1815,8 @@
       "fabien-roussel": 2.5,
       "raphael-glucksmann": 13.5,
       "edouard-philippe": 13.0,
-      "david-lisnard": 9.0,
       "bruno-retailleau": 4.0,
+      "david-lisnard": 9.0,
       "nicolas-dupont-aignan": 3.0,
       "marine-le-pen": 32.5,
       "eric-zemmour": 3.5
@@ -1537,8 +1829,8 @@
       "raphael-glucksmann": 10.5,
       "gabriel-attal": 4.0,
       "edouard-philippe": 9.5,
-      "david-lisnard": 8.0,
       "bruno-retailleau": 4.0,
+      "david-lisnard": 8.0,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 31.0,
       "eric-zemmour": 3.0,
@@ -1563,8 +1855,8 @@
       "raphael-glucksmann": 10.0,
       "gabriel-attal": 3.0,
       "edouard-philippe": 12.0,
-      "david-lisnard": 9.0,
       "bruno-retailleau": 4.0,
+      "david-lisnard": 9.0,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 31.0,
       "eric-zemmour": 3.0,
@@ -1579,8 +1871,8 @@
       "raphael-glucksmann": 11.0,
       "gabriel-attal": 4.0,
       "edouard-philippe": 12.0,
-      "david-lisnard": 10.0,
       "bruno-retailleau": 5.0,
+      "david-lisnard": 10.0,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 32.0,
       "eric-zemmour": 2.0,
@@ -1589,8 +1881,8 @@
     ]
    },
    {
-    "pollster": "Opinionway",
-    "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2396",
+    "pollster": "OpinionWay",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf",
     "notice": 10372,
     "dates": "9-10 novembre 2026",
     "end": "2026-11-10",
@@ -1604,8 +1896,8 @@
       "raphael-glucksmann": 11.0,
       "gabriel-attal": 4.0,
       "edouard-philippe": 11.0,
-      "david-lisnard": 10.0,
       "bruno-retailleau": 4.0,
+      "david-lisnard": 10.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 34.0,
       "eric-zemmour": 3.0
@@ -1617,8 +1909,8 @@
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 12.0,
       "edouard-philippe": 12.0,
-      "david-lisnard": 11.0,
       "bruno-retailleau": 4.0,
+      "david-lisnard": 11.0,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 34.0,
       "eric-zemmour": 3.0
@@ -1630,8 +1922,8 @@
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 13.0,
       "gabriel-attal": 10.0,
-      "david-lisnard": 12.0,
       "bruno-retailleau": 6.0,
+      "david-lisnard": 12.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 34.0,
       "eric-zemmour": 3.0
@@ -1640,7 +1932,7 @@
    },
    {
     "pollster": "Cluster17",
-    "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
     "notice": 10368,
     "dates": "9-10 novembre 2026",
     "end": "2026-11-10",
@@ -1653,8 +1945,8 @@
       "marine-tondelier": 1.5,
       "raphael-glucksmann": 11.0,
       "edouard-philippe": 13.5,
-      "david-lisnard": 10.0,
       "bruno-retailleau": 5.0,
+      "david-lisnard": 10.0,
       "nicolas-dupont-aignan": 3.0,
       "marine-le-pen": 30.5,
       "eric-zemmour": 3.0
@@ -1666,8 +1958,8 @@
       "marine-tondelier": 1.5,
       "raphael-glucksmann": 11.5,
       "gabriel-attal": 11.0,
-      "david-lisnard": 10.0,
       "bruno-retailleau": 6.0,
+      "david-lisnard": 10.0,
       "nicolas-dupont-aignan": 3.0,
       "marine-le-pen": 31.0,
       "eric-zemmour": 3.0
@@ -1678,8 +1970,8 @@
       "fabien-roussel": 2.5,
       "marine-tondelier": 1.5,
       "raphael-glucksmann": 10.0,
-      "david-lisnard": 10.0,
       "bruno-retailleau": 5.5,
+      "david-lisnard": 10.0,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 30.5,
       "eric-zemmour": 3.0,
@@ -1693,8 +1985,9 @@
       "raphael-glucksmann": 8.0,
       "gabriel-attal": 2.0,
       "edouard-philippe": 8.0,
-      "david-lisnard": 8.0,
+      "dominique-de-villepin": 1.0,
       "bruno-retailleau": 5.0,
+      "david-lisnard": 8.0,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 27.0,
       "eric-zemmour": 2.0,
@@ -1702,8 +1995,7 @@
       "christine-lagarde": 8.0,
       "natacha-polony": 2.5,
       "teddy-riner": 2.0,
-      "francois-ruffin": 1.5,
-      "dominique-de-villepin": 1.0
+      "francois-ruffin": 1.5
      }
     ]
    },
@@ -1722,12 +2014,12 @@
       "marine-tondelier": 2.0,
       "raphael-glucksmann": 11.0,
       "edouard-philippe": 12.0,
-      "david-lisnard": 9.0,
+      "dominique-de-villepin": 2.0,
       "bruno-retailleau": 5.0,
+      "david-lisnard": 9.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 34.0,
-      "eric-zemmour": 3.0,
-      "dominique-de-villepin": 2.0
+      "eric-zemmour": 3.0
      },
      {
       "nathalie-arthaud": 1.0,
@@ -1736,12 +2028,12 @@
       "marine-tondelier": 2.0,
       "raphael-glucksmann": 12.0,
       "gabriel-attal": 9.0,
-      "david-lisnard": 9.0,
+      "dominique-de-villepin": 2.0,
       "bruno-retailleau": 6.0,
+      "david-lisnard": 9.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 35.0,
-      "eric-zemmour": 3.0,
-      "dominique-de-villepin": 2.0
+      "eric-zemmour": 3.0
      },
      {
       "nathalie-arthaud": 1.0,
@@ -1784,6 +2076,60 @@
    },
    {
     "pollster": "Ifop",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+    "notice": 10392,
+    "dates": "2-4 novembre 2026",
+    "end": "2026-11-04",
+    "n": 1834,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 18.0,
+      "fabien-roussel": 3.0,
+      "marine-tondelier": 3.0,
+      "raphael-glucksmann": 13.0,
+      "edouard-philippe": 19.0,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 37.0,
+      "eric-zemmour": 5.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 18.0,
+      "fabien-roussel": 3.0,
+      "marine-tondelier": 3.5,
+      "raphael-glucksmann": 17.0,
+      "bruno-retailleau": 14.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 38.0,
+      "eric-zemmour": 4.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 17.0,
+      "fabien-roussel": 3.5,
+      "marine-tondelier": 3.5,
+      "raphael-glucksmann": 18.0,
+      "david-lisnard": 14.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 37.0,
+      "eric-zemmour": 4.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 18.0,
+      "fabien-roussel": 3.0,
+      "marine-tondelier": 3.0,
+      "raphael-glucksmann": 16.0,
+      "gabriel-attal": 13.0,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 38.0,
+      "eric-zemmour": 5.0
+     }
+    ]
+   },
+   {
+    "pollster": "Ifop",
     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
     "notice": 10352,
     "dates": "27-29 octobre 2026",
@@ -1798,8 +2144,8 @@
       "raphael-glucksmann": 10.0,
       "gabriel-attal": 5.0,
       "edouard-philippe": 9.5,
-      "david-lisnard": 7.0,
       "bruno-retailleau": 4.0,
+      "david-lisnard": 7.0,
       "nicolas-dupont-aignan": 1.5,
       "marine-le-pen": 35.0,
       "eric-zemmour": 4.5
@@ -1811,8 +2157,8 @@
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 13.0,
       "gabriel-attal": 9.0,
-      "david-lisnard": 7.5,
       "bruno-retailleau": 5.0,
+      "david-lisnard": 7.5,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 36.0,
       "eric-zemmour": 4.5
@@ -1895,8 +2241,8 @@
       "marine-tondelier": 3.5,
       "raphael-glucksmann": 13.0,
       "edouard-philippe": 14.0,
-      "david-lisnard": 6.5,
       "bruno-retailleau": 5.5,
+      "david-lisnard": 6.5,
       "nicolas-dupont-aignan": 1.5,
       "marine-le-pen": 32.0,
       "eric-zemmour": 4.0
@@ -1919,8 +2265,8 @@
       "raphael-glucksmann": 13.0,
       "gabriel-attal": 4.0,
       "edouard-philippe": 12.0,
-      "david-lisnard": 6.0,
       "bruno-retailleau": 6.0,
+      "david-lisnard": 6.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 36.0,
       "eric-zemmour": 4.0,
@@ -1967,8 +2313,8 @@
       "marine-tondelier": 2.5,
       "francois-hollande": 6.5,
       "edouard-philippe": 17.0,
-      "david-lisnard": 8.0,
       "bruno-retailleau": 7.0,
+      "david-lisnard": 8.0,
       "nicolas-dupont-aignan": 3.0,
       "marine-le-pen": 30.5,
       "eric-zemmour": 3.5
@@ -1990,12 +2336,12 @@
       "marine-tondelier": 2.0,
       "raphael-glucksmann": 12.0,
       "edouard-philippe": 15.0,
-      "david-lisnard": 7.0,
+      "dominique-de-villepin": 1.0,
       "bruno-retailleau": 4.0,
+      "david-lisnard": 7.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 33.0,
-      "eric-zemmour": 5.0,
-      "dominique-de-villepin": 1.0
+      "eric-zemmour": 5.0
      },
      {
       "nathalie-arthaud": 1.0,
@@ -2004,12 +2350,12 @@
       "marine-tondelier": 2.0,
       "raphael-glucksmann": 14.0,
       "gabriel-attal": 10.0,
-      "david-lisnard": 8.0,
+      "dominique-de-villepin": 2.0,
       "bruno-retailleau": 5.0,
+      "david-lisnard": 8.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 33.0,
-      "eric-zemmour": 5.0,
-      "dominique-de-villepin": 2.0
+      "eric-zemmour": 5.0
      },
      {
       "nathalie-arthaud": 1.0,
@@ -2124,13 +2470,13 @@
       "raphael-glucksmann": 12.0,
       "gabriel-attal": 4.0,
       "edouard-philippe": 12.0,
-      "david-lisnard": 5.5,
+      "dominique-de-villepin": 1.5,
       "bruno-retailleau": 5.5,
+      "david-lisnard": 5.5,
       "nicolas-dupont-aignan": 1.5,
       "marine-le-pen": 34.0,
       "eric-zemmour": 3.0,
-      "francois-ruffin": 1.5,
-      "dominique-de-villepin": 1.5
+      "francois-ruffin": 1.5
      },
      {
       "nathalie-arthaud": 0.5,
@@ -2177,11 +2523,11 @@
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 15.5,
       "edouard-philippe": 16.5,
+      "dominique-de-villepin": 2.0,
       "bruno-retailleau": 7.0,
       "nicolas-dupont-aignan": 2.5,
       "marine-le-pen": 32.5,
-      "eric-zemmour": 3.5,
-      "dominique-de-villepin": 2.0
+      "eric-zemmour": 3.5
      },
      {
       "nathalie-arthaud": 1.0,
@@ -2190,11 +2536,11 @@
       "marine-tondelier": 2.5,
       "raphael-glucksmann": 16.5,
       "gabriel-attal": 10.5,
+      "dominique-de-villepin": 3.0,
       "bruno-retailleau": 9.5,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 33.5,
-      "eric-zemmour": 3.5,
-      "dominique-de-villepin": 3.0
+      "eric-zemmour": 3.5
      },
      {
       "nathalie-arthaud": 0.5,
@@ -2203,8 +2549,8 @@
       "marine-tondelier": 2.5,
       "raphael-glucksmann": 15.0,
       "edouard-philippe": 15.5,
-      "david-lisnard": 5.5,
       "bruno-retailleau": 6.5,
+      "david-lisnard": 5.5,
       "nicolas-dupont-aignan": 3.0,
       "marine-le-pen": 31.5,
       "eric-zemmour": 3.0
@@ -2215,8 +2561,8 @@
       "fabien-roussel": 1.5,
       "raphael-glucksmann": 16.5,
       "gabriel-attal": 9.5,
-      "david-lisnard": 6.5,
       "bruno-retailleau": 9.0,
+      "david-lisnard": 6.5,
       "nicolas-dupont-aignan": 2.5,
       "marine-le-pen": 31.0,
       "eric-zemmour": 3.5,
@@ -2265,8 +2611,8 @@
       "marine-tondelier": 2.0,
       "raphael-glucksmann": 11.0,
       "edouard-philippe": 17.0,
-      "david-lisnard": 7.0,
       "bruno-retailleau": 7.0,
+      "david-lisnard": 7.0,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 31.0,
       "eric-zemmour": 3.0
@@ -2382,13 +2728,13 @@
       "raphael-glucksmann": 12.0,
       "gabriel-attal": 6.0,
       "edouard-philippe": 8.0,
-      "david-lisnard": 4.0,
+      "dominique-de-villepin": 1.0,
       "bruno-retailleau": 5.0,
+      "david-lisnard": 4.0,
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 35.0,
       "eric-zemmour": 4.0,
-      "francois-ruffin": 2.0,
-      "dominique-de-villepin": 1.0
+      "francois-ruffin": 2.0
      }
     ]
    },
@@ -2408,8 +2754,8 @@
       "raphael-glucksmann": 13.0,
       "gabriel-attal": 5.0,
       "edouard-philippe": 12.0,
-      "david-lisnard": 4.0,
       "bruno-retailleau": 6.0,
+      "david-lisnard": 4.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 35.0,
       "eric-zemmour": 5.0,
@@ -2480,13 +2826,13 @@
       "raphael-glucksmann": 11.5,
       "gabriel-attal": 5.0,
       "edouard-philippe": 13.0,
-      "david-lisnard": 6.0,
+      "dominique-de-villepin": 1.5,
       "bruno-retailleau": 5.0,
+      "david-lisnard": 6.0,
       "nicolas-dupont-aignan": 1.0,
       "marine-le-pen": 32.0,
       "eric-zemmour": 3.0,
-      "francois-ruffin": 2.0,
-      "dominique-de-villepin": 1.5
+      "francois-ruffin": 2.0
      },
      {
       "nathalie-arthaud": 0.5,
@@ -4010,6 +4356,7 @@
       "edouard-philippe": 14.0,
       "bruno-retailleau": 8.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4021,6 +4368,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4032,6 +4380,7 @@
       "gabriel-attal": 15.0,
       "bruno-retailleau": 11.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 37.0,
       "eric-zemmour": 4.5
      },
      {
@@ -4043,6 +4392,7 @@
       "edouard-philippe": 20.0,
       "bruno-retailleau": 11.0,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 32.0,
       "eric-zemmour": 6.0
      },
      {
@@ -4054,6 +4404,7 @@
       "gabriel-attal": 15.0,
       "bruno-retailleau": 14.0,
       "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 32.0,
       "eric-zemmour": 5.0
      },
      {
@@ -4063,6 +4414,7 @@
       "edouard-philippe": 21.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 3.0,
+      "jordan-bardella": 37.0,
       "eric-zemmour": 3.5
      },
      {
@@ -4072,6 +4424,7 @@
       "edouard-philippe": 20.0,
       "bruno-retailleau": 11.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4083,6 +4436,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 35.0,
       "eric-zemmour": 4.5,
       "david-lisnard": 2.0
      }
@@ -4103,6 +4457,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 34.0,
       "eric-zemmour": 3.0
      },
      {
@@ -4114,6 +4469,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 8.0,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 33.0,
       "eric-zemmour": 3.0
      },
      {
@@ -4125,6 +4481,7 @@
       "gabriel-attal": 14.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 35.0,
       "eric-zemmour": 4.0
      }
     ]
@@ -4147,6 +4504,7 @@
       "edouard-philippe": 13.0,
       "bruno-retailleau": 7.5,
       "nicolas-dupont-aignan": 1.5,
+      "jordan-bardella": 33.5,
       "eric-zemmour": 4.0
      },
      {
@@ -4159,6 +4517,7 @@
       "edouard-philippe": 14.0,
       "bruno-retailleau": 8.5,
       "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 31.0,
       "eric-zemmour": 4.5
      },
      {
@@ -4171,6 +4530,7 @@
       "edouard-philippe": 13.5,
       "bruno-retailleau": 8.0,
       "nicolas-dupont-aignan": 1.5,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4183,6 +4543,7 @@
       "edouard-philippe": 14.5,
       "bruno-retailleau": 8.0,
       "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 32.0,
       "eric-zemmour": 4.5
      },
      {
@@ -4194,6 +4555,7 @@
       "gabriel-attal": 14.5,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 1.5,
+      "jordan-bardella": 35.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4205,6 +4567,7 @@
       "edouard-philippe": 17.5,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 1.5,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4216,6 +4579,7 @@
       "gabriel-attal": 17.5,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 1.5,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4227,6 +4591,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 1.5,
+      "jordan-bardella": 35.5,
       "eric-zemmour": 4.0
      }
     ]
@@ -4249,6 +4614,7 @@
       "edouard-philippe": 14.0,
       "bruno-retailleau": 8.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4261,6 +4627,7 @@
       "dominique-de-villepin": 2.5,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 3.5
      },
      {
@@ -4273,6 +4640,7 @@
       "dominique-de-villepin": 3.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 3.0
      },
      {
@@ -4285,6 +4653,7 @@
       "dominique-de-villepin": 2.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 33.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4297,6 +4666,7 @@
       "dominique-de-villepin": 3.0,
       "bruno-retailleau": 11.5,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 32.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4308,6 +4678,7 @@
       "edouard-philippe": 20.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 1.5,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4319,6 +4690,7 @@
       "gabriel-attal": 18.5,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 35.0,
       "eric-zemmour": 3.5
      },
      {
@@ -4330,6 +4702,7 @@
       "edouard-philippe": 20.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 3.0,
       "francois-ruffin": 3.0
      },
@@ -4342,6 +4715,7 @@
       "edouard-philippe": 21.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 35.0,
       "eric-zemmour": 3.5
      },
      {
@@ -4351,6 +4725,7 @@
       "edouard-philippe": 22.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4360,6 +4735,7 @@
       "edouard-philippe": 22.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 3.0,
+      "jordan-bardella": 33.0,
       "eric-zemmour": 4.0
      }
     ]
@@ -4381,6 +4757,7 @@
       "edouard-philippe": 17.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 6.0
      },
      {
@@ -4392,6 +4769,7 @@
       "gabriel-attal": 14.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 6.0
      },
      {
@@ -4403,6 +4781,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 31.0,
       "eric-zemmour": 6.0
      },
      {
@@ -4414,6 +4793,7 @@
       "gabriel-attal": 15.0,
       "bruno-retailleau": 11.0,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 32.0,
       "eric-zemmour": 6.0
      },
      {
@@ -4426,6 +4806,7 @@
       "edouard-philippe": 13.0,
       "bruno-retailleau": 8.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 32.0,
       "eric-zemmour": 5.0
      }
     ]
@@ -4447,6 +4828,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 9.0,
       "nicolas-dupont-aignan": 1.0,
+      "jordan-bardella": 34.0,
       "eric-zemmour": 5.0
      },
      {
@@ -4458,6 +4840,7 @@
       "gabriel-attal": 14.0,
       "bruno-retailleau": 12.0,
       "nicolas-dupont-aignan": 1.0,
+      "jordan-bardella": 35.0,
       "eric-zemmour": 5.0
      },
      {
@@ -4469,6 +4852,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 32.0,
       "eric-zemmour": 6.0
      },
      {
@@ -4480,6 +4864,7 @@
       "gabriel-attal": 14.0,
       "bruno-retailleau": 13.0,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 33.0,
       "eric-zemmour": 5.0
      }
     ]
@@ -4502,6 +4887,7 @@
       "dominique-de-villepin": 3.0,
       "bruno-retailleau": 7.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 35.0,
       "eric-zemmour": 3.0
      },
      {
@@ -4514,6 +4900,7 @@
       "dominique-de-villepin": 2.5,
       "bruno-retailleau": 8.5,
       "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 31.5,
       "eric-zemmour": 3.5
      },
      {
@@ -4525,6 +4912,7 @@
       "edouard-philippe": 25.5,
       "dominique-de-villepin": 3.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 38.0,
       "sarah-knafo": 5.0
      },
      {
@@ -4537,6 +4925,7 @@
       "dominique-de-villepin": 6.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.5,
+      "marine-le-pen": 34.0,
       "sarah-knafo": 4.0
      },
      {
@@ -4549,6 +4938,7 @@
       "dominique-de-villepin": 5.0,
       "bruno-retailleau": 8.5,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 38.5,
       "sarah-knafo": 3.5
      },
      {
@@ -4561,6 +4951,7 @@
       "dominique-de-villepin": 5.5,
       "bruno-retailleau": 9.5,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 37.5,
       "eric-zemmour": 3.5
      }
     ]
@@ -4582,6 +4973,7 @@
       "edouard-philippe": 18.0,
       "bruno-retailleau": 7.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 35.0,
       "eric-zemmour": 5.0
      },
      {
@@ -4593,6 +4985,7 @@
       "gabriel-attal": 13.0,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 5.0
      }
     ]
@@ -4615,6 +5008,7 @@
       "dominique-de-villepin": 3.5,
       "bruno-retailleau": 10.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4627,6 +5021,7 @@
       "dominique-de-villepin": 5.0,
       "bruno-retailleau": 11.0,
       "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 34.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4639,6 +5034,7 @@
       "dominique-de-villepin": 4.0,
       "bruno-retailleau": 12.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4651,6 +5047,7 @@
       "dominique-de-villepin": 4.5,
       "bruno-retailleau": 12.0,
       "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 35.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4663,6 +5060,7 @@
       "dominique-de-villepin": 5.0,
       "bruno-retailleau": 13.0,
       "nicolas-dupont-aignan": 2.5,
+      "jordan-bardella": 37.0,
       "eric-zemmour": 3.0
      },
      {
@@ -4675,6 +5073,7 @@
       "dominique-de-villepin": 5.0,
       "bruno-retailleau": 13.0,
       "nicolas-dupont-aignan": 3.0,
+      "jordan-bardella": 37.0,
       "eric-zemmour": 3.5
      },
      {
@@ -4685,6 +5084,7 @@
       "raphael-glucksmann": 11.0,
       "edouard-philippe": 23.0,
       "nicolas-dupont-aignan": 3.0,
+      "jordan-bardella": 37.0,
       "eric-zemmour": 5.0
      },
      {
@@ -4695,6 +5095,7 @@
       "raphael-glucksmann": 16.0,
       "bruno-retailleau": 17.0,
       "nicolas-dupont-aignan": 3.0,
+      "jordan-bardella": 38.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4706,6 +5107,7 @@
       "edouard-philippe": 18.0,
       "bruno-retailleau": 11.0,
       "nicolas-dupont-aignan": 2.0,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 4.0
      },
      {
@@ -4717,6 +5119,7 @@
       "edouard-philippe": 19.0,
       "bruno-retailleau": 11.0,
       "nicolas-dupont-aignan": 3.5,
+      "jordan-bardella": 36.0,
       "eric-zemmour": 4.5
      }
     ]
@@ -4725,169 +5128,44 @@
  },
  "r2": [
   {
-   "id": "raphael-glucksmann--marine-le-pen",
-   "a": "raphael-glucksmann",
-   "b": "marine-le-pen",
-   "label": "Glucksmann – Le Pen",
-   "polls": [
-    {
-     "pollster": "Elabe",
-     "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2394",
-     "notice": 10375,
-     "dates": "12-13 novembre 2026",
-     "end": "2026-11-13",
-     "n": 1500,
-     "a": 45.0,
-     "b": 55.0
-    },
-    {
-     "pollster": "OpinionWay",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
-     "notice": 10371,
-     "dates": "10-12 novembre 2026",
-     "end": "2026-11-12",
-     "n": 964,
-     "a": 42.0,
-     "b": 58.0
-    },
-    {
-     "pollster": "Harris",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-     "notice": 10362,
-     "dates": "3-5 novembre 2026",
-     "end": "2026-11-05",
-     "n": 2101,
-     "a": 40.0,
-     "b": 60.0
-    },
-    {
-     "pollster": "OpinionWay",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
-     "notice": 10333,
-     "dates": "21-22 octobre 2026",
-     "end": "2026-10-22",
-     "n": 973,
-     "a": 44.0,
-     "b": 56.0
-    },
-    {
-     "pollster": "Harris",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-     "notice": 10332,
-     "dates": "19-21 octobre 2026",
-     "end": "2026-10-21",
-     "n": 2094,
-     "a": 41.0,
-     "b": 59.0
-    },
-    {
-     "pollster": "Ifop",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-     "notice": 10327,
-     "dates": "17-19 octobre 2026",
-     "end": "2026-10-19",
-     "n": 2081,
-     "a": 43.0,
-     "b": 57.0
-    },
-    {
-     "pollster": "Elabe",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-     "notice": 10324,
-     "dates": "14-16 octobre 2026",
-     "end": "2026-10-16",
-     "n": 1701,
-     "a": 46.5,
-     "b": 53.5
-    },
-    {
-     "pollster": "YouGov",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-     "notice": 10323,
-     "dates": "12-15 octobre 2026",
-     "end": "2026-10-15",
-     "n": 1094,
-     "a": 45.0,
-     "b": 55.0
-    },
-    {
-     "pollster": "OpinionWay",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
-     "notice": 10319,
-     "dates": "13-14 octobre 2026",
-     "end": "2026-10-14",
-     "n": 1043,
-     "a": 44.0,
-     "b": 56.0
-    },
-    {
-     "pollster": "YouGov",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-     "notice": 10270,
-     "dates": "17-21 septembre 2026",
-     "end": "2026-09-21",
-     "n": 1103,
-     "a": 41.0,
-     "b": 59.0
-    },
-    {
-     "pollster": "Elabe",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-     "notice": 10245,
-     "dates": "26-28 août 2026",
-     "end": "2026-08-28",
-     "n": 1503,
-     "a": 43.0,
-     "b": 57.0
-    },
-    {
-     "pollster": "Ifop",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-     "notice": 10242,
-     "dates": "24-25 août 2026",
-     "end": "2026-08-25",
-     "n": 1598,
-     "a": 45.0,
-     "b": 55.0
-    },
-    {
-     "pollster": "Cluster17",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-     "notice": 10246,
-     "dates": "22-24 juillet 2026",
-     "end": "2026-07-24",
-     "n": 1506,
-     "a": 44.0,
-     "b": 56.0
-    },
-    {
-     "pollster": "Elabe",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-     "notice": 10226,
-     "dates": "9-10 juillet 2026",
-     "end": "2026-07-10",
-     "n": 1503,
-     "a": 41.5,
-     "b": 58.5
-    }
-   ],
-   "average": {
-    "a": 43.3,
-    "b": 56.7,
-    "polls": 8,
-    "from": "2026-10-15",
-    "to": "2026-11-13"
-   }
-  },
-  {
    "id": "jean-luc-melenchon--marine-le-pen",
    "a": "jean-luc-melenchon",
    "b": "marine-le-pen",
    "label": "Mélenchon – Le Pen",
    "polls": [
     {
+     "pollster": "OpinonWay",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+     "notice": 10400,
+     "dates": "25-26 novembre 2026",
+     "end": "2026-11-26",
+     "n": 912,
+     "a": 31.0,
+     "b": 69.0
+    },
+    {
+     "pollster": "Harris",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf",
+     "notice": 10393,
+     "dates": "18-19 novembre 2026",
+     "end": "2026-11-19",
+     "n": 2088,
+     "a": 35.0,
+     "b": 65.0
+    },
+    {
+     "pollster": "YouGov",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+     "notice": 10382,
+     "dates": "12-17 novembre 2026",
+     "end": "2026-11-17",
+     "n": 952,
+     "a": 37.0,
+     "b": 63.0
+    },
+    {
      "pollster": "Elabe",
-     "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2394",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
      "notice": 10375,
      "dates": "12-13 novembre 2026",
      "end": "2026-11-13",
@@ -5137,11 +5415,186 @@
     }
    ],
    "average": {
-    "a": 31.4,
-    "b": 68.6,
-    "polls": 8,
-    "from": "2026-10-15",
-    "to": "2026-11-13"
+    "a": 33.1,
+    "b": 66.9,
+    "polls": 6,
+    "from": "2026-11-05",
+    "to": "2026-11-26"
+   }
+  },
+  {
+   "id": "raphael-glucksmann--marine-le-pen",
+   "a": "raphael-glucksmann",
+   "b": "marine-le-pen",
+   "label": "Glucksmann – Le Pen",
+   "polls": [
+    {
+     "pollster": "OpinonWay",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+     "notice": 10400,
+     "dates": "25-26 novembre 2026",
+     "end": "2026-11-26",
+     "n": 912,
+     "a": 42.0,
+     "b": 58.0
+    },
+    {
+     "pollster": "YouGov",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+     "notice": 10382,
+     "dates": "12-17 novembre 2026",
+     "end": "2026-11-17",
+     "n": 952,
+     "a": 42.0,
+     "b": 58.0
+    },
+    {
+     "pollster": "Elabe",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+     "notice": 10375,
+     "dates": "12-13 novembre 2026",
+     "end": "2026-11-13",
+     "n": 1500,
+     "a": 45.0,
+     "b": 55.0
+    },
+    {
+     "pollster": "OpinionWay",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+     "notice": 10371,
+     "dates": "10-12 novembre 2026",
+     "end": "2026-11-12",
+     "n": 964,
+     "a": 42.0,
+     "b": 58.0
+    },
+    {
+     "pollster": "Harris",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+     "notice": 10362,
+     "dates": "3-5 novembre 2026",
+     "end": "2026-11-05",
+     "n": 2101,
+     "a": 40.0,
+     "b": 60.0
+    },
+    {
+     "pollster": "OpinionWay",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
+     "notice": 10333,
+     "dates": "21-22 octobre 2026",
+     "end": "2026-10-22",
+     "n": 973,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Harris",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+     "notice": 10332,
+     "dates": "19-21 octobre 2026",
+     "end": "2026-10-21",
+     "n": 2094,
+     "a": 41.0,
+     "b": 59.0
+    },
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+     "notice": 10327,
+     "dates": "17-19 octobre 2026",
+     "end": "2026-10-19",
+     "n": 2081,
+     "a": 43.0,
+     "b": 57.0
+    },
+    {
+     "pollster": "Elabe",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+     "notice": 10324,
+     "dates": "14-16 octobre 2026",
+     "end": "2026-10-16",
+     "n": 1701,
+     "a": 46.5,
+     "b": 53.5
+    },
+    {
+     "pollster": "YouGov",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+     "notice": 10323,
+     "dates": "12-15 octobre 2026",
+     "end": "2026-10-15",
+     "n": 1094,
+     "a": 45.0,
+     "b": 55.0
+    },
+    {
+     "pollster": "OpinionWay",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+     "notice": 10319,
+     "dates": "13-14 octobre 2026",
+     "end": "2026-10-14",
+     "n": 1043,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "YouGov",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+     "notice": 10270,
+     "dates": "17-21 septembre 2026",
+     "end": "2026-09-21",
+     "n": 1103,
+     "a": 41.0,
+     "b": 59.0
+    },
+    {
+     "pollster": "Elabe",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+     "notice": 10245,
+     "dates": "26-28 août 2026",
+     "end": "2026-08-28",
+     "n": 1503,
+     "a": 43.0,
+     "b": 57.0
+    },
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+     "notice": 10242,
+     "dates": "24-25 août 2026",
+     "end": "2026-08-25",
+     "n": 1598,
+     "a": 45.0,
+     "b": 55.0
+    },
+    {
+     "pollster": "Cluster17",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+     "notice": 10246,
+     "dates": "22-24 juillet 2026",
+     "end": "2026-07-24",
+     "n": 1506,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Elabe",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+     "notice": 10226,
+     "dates": "9-10 juillet 2026",
+     "end": "2026-07-10",
+     "n": 1503,
+     "a": 41.5,
+     "b": 58.5
+    }
+   ],
+   "average": {
+    "a": 42.2,
+    "b": 57.8,
+    "polls": 5,
+    "from": "2026-11-05",
+    "to": "2026-11-26"
    }
   },
   {
@@ -5151,8 +5604,28 @@
    "label": "Philippe – Le Pen",
    "polls": [
     {
+     "pollster": "OpinonWay",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+     "notice": 10400,
+     "dates": "25-26 novembre 2026",
+     "end": "2026-11-26",
+     "n": 912,
+     "a": 41.0,
+     "b": 59.0
+    },
+    {
+     "pollster": "YouGov",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+     "notice": 10382,
+     "dates": "12-17 novembre 2026",
+     "end": "2026-11-17",
+     "n": 952,
+     "a": 46.0,
+     "b": 54.0
+    },
+    {
      "pollster": "Elabe",
-     "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2394",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
      "notice": 10375,
      "dates": "12-13 novembre 2026",
      "end": "2026-11-13",
@@ -5422,11 +5895,11 @@
     }
    ],
    "average": {
-    "a": 44.7,
-    "b": 55.3,
-    "polls": 8,
-    "from": "2026-10-15",
-    "to": "2026-11-13"
+    "a": 43.6,
+    "b": 56.4,
+    "polls": 5,
+    "from": "2026-11-05",
+    "to": "2026-11-26"
    }
   },
   {
@@ -5435,6 +5908,16 @@
    "b": "marine-le-pen",
    "label": "Attal – Le Pen",
    "polls": [
+    {
+     "pollster": "YouGov",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+     "notice": 10382,
+     "dates": "12-17 novembre 2026",
+     "end": "2026-11-17",
+     "n": 952,
+     "a": 45.0,
+     "b": 55.0
+    },
     {
      "pollster": "Ifop",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
@@ -5587,11 +6070,36 @@
     }
    ],
    "average": {
-    "a": 43.3,
-    "b": 56.7,
-    "polls": 3,
-    "from": "2026-09-21",
-    "to": "2026-10-19"
+    "a": 43.5,
+    "b": 56.5,
+    "polls": 2,
+    "from": "2026-10-19",
+    "to": "2026-11-17"
+   }
+  },
+  {
+   "id": "david-lisnard--marine-le-pen",
+   "a": "david-lisnard",
+   "b": "marine-le-pen",
+   "label": "Lisnard – Le Pen",
+   "polls": [
+    {
+     "pollster": "OpinonWay",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+     "notice": 10400,
+     "dates": "25-26 novembre 2026",
+     "end": "2026-11-26",
+     "n": 912,
+     "a": 45.0,
+     "b": 55.0
+    }
+   ],
+   "average": {
+    "a": 45.0,
+    "b": 55.0,
+    "polls": 1,
+    "from": "2026-11-26",
+    "to": "2026-11-26"
    }
   },
   {
@@ -5600,6 +6108,16 @@
    "b": "edouard-philippe",
    "label": "Mélenchon – Philippe",
    "polls": [
+    {
+     "pollster": "YouGov",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+     "notice": 10382,
+     "dates": "12-17 novembre 2026",
+     "end": "2026-11-17",
+     "n": 952,
+     "a": 39.0,
+     "b": 61.0
+    },
     {
      "pollster": "YouGov",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
@@ -5622,11 +6140,11 @@
     }
    ],
    "average": {
-    "a": 36.5,
-    "b": 63.5,
-    "polls": 2,
-    "from": "2026-09-21",
-    "to": "2026-10-15"
+    "a": 39.0,
+    "b": 61.0,
+    "polls": 1,
+    "from": "2026-11-17",
+    "to": "2026-11-17"
    }
   },
   {
@@ -5672,31 +6190,6 @@
     "polls": 1,
     "from": "2026-08-25",
     "to": "2026-08-25"
-   }
-  },
-  {
-   "id": "francois-ruffin--marine-le-pen",
-   "a": "francois-ruffin",
-   "b": "marine-le-pen",
-   "label": "Ruffin – Le Pen",
-   "polls": [
-    {
-     "pollster": "Cluster 17",
-     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2024/avril/9753-pdt-ruffin-cluster-17-picardie-debout-21-avril-2024.pdf",
-     "notice": 9753,
-     "dates": "2-5 avril 2024",
-     "end": "2024-04-05",
-     "n": 1713,
-     "a": 50.0,
-     "b": 50.0
-    }
-   ],
-   "average": {
-    "a": 50.0,
-    "b": 50.0,
-    "polls": 1,
-    "from": "2024-04-05",
-    "to": "2024-04-05"
    }
   }
  ]
