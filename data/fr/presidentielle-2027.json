@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-11-28T22:50+00:00",
+  "updated": "2026-11-29T17:52+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
@@ -10,7 +10,7 @@
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 241718263
+    "revid": 241778963
    }
   ],
   "windowDays": 30,
@@ -626,7 +626,7 @@
     "date": "2026-10-09"
    },
    "statusNote": null,
-   "wiki": false,
+   "wiki": true,
    "role": "Conseiller régional de Bourgogne-Franche-Comté (depuis 2015)",
    "slogan": "Parlons de la France !",
    "photo": {
@@ -712,7 +712,7 @@
    "statusNote": null,
    "wiki": true,
    "role": "",
-   "slogan": "La France qu'on veut",
+   "slogan": "La France qu'on veut.",
    "photo": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Teddy_Riner_Cannes_2016.jpg/330px-Teddy_Riner_Cannes_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "file": "Teddy Riner Cannes 2016.jpg",
@@ -796,7 +796,7 @@
    "statusNote": null,
    "wiki": true,
    "role": "Président d'honneur de La France humaniste (depuis 2025)",
-   "slogan": "Croire en la France",
+   "slogan": "Et si on s'aimait encore ?",
    "photo": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Dominique_de_Villepin_%282010%29.jpg/330px-Dominique_de_Villepin_%282010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "file": "Dominique de Villepin (2010).jpg",
