@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-01T16:21+00:00",
+  "updated": "2026-12-02T14:13+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
@@ -10,7 +10,7 @@
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 241817793
+    "revid": 241875056
    }
   ],
   "windowDays": 30,
@@ -23,7 +23,7 @@
   "pollCheck": {
    "url": "https://www.commission-des-sondages.fr/notices/",
    "read": true,
-   "newest": 10404,
+   "newest": 10406,
    "missing": []
   },
   "checks": []
@@ -1371,30 +1371,23 @@
  ],
  "r1": {
   "average": {
-   "from": "2026-10-29",
-   "to": "2026-11-26",
+   "from": "2026-11-04",
+   "to": "2026-11-30",
    "polls": 12,
    "candidates": [
     {
-     "avg": 33.5,
+     "avg": 33.3,
      "lo": 30.75,
      "hi": 37.5,
      "polls": 12,
      "id": "marine-le-pen"
     },
     {
-     "avg": 18.2,
+     "avg": 18.1,
      "lo": 16.0,
      "hi": 21.0,
      "polls": 12,
      "id": "jean-luc-melenchon"
-    },
-    {
-     "avg": 12.1,
-     "lo": 8.0,
-     "hi": 19.0,
-     "polls": 12,
-     "id": "edouard-philippe"
     },
     {
      "avg": 11.7,
@@ -1404,22 +1397,29 @@
      "id": "raphael-glucksmann"
     },
     {
-     "avg": 10.4,
-     "lo": 7.5,
-     "hi": 14.0,
+     "avg": 11.1,
+     "lo": 7.0,
+     "hi": 19.0,
+     "polls": 12,
+     "id": "edouard-philippe"
+    },
+    {
+     "avg": 11.1,
+     "lo": 8.5,
+     "hi": 15.75,
      "polls": 12,
      "id": "david-lisnard"
     },
     {
-     "avg": 6.6,
+     "avg": 6.2,
      "lo": 2.5,
      "hi": 13.0,
      "polls": 12,
      "id": "gabriel-attal"
     },
     {
-     "avg": 5.9,
-     "lo": 4.0,
+     "avg": 5.6,
+     "lo": 3.0,
      "hi": 14.0,
      "polls": 12,
      "id": "bruno-retailleau"
@@ -1432,24 +1432,24 @@
      "id": "eric-zemmour"
     },
     {
-     "avg": 3.2,
-     "lo": 2.0,
+     "avg": 2.8,
+     "lo": 1.5,
      "hi": 4.5,
-     "polls": 8,
+     "polls": 9,
      "id": "teddy-riner"
     },
     {
-     "avg": 2.5,
+     "avg": 2.4,
      "lo": 1.0,
      "hi": 4.5,
      "polls": 12,
      "id": "marine-tondelier"
     },
     {
-     "avg": 2.0,
+     "avg": 2.2,
      "lo": 1.0,
      "hi": 3.0,
-     "polls": 8,
+     "polls": 9,
      "id": "dominique-de-villepin"
     },
     {
@@ -1457,14 +1457,14 @@
      "lo": 1.0,
      "hi": 3.0,
      "polls": 12,
-     "id": "nicolas-dupont-aignan"
+     "id": "fabien-roussel"
     },
     {
-     "avg": 1.9,
+     "avg": 2.0,
      "lo": 1.0,
      "hi": 3.0,
      "polls": 12,
-     "id": "fabien-roussel"
+     "id": "nicolas-dupont-aignan"
     },
     {
      "avg": 1.8,
@@ -1481,24 +1481,146 @@
      "id": "francois-asselineau"
     },
     {
-     "avg": 0.8,
+     "avg": 0.9,
      "lo": 0.5,
      "hi": 1.0,
      "polls": 12,
      "id": "nathalie-arthaud"
     },
     {
-     "avg": 0.6,
-     "lo": 0.5,
+     "avg": 0.4,
+     "lo": 0.0,
      "hi": 0.75,
-     "polls": 2,
+     "polls": 3,
      "id": "karim-bouamrane"
     }
    ]
   },
   "polls": [
    {
-    "pollster": "OpinonWay",
+    "pollster": "Ifop",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+    "notice": 10405,
+    "dates": "27-30 novembre 2026",
+    "end": "2026-11-30",
+    "n": 1694,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 17.0,
+      "fabien-roussel": 1.5,
+      "marine-tondelier": 2.0,
+      "raphael-glucksmann": 8.0,
+      "gabriel-attal": 3.0,
+      "edouard-philippe": 8.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 3.0,
+      "david-lisnard": 15.0,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 2.0,
+      "karim-bouamrane": 0.0,
+      "natacha-polony": 1.0,
+      "teddy-riner": 1.5
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 17.5,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 2.0,
+      "raphael-glucksmann": 8.0,
+      "gabriel-attal": 3.5,
+      "edouard-philippe": 8.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 3.0,
+      "david-lisnard": 15.0,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 35.0,
+      "eric-zemmour": 2.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 17.5,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 2.5,
+      "raphael-glucksmann": 9.5,
+      "edouard-philippe": 10.0,
+      "dominique-de-villepin": 2.0,
+      "david-lisnard": 16.5,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 36.0,
+      "eric-zemmour": 2.0
+     },
+     {
+      "nathalie-arthaud": 1.5,
+      "jean-luc-melenchon": 20.0,
+      "fabien-roussel": 3.5,
+      "raphael-glucksmann": 16.0,
+      "gabriel-attal": 13.0,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 39.0,
+      "eric-zemmour": 4.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 20.0,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 13.0,
+      "edouard-philippe": 19.0,
+      "nicolas-dupont-aignan": 3.5,
+      "marine-le-pen": 36.0,
+      "eric-zemmour": 4.5
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 21.0,
+      "fabien-roussel": 3.5,
+      "raphael-glucksmann": 17.0,
+      "bruno-retailleau": 13.0,
+      "nicolas-dupont-aignan": 3.5,
+      "marine-le-pen": 37.0,
+      "eric-zemmour": 4.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 20.0,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 14.0,
+      "david-lisnard": 22.0,
+      "nicolas-dupont-aignan": 2.5,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 3.5
+     }
+    ]
+   },
+   {
+    "pollster": "OpinionWay",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
+    "notice": 10406,
+    "dates": "25-26 novembre 2026",
+    "end": "2026-11-26",
+    "n": 912,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 16.0,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 2.0,
+      "raphael-glucksmann": 10.0,
+      "gabriel-attal": 5.0,
+      "edouard-philippe": 7.0,
+      "dominique-de-villepin": 3.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 11.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 33.0,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 2.0
+     }
+    ]
+   },
+   {
+    "pollster": "OpinionWay",
     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
     "notice": 10400,
     "dates": "25-26 novembre 2026",
@@ -1526,7 +1648,7 @@
    },
    {
     "pollster": "Cluster 17",
-    "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2430",
+    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
     "notice": 10404,
     "dates": "24-26 novembre 2026",
     "end": "2026-11-26",
@@ -1595,9 +1717,9 @@
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 28.5,
       "eric-zemmour": 2.0,
-      "teddy-riner": 2.0,
+      "francois-asselineau": 1.5,
       "natacha-polony": 2.0,
-      "francois-asselineau": 1.5
+      "teddy-riner": 2.0
      }
     ]
    },
@@ -1663,7 +1785,7 @@
     "notice": 10382,
     "dates": "12-17 novembre 2026",
     "end": "2026-11-17",
-    "n": 626,
+    "n": 952,
     "scenarios": [
      {
       "nathalie-arthaud": 1.0,
@@ -1734,104 +1856,12 @@
     ]
    },
    {
-    "pollster": "Ifop",
-    "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406",
-    "notice": 10384,
-    "dates": "13-16 novembre 2026",
-    "end": "2026-11-16",
-    "n": 1690,
-    "scenarios": [
-     {
-      "nathalie-arthaud": 0.0,
-      "jean-luc-melenchon": 17.0,
-      "fabien-roussel": 1.5,
-      "marine-tondelier": 2.0,
-      "raphael-glucksmann": 8.0,
-      "gabriel-attal": 4.5,
-      "edouard-philippe": 10.0,
-      "dominique-de-villepin": 1.5,
-      "bruno-retailleau": 4.0,
-      "david-lisnard": 8.0,
-      "nicolas-dupont-aignan": 1.5,
-      "marine-le-pen": 32.0,
-      "eric-zemmour": 3.0,
-      "natacha-polony": 1.0,
-      "teddy-riner": 4.0,
-      "francois-ruffin": 2.0
-     },
-     {
-      "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 19.0,
-      "fabien-roussel": 1.5,
-      "marine-tondelier": 2.5,
-      "raphael-glucksmann": 10.0,
-      "gabriel-attal": 4.0,
-      "edouard-philippe": 11.0,
-      "bruno-retailleau": 4.0,
-      "david-lisnard": 9.0,
-      "nicolas-dupont-aignan": 1.5,
-      "marine-le-pen": 34.0,
-      "eric-zemmour": 3.0
-     },
-     {
-      "nathalie-arthaud": 0.0,
-      "jean-luc-melenchon": 19.5,
-      "fabien-roussel": 2.5,
-      "marine-tondelier": 2.5,
-      "raphael-glucksmann": 10.0,
-      "edouard-philippe": 12.0,
-      "bruno-retailleau": 4.0,
-      "david-lisnard": 10.0,
-      "nicolas-dupont-aignan": 1.5,
-      "marine-le-pen": 35.0,
-      "eric-zemmour": 3.0
-     },
-     {
-      "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 19.0,
-      "fabien-roussel": 2.0,
-      "marine-tondelier": 2.5,
-      "raphael-glucksmann": 11.0,
-      "gabriel-attal": 9.0,
-      "bruno-retailleau": 5.0,
-      "david-lisnard": 11.0,
-      "nicolas-dupont-aignan": 2.0,
-      "marine-le-pen": 35.0,
-      "eric-zemmour": 3.0
-     },
-     {
-      "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 19.5,
-      "fabien-roussel": 2.0,
-      "marine-tondelier": 2.5,
-      "raphael-glucksmann": 11.0,
-      "edouard-philippe": 14.0,
-      "david-lisnard": 12.0,
-      "nicolas-dupont-aignan": 1.5,
-      "marine-le-pen": 34.0,
-      "eric-zemmour": 3.0
-     },
-     {
-      "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 19.0,
-      "fabien-roussel": 2.5,
-      "marine-tondelier": 3.0,
-      "raphael-glucksmann": 11.5,
-      "edouard-philippe": 15.0,
-      "bruno-retailleau": 7.0,
-      "nicolas-dupont-aignan": 3.0,
-      "marine-le-pen": 36.0,
-      "eric-zemmour": 3.5
-     }
-    ]
-   },
-   {
     "pollster": "Elabe",
     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
     "notice": 10375,
     "dates": "12-13 novembre 2026",
     "end": "2026-11-13",
-    "n": 1050,
+    "n": 1500,
     "scenarios": [
      {
       "nathalie-arthaud": 0.5,
@@ -5210,6 +5240,16 @@
    "label": "Mélenchon – Le Pen",
    "polls": [
     {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+     "notice": 10405,
+     "dates": "27-30 novembre 2026",
+     "end": "2026-11-30",
+     "n": 1694,
+     "a": 32.0,
+     "b": 68.0
+    },
+    {
      "pollster": "OpinonWay",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
      "notice": 10400,
@@ -5235,7 +5275,7 @@
      "notice": 10382,
      "dates": "12-17 novembre 2026",
      "end": "2026-11-17",
-     "n": 516,
+     "n": 952,
      "a": 37.0,
      "b": 63.0
     },
@@ -5245,7 +5285,7 @@
      "notice": 10375,
      "dates": "12-13 novembre 2026",
      "end": "2026-11-13",
-     "n": 847,
+     "n": 1500,
      "a": 31.5,
      "b": 68.5
     },
@@ -5491,11 +5531,11 @@
     }
    ],
    "average": {
-    "a": 33.1,
-    "b": 66.9,
-    "polls": 6,
+    "a": 32.9,
+    "b": 67.1,
+    "polls": 7,
     "from": "2026-11-05",
-    "to": "2026-11-26"
+    "to": "2026-11-30"
    }
   },
   {
@@ -5504,6 +5544,16 @@
    "b": "marine-le-pen",
    "label": "Glucksmann – Le Pen",
    "polls": [
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+     "notice": 10405,
+     "dates": "27-30 novembre 2026",
+     "end": "2026-11-30",
+     "n": 1694,
+     "a": 41.0,
+     "b": 59.0
+    },
     {
      "pollster": "OpinonWay",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
@@ -5520,7 +5570,7 @@
      "notice": 10382,
      "dates": "12-17 novembre 2026",
      "end": "2026-11-17",
-     "n": 569,
+     "n": 952,
      "a": 42.0,
      "b": 58.0
     },
@@ -5530,7 +5580,7 @@
      "notice": 10375,
      "dates": "12-13 novembre 2026",
      "end": "2026-11-13",
-     "n": 952,
+     "n": 1500,
      "a": 45.0,
      "b": 55.0
     },
@@ -5666,11 +5716,11 @@
     }
    ],
    "average": {
-    "a": 42.2,
-    "b": 57.8,
-    "polls": 5,
+    "a": 42.0,
+    "b": 58.0,
+    "polls": 6,
     "from": "2026-11-05",
-    "to": "2026-11-26"
+    "to": "2026-11-30"
    }
   },
   {
@@ -5679,6 +5729,16 @@
    "b": "marine-le-pen",
    "label": "Philippe – Le Pen",
    "polls": [
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+     "notice": 10405,
+     "dates": "27-30 novembre 2026",
+     "end": "2026-11-30",
+     "n": 1694,
+     "a": 43.0,
+     "b": 57.0
+    },
     {
      "pollster": "OpinonWay",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
@@ -5695,7 +5755,7 @@
      "notice": 10382,
      "dates": "12-17 novembre 2026",
      "end": "2026-11-17",
-     "n": 552,
+     "n": 952,
      "a": 46.0,
      "b": 54.0
     },
@@ -5705,7 +5765,7 @@
      "notice": 10375,
      "dates": "12-13 novembre 2026",
      "end": "2026-11-13",
-     "n": 918,
+     "n": 1500,
      "a": 45.0,
      "b": 55.0
     },
@@ -5971,11 +6031,11 @@
     }
    ],
    "average": {
-    "a": 43.6,
-    "b": 56.4,
-    "polls": 5,
+    "a": 43.5,
+    "b": 56.5,
+    "polls": 6,
     "from": "2026-11-05",
-    "to": "2026-11-26"
+    "to": "2026-11-30"
    }
   },
   {
@@ -5985,12 +6045,22 @@
    "label": "Attal – Le Pen",
    "polls": [
     {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+     "notice": 10405,
+     "dates": "27-30 novembre 2026",
+     "end": "2026-11-30",
+     "n": 1694,
+     "a": 40.0,
+     "b": 60.0
+    },
+    {
      "pollster": "YouGov",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
      "notice": 10382,
      "dates": "12-17 novembre 2026",
      "end": "2026-11-17",
-     "n": 542,
+     "n": 952,
      "a": 45.0,
      "b": 55.0
     },
@@ -6146,11 +6216,11 @@
     }
    ],
    "average": {
-    "a": 43.5,
-    "b": 56.5,
+    "a": 42.5,
+    "b": 57.5,
     "polls": 2,
-    "from": "2026-10-19",
-    "to": "2026-11-17"
+    "from": "2026-11-17",
+    "to": "2026-11-30"
    }
   },
   {
@@ -6159,6 +6229,16 @@
    "b": "marine-le-pen",
    "label": "Lisnard – Le Pen",
    "polls": [
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+     "notice": 10405,
+     "dates": "27-30 novembre 2026",
+     "end": "2026-11-30",
+     "n": 1694,
+     "a": 47.0,
+     "b": 53.0
+    },
     {
      "pollster": "OpinonWay",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
@@ -6171,11 +6251,11 @@
     }
    ],
    "average": {
-    "a": 45.0,
-    "b": 55.0,
-    "polls": 1,
+    "a": 46.0,
+    "b": 54.0,
+    "polls": 2,
     "from": "2026-11-26",
-    "to": "2026-11-26"
+    "to": "2026-11-30"
    }
   },
   {
@@ -6190,7 +6270,7 @@
      "notice": 10382,
      "dates": "12-17 novembre 2026",
      "end": "2026-11-17",
-     "n": 395,
+     "n": 952,
      "a": 39.0,
      "b": 61.0
     },
@@ -6231,6 +6311,16 @@
    "polls": [
     {
      "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+     "notice": 10405,
+     "dates": "27-30 novembre 2026",
+     "end": "2026-11-30",
+     "n": 1694,
+     "a": 39.0,
+     "b": 61.0
+    },
+    {
+     "pollster": "Ifop",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
      "notice": 10242,
      "dates": "24-25 août 2026",
@@ -6261,11 +6351,11 @@
     }
    ],
    "average": {
-    "a": 42.0,
-    "b": 58.0,
+    "a": 39.0,
+    "b": 61.0,
     "polls": 1,
-    "from": "2026-08-25",
-    "to": "2026-08-25"
+    "from": "2026-11-30",
+    "to": "2026-11-30"
    }
   }
  ]
