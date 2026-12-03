@@ -1,16 +1,16 @@
 {
  "meta": {
-  "updated": "2026-12-02T14:13+00:00",
+  "updated": "2026-12-03T18:33+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 241839797
+    "revid": 241915453
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 241875056
+    "revid": 241908354
    }
   ],
   "windowDays": 30,
@@ -22,11 +22,20 @@
   },
   "pollCheck": {
    "url": "https://www.commission-des-sondages.fr/notices/",
-   "read": true,
+   "read": false,
    "newest": 10406,
    "missing": []
   },
-  "checks": []
+  "checks": [
+   {
+    "fr": "franceinfo indique que Karim Bouamrane s’est retiré(e) : à vérifier.",
+    "en": "franceinfo marks Karim Bouamrane as withdrawn: to check."
+   },
+   {
+    "fr": "La liste des notices de la Commission des sondages n’a pas pu être lue : pas de recoupement des sondages aujourd’hui.",
+    "en": "The Commission des sondages' list of notices couldn't be read: no poll cross-check today."
+   }
+  ]
  },
  "rounds": {
   "r1": "2027-04-18",
@@ -213,34 +222,6 @@
     "file": "Xavier Bertrand - 2025 (cropped).jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg",
     "artist": "Claudio Centonze / European Union, 2025 / EC - Audiovisual Service",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-   }
-  },
-  {
-   "id": "karim-bouamrane",
-   "article": "Karim Bouamrane",
-   "name": "Karim Bouamrane",
-   "short": "Bouamrane",
-   "party": "PS",
-   "partyName": "Parti socialiste (France)",
-   "declared": true,
-   "status": "declared",
-   "statusSource": {
-    "outlet": "Le Figaro",
-    "title": "Présidentielle 2027 : «Je suis candidat», annonce le maire socialiste de Saint-Ouen Karim Bouamrane",
-    "url": "https://www.lefigaro.fr/politique/presidentielle-2027-je-suis-candidat-annonce-karim-bouamrane-ps-20260609",
-    "date": "2026-06-09"
-   },
-   "statusNote": null,
-   "wiki": true,
-   "role": "Vice-président du Conseil départemental de la Seine-Saint-Denis (depuis 2021)",
-   "slogan": "",
-   "photo": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Karim_Bouamrane_en_2026.jpg/330px-Karim_Bouamrane_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "file": "Karim Bouamrane en 2026.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Karim_Bouamrane_en_2026.jpg",
-    "artist": "Oumma",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
    }
@@ -531,6 +512,27 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
    }
+  },
+  {
+   "id": "antoine-mikolajczak",
+   "article": "Antoine Mikolajczak",
+   "name": "Antoine Mikolajczak",
+   "short": "Mikolajczak",
+   "party": null,
+   "partyName": "Équinoxe",
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "L'Alsace",
+    "title": "Présidentielle 2027. Antoine Mikolajczak, candidat attaché « aux faits » et à « la nuance » de passage à Mulhouse",
+    "url": "https://www.lalsace.fr/elections/2026/10/03/antoine-mikolajczak-candidat-attache-aux-faits-et-a-la-nuance",
+    "date": "2026-10-03"
+   },
+   "statusNote": null,
+   "wiki": false,
+   "role": "Ingénieur, candidat du parti Équinoxe",
+   "slogan": "Renouer avec notre avenir",
+   "photo": null
   },
   {
    "id": "manolo-mlekuz",
@@ -862,27 +864,6 @@
    }
   },
   {
-   "id": "antoine-mikolajczak",
-   "article": "Antoine Mikolajczak",
-   "name": "Antoine Mikolajczak",
-   "short": "Mikolajczak",
-   "party": null,
-   "partyName": "Équinoxe",
-   "declared": true,
-   "status": "declared",
-   "statusSource": {
-    "outlet": "L'Alsace",
-    "title": "Présidentielle 2027. Antoine Mikolajczak, candidat attaché « aux faits » et à « la nuance » de passage à Mulhouse",
-    "url": "https://www.lalsace.fr/elections/2026/10/03/antoine-mikolajczak-candidat-attache-aux-faits-et-a-la-nuance",
-    "date": "2026-10-03"
-   },
-   "statusNote": null,
-   "wiki": false,
-   "role": "Ingénieur, candidat du parti Équinoxe",
-   "slogan": "",
-   "photo": null
-  },
-  {
    "id": "juan-branco",
    "article": "Juan Branco",
    "name": "Juan Branco",
@@ -1035,6 +1016,34 @@
    "role": "Ancien cadre de l’aéronautique",
    "slogan": "",
    "photo": null
+  },
+  {
+   "id": "karim-bouamrane",
+   "article": "Karim Bouamrane",
+   "name": "Karim Bouamrane",
+   "short": "Bouamrane",
+   "party": null,
+   "partyName": null,
+   "declared": false,
+   "status": "withdrawn",
+   "statusSource": {
+    "outlet": "franceinfo",
+    "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
+    "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+    "date": "2026-11-25"
+   },
+   "statusNote": null,
+   "wiki": true,
+   "role": "",
+   "slogan": "",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Karim_Bouamrane_en_2026.jpg/330px-Karim_Bouamrane_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "Karim Bouamrane en 2026.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Karim_Bouamrane_en_2026.jpg",
+    "artist": "Oumma",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   }
   },
   {
    "id": "francois-ruffin",
@@ -1390,11 +1399,18 @@
      "id": "jean-luc-melenchon"
     },
     {
-     "avg": 11.7,
+     "avg": 11.8,
      "lo": 10.0,
      "hi": 16.5,
      "polls": 12,
      "id": "raphael-glucksmann"
+    },
+    {
+     "avg": 11.2,
+     "lo": 8.5,
+     "hi": 16.5,
+     "polls": 12,
+     "id": "david-lisnard"
     },
     {
      "avg": 11.1,
@@ -1404,22 +1420,15 @@
      "id": "edouard-philippe"
     },
     {
-     "avg": 11.1,
-     "lo": 8.5,
-     "hi": 15.75,
-     "polls": 12,
-     "id": "david-lisnard"
-    },
-    {
-     "avg": 6.2,
+     "avg": 6.6,
      "lo": 2.5,
      "hi": 13.0,
      "polls": 12,
      "id": "gabriel-attal"
     },
     {
-     "avg": 5.6,
-     "lo": 3.0,
+     "avg": 6.1,
+     "lo": 4.0,
      "hi": 14.0,
      "polls": 12,
      "id": "bruno-retailleau"
@@ -1453,18 +1462,18 @@
      "id": "dominique-de-villepin"
     },
     {
-     "avg": 2.0,
+     "avg": 2.1,
      "lo": 1.0,
      "hi": 3.0,
      "polls": 12,
-     "id": "fabien-roussel"
+     "id": "nicolas-dupont-aignan"
     },
     {
      "avg": 2.0,
      "lo": 1.0,
      "hi": 3.0,
      "polls": 12,
-     "id": "nicolas-dupont-aignan"
+     "id": "fabien-roussel"
     },
     {
      "avg": 1.8,
@@ -1486,13 +1495,6 @@
      "hi": 1.0,
      "polls": 12,
      "id": "nathalie-arthaud"
-    },
-    {
-     "avg": 0.4,
-     "lo": 0.0,
-     "hi": 0.75,
-     "polls": 3,
-     "id": "karim-bouamrane"
     }
    ]
   },
@@ -3047,40 +3049,6 @@
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 35.0,
       "eric-zemmour": 5.0
-     }
-    ]
-   },
-   {
-    "pollster": "Odoxa",
-    "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2325",
-    "notice": 10310,
-    "dates": "24 septembre - 7 octobre 2026",
-    "end": "2026-10-07",
-    "n": 12005,
-    "scenarios": [
-     {
-      "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 18.0,
-      "fabien-roussel": 2.0,
-      "marine-tondelier": 3.0,
-      "raphael-glucksmann": 9.5,
-      "edouard-philippe": 17.0,
-      "bruno-retailleau": 6.5,
-      "nicolas-dupont-aignan": 2.0,
-      "marine-le-pen": 37.0,
-      "eric-zemmour": 4.5
-     },
-     {
-      "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 18.5,
-      "fabien-roussel": 2.0,
-      "marine-tondelier": 3.5,
-      "raphael-glucksmann": 10.5,
-      "gabriel-attal": 11.0,
-      "bruno-retailleau": 9.0,
-      "nicolas-dupont-aignan": 2.0,
-      "marine-le-pen": 38.0,
-      "eric-zemmour": 4.5
      }
     ]
    },
@@ -5380,16 +5348,6 @@
      "b": 67.0
     },
     {
-     "pollster": "Odoxa",
-     "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2325",
-     "notice": 10310,
-     "dates": "24 septembre - 7 octobre 2026",
-     "end": "2026-10-07",
-     "n": 12005,
-     "a": 32.0,
-     "b": 68.0
-    },
-    {
      "pollster": "Harris",
      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
      "notice": 10277,
@@ -5858,16 +5816,6 @@
      "n": 2004,
      "a": 44.0,
      "b": 56.0
-    },
-    {
-     "pollster": "Odoxa",
-     "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2325",
-     "notice": 10310,
-     "dates": "24 septembre - 7 octobre 2026",
-     "end": "2026-10-07",
-     "n": 12005,
-     "a": 47.0,
-     "b": 53.0
     },
     {
      "pollster": "Harris",

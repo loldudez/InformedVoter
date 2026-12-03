@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T14:15+00:00",
+ "updated": "2026-12-03T18:34+00:00",
  "parties": [
   {
    "abbr": "LFI",
@@ -49,7 +49,7 @@
    "name": "Parti communiste français",
    "en": "French Communist Party",
    "article": "Parti communiste français",
-   "revid": 241689812,
+   "revid": 241915774,
    "leaders": [
     {
      "role": "Secrétaire national",
@@ -157,9 +157,7 @@
    ],
    "site": "https://www.parti-socialiste.fr/",
    "seats": "69 / 577",
-   "candidates": [
-    "karim-bouamrane"
-   ],
+   "candidates": [],
    "source": {
     "title": "Wikipédia : Parti socialiste (France)",
     "url": "https://fr.wikipedia.org/wiki/Parti_socialiste_(France)"
