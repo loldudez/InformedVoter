@@ -1,16 +1,16 @@
 {
  "meta": {
-  "updated": "2026-12-05T07:56+00:00",
+  "updated": "2026-12-06T07:46+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 241915453
+    "revid": 241987440
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 241955474
+    "revid": 241991448
    }
   ],
   "windowDays": 30,
@@ -461,7 +461,7 @@
    "statusNote": null,
    "wiki": false,
    "role": "Cofondatrice du Parti animaliste en 2016",
-   "slogan": "Les animaux ont leur candidate",
+   "slogan": "#animaliste",
    "photo": null
   },
   {
@@ -724,6 +724,27 @@
    }
   },
   {
+   "id": "erwan-rohou",
+   "article": "Erwan Rohou",
+   "name": "Erwan Rohou",
+   "short": "Rohou",
+   "party": null,
+   "partyName": "Mouvement écologiste indépendant",
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "RCF Alsace",
+    "title": "Présidentielles : le Mouvement Écologiste indépendant lance sa campagne depuis Strasbourg",
+    "url": "https://www.rcf.fr/articles/actualite/presidentielles-le-mouvement-ecologiste-independant-lance-sa-campagne-a",
+    "date": "2026-09-11"
+   },
+   "statusNote": null,
+   "wiki": false,
+   "role": "Trésorier du MEI",
+   "slogan": "L’avenir du vivant",
+   "photo": null
+  },
+  {
    "id": "fabien-roussel",
    "article": "Fabien Roussel",
    "name": "Fabien Roussel",
@@ -951,27 +972,6 @@
    "statusNote": null,
    "wiki": false,
    "role": "Ancien officier de marine",
-   "slogan": "",
-   "photo": null
-  },
-  {
-   "id": "erwan-rohou",
-   "article": "Erwan Rohou",
-   "name": "Erwan Rohou",
-   "short": "Rohou",
-   "party": null,
-   "partyName": "Mouvement écologiste indépendant",
-   "declared": true,
-   "status": "declared",
-   "statusSource": {
-    "outlet": "RCF Alsace",
-    "title": "Présidentielles : le Mouvement Écologiste indépendant lance sa campagne depuis Strasbourg",
-    "url": "https://www.rcf.fr/articles/actualite/presidentielles-le-mouvement-ecologiste-independant-lance-sa-campagne-a",
-    "date": "2026-09-11"
-   },
-   "statusNote": null,
-   "wiki": false,
-   "role": "Trésorier du Mouvement écologiste indépendant",
    "slogan": "",
    "photo": null
   },
