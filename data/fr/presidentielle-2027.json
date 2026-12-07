@@ -1,16 +1,16 @@
 {
  "meta": {
-  "updated": "2026-12-07T08:31+00:00",
+  "updated": "2026-12-07T22:07+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 242027239
+    "revid": 242045760
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242012988
+    "revid": 242040868
    }
   ],
   "windowDays": 30,
@@ -23,7 +23,7 @@
   "pollCheck": {
    "url": "https://www.commission-des-sondages.fr/notices/",
    "read": false,
-   "newest": 10414,
+   "newest": 10415,
    "missing": []
   },
   "checks": [
@@ -1382,104 +1382,104 @@
   "average": {
    "from": "2026-11-04",
    "to": "2026-12-03",
-   "polls": 13,
+   "polls": 14,
    "candidates": [
     {
-     "avg": 33.2,
-     "lo": 30.75,
+     "avg": 33.0,
+     "lo": 30.5,
      "hi": 37.5,
-     "polls": 13,
+     "polls": 14,
      "id": "marine-le-pen"
     },
     {
      "avg": 18.1,
      "lo": 16.0,
      "hi": 21.0,
-     "polls": 13,
+     "polls": 14,
      "id": "jean-luc-melenchon"
     },
     {
-     "avg": 11.6,
-     "lo": 10.0,
-     "hi": 16.5,
-     "polls": 13,
-     "id": "raphael-glucksmann"
-    },
-    {
-     "avg": 11.6,
+     "avg": 11.9,
      "lo": 8.5,
      "hi": 16.5,
-     "polls": 13,
+     "polls": 14,
      "id": "david-lisnard"
     },
     {
-     "avg": 10.8,
+     "avg": 11.7,
+     "lo": 10.0,
+     "hi": 16.5,
+     "polls": 14,
+     "id": "raphael-glucksmann"
+    },
+    {
+     "avg": 10.7,
      "lo": 7.0,
      "hi": 19.0,
-     "polls": 13,
+     "polls": 14,
      "id": "edouard-philippe"
     },
     {
      "avg": 6.5,
      "lo": 2.5,
      "hi": 13.0,
-     "polls": 13,
+     "polls": 14,
      "id": "gabriel-attal"
     },
     {
-     "avg": 5.9,
+     "avg": 6.0,
      "lo": 4.0,
      "hi": 14.0,
-     "polls": 13,
+     "polls": 14,
      "id": "bruno-retailleau"
     },
     {
      "avg": 3.4,
      "lo": 2.5,
      "hi": 4.5,
-     "polls": 13,
+     "polls": 14,
      "id": "eric-zemmour"
     },
     {
-     "avg": 2.6,
+     "avg": 2.5,
      "lo": 1.0,
      "hi": 4.5,
-     "polls": 10,
+     "polls": 11,
      "id": "teddy-riner"
+    },
+    {
+     "avg": 2.4,
+     "lo": 1.0,
+     "hi": 4.5,
+     "polls": 14,
+     "id": "marine-tondelier"
     },
     {
      "avg": 2.3,
      "lo": 1.0,
-     "hi": 4.5,
-     "polls": 13,
-     "id": "marine-tondelier"
-    },
-    {
-     "avg": 2.2,
-     "lo": 1.0,
-     "hi": 3.0,
-     "polls": 10,
+     "hi": 3.5,
+     "polls": 11,
      "id": "dominique-de-villepin"
     },
     {
      "avg": 2.0,
      "lo": 1.0,
      "hi": 3.0,
-     "polls": 13,
+     "polls": 14,
      "id": "nicolas-dupont-aignan"
     },
     {
      "avg": 1.9,
      "lo": 1.0,
      "hi": 3.0,
-     "polls": 13,
+     "polls": 14,
      "id": "fabien-roussel"
     },
     {
-     "avg": 1.8,
+     "avg": 1.6,
      "lo": 1.0,
      "hi": 2.5,
-     "polls": 4,
+     "polls": 5,
      "id": "natacha-polony"
     },
     {
@@ -1490,10 +1490,10 @@
      "id": "francois-asselineau"
     },
     {
-     "avg": 0.9,
+     "avg": 0.8,
      "lo": 0.5,
      "hi": 1.0,
-     "polls": 13,
+     "polls": 14,
      "id": "nathalie-arthaud"
     }
    ]
@@ -1595,6 +1595,89 @@
       "marine-le-pen": 33.0,
       "eric-zemmour": 4.0,
       "teddy-riner": 1.0
+     }
+    ]
+   },
+   {
+    "pollster": "Ipsos",
+    "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf",
+    "notice": 10415,
+    "dates": "26 novembre - 3 décembre 2026",
+    "end": "2026-12-03",
+    "n": 12490,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 17.5,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 2.5,
+      "raphael-glucksmann": 11.0,
+      "gabriel-attal": 3.0,
+      "edouard-philippe": 7.5,
+      "dominique-de-villepin": 2.5,
+      "bruno-retailleau": 3.0,
+      "david-lisnard": 13.5,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 29.5,
+      "eric-zemmour": 3.0,
+      "natacha-polony": 1.0,
+      "teddy-riner": 1.5
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 17.5,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 3.0,
+      "raphael-glucksmann": 12.0,
+      "edouard-philippe": 9.5,
+      "dominique-de-villepin": 3.0,
+      "david-lisnard": 15.5,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 30.0,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 2.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 17.5,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 3.0,
+      "raphael-glucksmann": 13.0,
+      "gabriel-attal": 6.0,
+      "dominique-de-villepin": 3.5,
+      "david-lisnard": 17.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 30.5,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 2.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 17.5,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 3.0,
+      "raphael-glucksmann": 13.0,
+      "edouard-philippe": 12.0,
+      "dominique-de-villepin": 3.5,
+      "bruno-retailleau": 7.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 33.5,
+      "eric-zemmour": 3.5,
+      "teddy-riner": 2.5
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 17.5,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 3.0,
+      "raphael-glucksmann": 14.0,
+      "gabriel-attal": 7.5,
+      "dominique-de-villepin": 4.0,
+      "bruno-retailleau": 9.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 3.5,
+      "teddy-riner": 3.0
      }
     ]
    },
