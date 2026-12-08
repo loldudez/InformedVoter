@@ -1,16 +1,16 @@
 {
  "meta": {
-  "updated": "2026-12-07T22:07+00:00",
+  "updated": "2026-12-08T11:09+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 242045760
+    "revid": 242059168
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242040868
+    "revid": 242065178
    }
   ],
   "windowDays": 30,
@@ -54,6 +54,7 @@
   "DLF": "Debout la France",
   "RN": "Rassemblement national",
   "REC": "Reconquête (parti politique)",
+  "cropped": "Jean-Luc Mélenchon",
   "PS": "Parti socialiste (France)",
   "D!": "Debout (parti politique)"
  },
@@ -1276,6 +1277,22 @@
     "license": "CC BY 2.5",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
    }
+  },
+  {
+   "id": "fichier-jean-luc-en-mai-2026-55261894422",
+   "article": "Fichier:Jean Luc en mai 2026- 55261894422 (cropped).jpg",
+   "name": "Fichier:Jean Luc en mai 2026- 55261894422",
+   "short": "Fichier:Jean Luc en mai 2026- 55261894422",
+   "party": "cropped",
+   "partyName": "Jean-Luc Mélenchon",
+   "declared": false,
+   "status": "not-declared",
+   "statusSource": null,
+   "statusNote": null,
+   "wiki": true,
+   "role": "",
+   "slogan": "",
+   "photo": null
   },
   {
    "id": "jordan-bardella",
@@ -4604,7 +4621,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 2.5,
       "raphael-glucksmann": 9.0,
@@ -4617,7 +4634,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 3.5,
       "raphael-glucksmann": 10.0,
@@ -4629,7 +4646,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 2.5,
       "marine-tondelier": 3.5,
       "raphael-glucksmann": 11.0,
@@ -4641,7 +4658,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 12.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 9.0,
@@ -4653,7 +4670,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 11.0,
@@ -4665,7 +4682,7 @@
      },
      {
       "nathalie-arthaud": 1.5,
-      "jean-luc-melenchon": 15.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 15.0,
       "francois-hollande": 9.0,
       "edouard-philippe": 21.0,
       "bruno-retailleau": 10.0,
@@ -4675,7 +4692,7 @@
      },
      {
       "nathalie-arthaud": 1.5,
-      "jean-luc-melenchon": 14.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 14.0,
       "raphael-glucksmann": 11.0,
       "edouard-philippe": 20.0,
       "bruno-retailleau": 11.0,
@@ -4685,7 +4702,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 2.5,
       "marine-tondelier": 3.5,
       "raphael-glucksmann": 8.0,
@@ -4708,7 +4725,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 16.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 16.0,
       "raphael-glucksmann": 16.0,
       "edouard-philippe": 19.0,
       "bruno-retailleau": 9.0,
@@ -4718,7 +4735,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 5.0,
       "raphael-glucksmann": 13.0,
@@ -4730,7 +4747,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 4.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 14.0,
@@ -4752,7 +4769,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 11.0,
@@ -4765,7 +4782,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 11.0,
@@ -4778,7 +4795,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.5,
       "fabien-roussel": 4.0,
       "marine-tondelier": 4.0,
       "francois-hollande": 7.0,
@@ -4791,7 +4808,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.5,
       "fabien-roussel": 4.0,
       "marine-tondelier": 4.0,
       "francois-hollande": 7.0,
@@ -4804,7 +4821,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 14.0,
@@ -4816,7 +4833,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 13.0,
@@ -4828,7 +4845,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.5,
       "fabien-roussel": 3.5,
       "marine-tondelier": 5.0,
       "francois-hollande": 8.0,
@@ -4840,7 +4857,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.5,
       "fabien-roussel": 4.0,
       "marine-tondelier": 5.0,
       "francois-hollande": 7.5,
@@ -4862,7 +4879,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 2.5,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 9.0,
@@ -4875,7 +4892,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.5,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 10.0,
@@ -4888,7 +4905,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 11.0,
@@ -4901,7 +4918,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 11.0,
@@ -4914,7 +4931,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 3.5,
       "raphael-glucksmann": 11.5,
@@ -4927,7 +4944,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 14.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 14.0,
       "fabien-roussel": 4.0,
       "marine-tondelier": 5.0,
       "francois-hollande": 8.0,
@@ -4939,7 +4956,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.5,
       "fabien-roussel": 3.5,
       "marine-tondelier": 5.0,
       "francois-hollande": 8.0,
@@ -4951,7 +4968,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 12.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.5,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 9.0,
@@ -4964,7 +4981,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.5,
       "fabien-roussel": 6.0,
       "marine-tondelier": 4.0,
       "olivier-faure": 4.0,
@@ -4976,7 +4993,7 @@
      },
      {
       "nathalie-arthaud": 1.5,
-      "jean-luc-melenchon": 15.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 15.0,
       "francois-hollande": 11.0,
       "edouard-philippe": 22.0,
       "bruno-retailleau": 10.0,
@@ -4986,7 +5003,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 15.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 15.0,
       "raphael-glucksmann": 12.0,
       "edouard-philippe": 22.0,
       "bruno-retailleau": 10.0,
@@ -5006,7 +5023,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 15.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 15.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 10.0,
@@ -5018,7 +5035,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 15.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 15.0,
       "fabien-roussel": 4.0,
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 11.0,
@@ -5030,7 +5047,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 14.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 14.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 11.0,
@@ -5042,7 +5059,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 15.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 15.0,
       "fabien-roussel": 4.0,
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 11.0,
@@ -5054,7 +5071,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 14.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 14.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 3.0,
       "raphael-glucksmann": 10.0,
@@ -5077,7 +5094,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 12.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.0,
       "fabien-roussel": 4.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 11.0,
@@ -5089,7 +5106,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 12.0,
@@ -5101,7 +5118,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 12.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.0,
       "fabien-roussel": 4.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 11.0,
@@ -5113,7 +5130,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 12.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.0,
       "fabien-roussel": 4.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 12.0,
@@ -5135,7 +5152,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 10.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 10.5,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.5,
       "raphael-glucksmann": 10.5,
@@ -5148,7 +5165,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 11.5,
+      "fichier-jean-luc-en-mai-2026-55261894422": 11.5,
       "fabien-roussel": 3.5,
       "marine-tondelier": 5.0,
       "raphael-glucksmann": 8.5,
@@ -5161,7 +5178,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 12.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.0,
       "fabien-roussel": 4.0,
       "marine-tondelier": 4.5,
       "olivier-faure": 4.5,
@@ -5173,7 +5190,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 12.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.0,
       "fabien-roussel": 2.5,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 12.5,
@@ -5186,7 +5203,7 @@
      },
      {
       "nathalie-arthaud": 0.5,
-      "jean-luc-melenchon": 13.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 13.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 5.0,
       "raphael-glucksmann": 12.5,
@@ -5199,7 +5216,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 11.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 11.0,
       "fabien-roussel": 3.0,
       "francois-ruffin": 8.0,
       "raphael-glucksmann": 12.0,
@@ -5222,7 +5239,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 11.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 11.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 14.0,
@@ -5234,7 +5251,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 11.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 11.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 5.0,
       "raphael-glucksmann": 14.0,
@@ -5256,7 +5273,7 @@
     "scenarios": [
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 11.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 11.0,
       "fabien-roussel": 2.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 10.0,
@@ -5269,7 +5286,7 @@
      },
      {
       "nathalie-arthaud": 1.0,
-      "jean-luc-melenchon": 10.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 10.0,
       "fabien-roussel": 2.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 11.0,
@@ -5282,7 +5299,7 @@
      },
      {
       "nathalie-arthaud": 2.0,
-      "jean-luc-melenchon": 10.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 10.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 12.0,
@@ -5295,7 +5312,7 @@
      },
      {
       "nathalie-arthaud": 2.0,
-      "jean-luc-melenchon": 11.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 11.0,
       "fabien-roussel": 2.0,
       "marine-tondelier": 4.5,
       "raphael-glucksmann": 12.0,
@@ -5308,7 +5325,7 @@
      },
      {
       "nathalie-arthaud": 1.5,
-      "jean-luc-melenchon": 10.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 10.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.0,
       "raphael-glucksmann": 13.0,
@@ -5321,7 +5338,7 @@
      },
      {
       "nathalie-arthaud": 2.0,
-      "jean-luc-melenchon": 10.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 10.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 4.5,
       "raphael-glucksmann": 13.0,
@@ -5334,7 +5351,7 @@
      },
      {
       "nathalie-arthaud": 2.0,
-      "jean-luc-melenchon": 12.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.0,
       "fabien-roussel": 2.5,
       "marine-tondelier": 4.5,
       "raphael-glucksmann": 11.0,
@@ -5345,7 +5362,7 @@
      },
      {
       "nathalie-arthaud": 2.0,
-      "jean-luc-melenchon": 12.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 12.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 5.0,
       "raphael-glucksmann": 16.0,
@@ -5356,7 +5373,7 @@
      },
      {
       "nathalie-arthaud": 2.0,
-      "jean-luc-melenchon": 11.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 11.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 5.0,
       "francois-hollande": 8.0,
@@ -5368,7 +5385,7 @@
      },
      {
       "nathalie-arthaud": 2.0,
-      "jean-luc-melenchon": 11.0,
+      "fichier-jean-luc-en-mai-2026-55261894422": 11.0,
       "fabien-roussel": 3.0,
       "marine-tondelier": 5.0,
       "olivier-faure": 5.0,
@@ -6386,51 +6403,6 @@
     "polls": 2,
     "from": "2026-11-26",
     "to": "2026-11-30"
-   }
-  },
-  {
-   "id": "jean-luc-melenchon--edouard-philippe",
-   "a": "jean-luc-melenchon",
-   "b": "edouard-philippe",
-   "label": "Mélenchon – Philippe",
-   "polls": [
-    {
-     "pollster": "YouGov",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-     "notice": 10382,
-     "dates": "12-17 novembre 2026",
-     "end": "2026-11-17",
-     "n": 952,
-     "a": 39.0,
-     "b": 61.0
-    },
-    {
-     "pollster": "YouGov",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-     "notice": 10323,
-     "dates": "12-15 octobre 2026",
-     "end": "2026-10-15",
-     "n": 1094,
-     "a": 34.0,
-     "b": 66.0
-    },
-    {
-     "pollster": "YouGov",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-     "notice": 10270,
-     "dates": "17-21 septembre 2026",
-     "end": "2026-09-21",
-     "n": 1103,
-     "a": 39.0,
-     "b": 61.0
-    }
-   ],
-   "average": {
-    "a": 39.0,
-    "b": 61.0,
-    "polls": 1,
-    "from": "2026-11-17",
-    "to": "2026-11-17"
    }
   },
   {
