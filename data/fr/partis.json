@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:26+00:00",
+ "updated": "2026-12-12T01:46+00:00",
  "parties": [
   {
    "abbr": "LFI",
@@ -131,7 +131,7 @@
    "name": "Parti socialiste",
    "en": "Socialist Party",
    "article": "Parti socialiste (France)",
-   "revid": 241852449,
+   "revid": 242200243,
    "leaders": [
     {
      "role": "Premier secrétaire",
@@ -156,7 +156,7 @@
     "Europhilie"
    ],
    "site": "https://www.parti-socialiste.fr/",
-   "seats": "69 / 577",
+   "seats": "61 / 577",
    "candidates": [],
    "source": {
     "title": "Wikipédia : Parti socialiste (France)",
@@ -220,7 +220,7 @@
    "name": "Renaissance",
    "en": "Renaissance",
    "article": "Renaissance (parti)",
-   "revid": 242112370,
+   "revid": 242170954,
    "leaders": [
     {
      "role": "Secrétaire général",
@@ -418,7 +418,7 @@
    "name": "Rassemblement national",
    "en": "National Rally",
    "article": "Rassemblement national",
-   "revid": 242132406,
+   "revid": 242170564,
    "leaders": [
     {
      "role": "Président",
@@ -447,7 +447,7 @@
     "Nationalisme économique"
    ],
    "site": "https://rassemblementnational.fr/",
-   "seats": "118 / 577",
+   "seats": "113 / 577",
    "candidates": [
     "marine-le-pen"
    ],

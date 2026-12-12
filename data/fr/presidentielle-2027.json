@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-11T08:24+00:00",
+  "updated": "2026-12-12T01:44+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
@@ -10,7 +10,7 @@
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242166960
+    "revid": 242198916
    }
   ],
   "windowDays": 30,
@@ -6406,51 +6406,6 @@
     "polls": 2,
     "from": "2026-11-17",
     "to": "2026-11-30"
-   }
-  },
-  {
-   "id": "jean-luc-melenchon--edouard-philippe",
-   "a": "jean-luc-melenchon",
-   "b": "edouard-philippe",
-   "label": "Mélenchon – Philippe",
-   "polls": [
-    {
-     "pollster": "YouGov",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-     "notice": 10382,
-     "dates": "12-17 novembre 2026",
-     "end": "2026-11-17",
-     "n": 952,
-     "a": 39.0,
-     "b": 61.0
-    },
-    {
-     "pollster": "YouGov",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-     "notice": 10323,
-     "dates": "12-15 octobre 2026",
-     "end": "2026-10-15",
-     "n": 1094,
-     "a": 34.0,
-     "b": 66.0
-    },
-    {
-     "pollster": "YouGov",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-     "notice": 10270,
-     "dates": "17-21 septembre 2026",
-     "end": "2026-09-21",
-     "n": 1103,
-     "a": 39.0,
-     "b": 61.0
-    }
-   ],
-   "average": {
-    "a": 39.0,
-    "b": 61.0,
-    "polls": 1,
-    "from": "2026-11-17",
-    "to": "2026-11-17"
    }
   },
   {
