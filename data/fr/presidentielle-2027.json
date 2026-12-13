@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-13T00:20+00:00",
+  "updated": "2026-12-13T13:32+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
@@ -10,7 +10,7 @@
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242227225
+    "revid": 242248623
    }
   ],
   "windowDays": 30,
@@ -23,7 +23,7 @@
   "pollCheck": {
    "url": "https://www.commission-des-sondages.fr/notices/",
    "read": false,
-   "newest": 10415,
+   "newest": 10430,
    "missing": []
   },
   "checks": [
@@ -1018,6 +1018,37 @@
    "photo": null
   },
   {
+   "id": "francois-hollande",
+   "article": "François Hollande",
+   "name": "François Hollande",
+   "short": "Hollande",
+   "party": "PS",
+   "partyName": "Parti socialiste (France)",
+   "declared": false,
+   "status": "not-declared",
+   "statusSource": {
+    "outlet": "LCP",
+    "title": "Présidentielle 2027: la liste des candidats déjà en lice et des prétendants",
+    "url": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373",
+    "date": "2026-10-14"
+   },
+   "statusNote": {
+    "fr": "N’a pas déclaré de candidature ; il dit qu’il se prononcera en décembre ou en janvier.",
+    "en": "Hasn’t declared; he says he will decide in December or January."
+   },
+   "wiki": true,
+   "role": "",
+   "slogan": "",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Fran%C3%A7ois_Hollande_-_2017_%2827869823159%29_%28cropped_2%29.jpg/330px-Fran%C3%A7ois_Hollande_-_2017_%2827869823159%29_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "François Hollande - 2017 (27869823159) (cropped 2).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Hollande_-_2017_(27869823159)_(cropped_2).jpg",
+    "artist": "Web Summit",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+   }
+  },
+  {
    "id": "karim-bouamrane",
    "article": "Karim Bouamrane",
    "name": "Karim Bouamrane",
@@ -1095,37 +1126,6 @@
     "file": "Christine Lagarde, 2023.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Christine_Lagarde,_2023.jpg",
     "artist": "European Parliament from EU",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-   }
-  },
-  {
-   "id": "francois-hollande",
-   "article": "François Hollande",
-   "name": "François Hollande",
-   "short": "Hollande",
-   "party": "PS",
-   "partyName": "Parti socialiste (France)",
-   "declared": false,
-   "status": "not-declared",
-   "statusSource": {
-    "outlet": "LCP",
-    "title": "Présidentielle 2027: la liste des candidats déjà en lice et des prétendants",
-    "url": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373",
-    "date": "2026-10-14"
-   },
-   "statusNote": {
-    "fr": "N’a pas déclaré de candidature ; il dit qu’il se prononcera en décembre ou en janvier.",
-    "en": "Hasn’t declared; he says he will decide in December or January."
-   },
-   "wiki": true,
-   "role": "",
-   "slogan": "",
-   "photo": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Fran%C3%A7ois_Hollande_-_2017_%2827869823159%29_%28cropped_2%29.jpg/330px-Fran%C3%A7ois_Hollande_-_2017_%2827869823159%29_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "file": "François Hollande - 2017 (27869823159) (cropped 2).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Hollande_-_2017_(27869823159)_(cropped_2).jpg",
-    "artist": "Web Summit",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
    }
@@ -1380,125 +1380,321 @@
  ],
  "r1": {
   "average": {
-   "from": "2026-11-05",
-   "to": "2026-12-03",
-   "polls": 14,
+   "from": "2026-11-12",
+   "to": "2026-12-11",
+   "polls": 13,
    "candidates": [
     {
-     "avg": 33.0,
+     "avg": 32.5,
      "lo": 30.5,
-     "hi": 37.5,
-     "polls": 14,
+     "hi": 36.0,
+     "polls": 13,
      "id": "marine-le-pen"
     },
     {
      "avg": 18.1,
      "lo": 16.0,
      "hi": 21.0,
-     "polls": 14,
+     "polls": 13,
      "id": "jean-luc-melenchon"
     },
     {
-     "avg": 11.9,
+     "avg": 13.5,
      "lo": 8.5,
-     "hi": 16.5,
-     "polls": 14,
+     "hi": 18.5,
+     "polls": 13,
      "id": "david-lisnard"
     },
     {
-     "avg": 11.7,
+     "avg": 11.6,
      "lo": 10.0,
-     "hi": 16.5,
-     "polls": 14,
+     "hi": 14.25,
+     "polls": 13,
      "id": "raphael-glucksmann"
     },
     {
-     "avg": 10.7,
+     "avg": 9.2,
      "lo": 7.0,
-     "hi": 19.0,
-     "polls": 14,
+     "hi": 12.5,
+     "polls": 13,
      "id": "edouard-philippe"
     },
     {
-     "avg": 6.5,
-     "lo": 2.5,
-     "hi": 13.0,
-     "polls": 14,
-     "id": "gabriel-attal"
-    },
-    {
-     "avg": 6.0,
-     "lo": 4.0,
-     "hi": 14.0,
-     "polls": 14,
+     "avg": 4.7,
+     "lo": 2.0,
+     "hi": 8.0,
+     "polls": 13,
      "id": "bruno-retailleau"
     },
     {
-     "avg": 3.4,
+     "avg": 4.5,
+     "lo": 2.0,
+     "hi": 8.25,
+     "polls": 13,
+     "id": "gabriel-attal"
+    },
+    {
+     "avg": 3.3,
      "lo": 2.5,
-     "hi": 4.5,
-     "polls": 14,
+     "hi": 4.0,
+     "polls": 13,
      "id": "eric-zemmour"
     },
     {
-     "avg": 2.5,
-     "lo": 1.0,
-     "hi": 4.5,
-     "polls": 11,
-     "id": "teddy-riner"
-    },
-    {
      "avg": 2.4,
-     "lo": 1.0,
-     "hi": 4.5,
-     "polls": 14,
-     "id": "marine-tondelier"
+     "lo": 2.0,
+     "hi": 3.5,
+     "polls": 12,
+     "id": "dominique-de-villepin"
     },
     {
      "avg": 2.3,
+     "lo": 0.5,
+     "hi": 4.5,
+     "polls": 13,
+     "id": "teddy-riner"
+    },
+    {
+     "avg": 2.1,
      "lo": 1.0,
-     "hi": 3.5,
-     "polls": 11,
-     "id": "dominique-de-villepin"
+     "hi": 4.5,
+     "polls": 13,
+     "id": "marine-tondelier"
     },
     {
      "avg": 2.0,
      "lo": 1.0,
-     "hi": 3.0,
-     "polls": 14,
+     "hi": 3.25,
+     "polls": 13,
      "id": "nicolas-dupont-aignan"
     },
     {
      "avg": 1.9,
      "lo": 1.0,
      "hi": 3.0,
-     "polls": 14,
+     "polls": 13,
      "id": "fabien-roussel"
     },
     {
-     "avg": 1.6,
-     "lo": 1.0,
-     "hi": 2.5,
-     "polls": 5,
-     "id": "natacha-polony"
+     "avg": 1.5,
+     "lo": 1.5,
+     "hi": 1.5,
+     "polls": 1,
+     "id": "francois-asselineau"
     },
     {
-     "avg": 1.2,
+     "avg": 1.3,
      "lo": 1.0,
-     "hi": 1.5,
-     "polls": 2,
-     "id": "francois-asselineau"
+     "hi": 2.0,
+     "polls": 6,
+     "id": "natacha-polony"
     },
     {
      "avg": 0.8,
      "lo": 0.5,
      "hi": 1.0,
-     "polls": 14,
+     "polls": 13,
      "id": "nathalie-arthaud"
     }
    ]
   },
   "polls": [
+   {
+    "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
+    "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
+    "notice": 10430,
+    "dates": "10-11 décembre 2026",
+    "end": "2026-12-11",
+    "n": 1420,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 17.0,
+      "fabien-roussel": 1.5,
+      "marine-tondelier": 1.5,
+      "raphael-glucksmann": 11.5,
+      "gabriel-attal": 3.0,
+      "edouard-philippe": 6.5,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 2.5,
+      "david-lisnard": 14.5,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 30.0,
+      "eric-zemmour": 3.0,
+      "natacha-polony": 1.5,
+      "teddy-riner": 1.5
+     },
+     {
+      "nathalie-arthaud": 1.5,
+      "jean-luc-melenchon": 18.5,
+      "fabien-roussel": 2.0,
+      "raphael-glucksmann": 13.0,
+      "edouard-philippe": 9.5,
+      "david-lisnard": 18.0,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 31.0,
+      "eric-zemmour": 3.5
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 20.0,
+      "fabien-roussel": 3.0,
+      "francois-hollande": 8.0,
+      "edouard-philippe": 10.5,
+      "david-lisnard": 19.5,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 2.5,
+      "raphael-glucksmann": 17.0,
+      "david-lisnard": 21.0,
+      "nicolas-dupont-aignan": 3.5,
+      "marine-le-pen": 33.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 15.5,
+      "edouard-philippe": 15.5,
+      "nicolas-dupont-aignan": 3.5,
+      "marine-le-pen": 38.5,
+      "eric-zemmour": 4.0
+     }
+    ]
+   },
+   {
+    "pollster": "OpinionWay\npour Les Échos et Radio Classique",
+    "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+    "notice": 10424,
+    "dates": "8-9 décembre 2026",
+    "end": "2026-12-09",
+    "n": 945,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 18.0,
+      "fabien-roussel": 1.0,
+      "marine-tondelier": 1.0,
+      "raphael-glucksmann": 12.0,
+      "gabriel-attal": 2.0,
+      "edouard-philippe": 7.0,
+      "dominique-de-villepin": 1.0,
+      "bruno-retailleau": 3.0,
+      "david-lisnard": 16.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 0.5
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 17.0,
+      "fabien-roussel": 1.0,
+      "marine-tondelier": 1.0,
+      "raphael-glucksmann": 12.0,
+      "edouard-philippe": 9.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 3.0,
+      "david-lisnard": 16.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 0.5
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 18.0,
+      "fabien-roussel": 2.0,
+      "raphael-glucksmann": 12.0,
+      "edouard-philippe": 8.0,
+      "dominique-de-villepin": 2.0,
+      "david-lisnard": 18.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 35.0,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 0.5
+     }
+    ]
+   },
+   {
+    "pollster": "Ifop\npour LCI et Sud Radio",
+    "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
+    "notice": 10423,
+    "dates": "7-9 décembre 2026",
+    "end": "2026-12-09",
+    "n": 1884,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 0.0,
+      "jean-luc-melenchon": 18.0,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 1.5,
+      "raphael-glucksmann": 10.0,
+      "gabriel-attal": 3.0,
+      "edouard-philippe": 7.0,
+      "dominique-de-villepin": 1.5,
+      "bruno-retailleau": 2.0,
+      "david-lisnard": 17.0,
+      "nicolas-dupont-aignan": 1.5,
+      "marine-le-pen": 31.0,
+      "eric-zemmour": 3.0,
+      "natacha-polony": 1.0,
+      "teddy-riner": 1.5
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 18.5,
+      "fabien-roussel": 2.0,
+      "raphael-glucksmann": 11.0,
+      "gabriel-attal": 3.0,
+      "edouard-philippe": 7.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 2.0,
+      "david-lisnard": 18.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 18.5,
+      "fabien-roussel": 2.0,
+      "raphael-glucksmann": 12.0,
+      "edouard-philippe": 9.0,
+      "dominique-de-villepin": 3.0,
+      "david-lisnard": 19.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 20.0,
+      "fabien-roussel": 3.5,
+      "raphael-glucksmann": 15.5,
+      "edouard-philippe": 17.0,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 35.0,
+      "eric-zemmour": 5.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 21.0,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 15.0,
+      "david-lisnard": 23.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 3.5
+     }
+    ]
+   },
    {
     "pollster": "Harris\npour M6, RTL et L'Express",
     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
@@ -5390,6 +5586,26 @@
    "label": "Mélenchon – Le Pen",
    "polls": [
     {
+     "pollster": "Elabe",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
+     "notice": 10430,
+     "dates": "10-11 décembre 2026",
+     "end": "2026-12-11",
+     "n": 1420,
+     "a": 32.5,
+     "b": 67.5
+    },
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
+     "notice": 10423,
+     "dates": "7-9 décembre 2026",
+     "end": "2026-12-09",
+     "n": 1884,
+     "a": 33.0,
+     "b": 67.0
+    },
+    {
      "pollster": "Harris",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
      "notice": 10414,
@@ -5681,11 +5897,11 @@
     }
    ],
    "average": {
-    "a": 32.7,
-    "b": 67.3,
-    "polls": 8,
-    "from": "2026-11-05",
-    "to": "2026-12-03"
+    "a": 32.8,
+    "b": 67.2,
+    "polls": 9,
+    "from": "2026-11-12",
+    "to": "2026-12-11"
    }
   },
   {
@@ -5694,6 +5910,26 @@
    "b": "marine-le-pen",
    "label": "Glucksmann – Le Pen",
    "polls": [
+    {
+     "pollster": "Elabe",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
+     "notice": 10430,
+     "dates": "10-11 décembre 2026",
+     "end": "2026-12-11",
+     "n": 1420,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
+     "notice": 10423,
+     "dates": "7-9 décembre 2026",
+     "end": "2026-12-09",
+     "n": 1884,
+     "a": 44.0,
+     "b": 56.0
+    },
     {
      "pollster": "Ifop",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
@@ -5866,11 +6102,11 @@
     }
    ],
    "average": {
-    "a": 42.0,
-    "b": 58.0,
-    "polls": 6,
-    "from": "2026-11-05",
-    "to": "2026-11-30"
+    "a": 42.9,
+    "b": 57.1,
+    "polls": 7,
+    "from": "2026-11-12",
+    "to": "2026-12-11"
    }
   },
   {
@@ -5879,6 +6115,26 @@
    "b": "marine-le-pen",
    "label": "Philippe – Le Pen",
    "polls": [
+    {
+     "pollster": "Elabe",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
+     "notice": 10430,
+     "dates": "10-11 décembre 2026",
+     "end": "2026-12-11",
+     "n": 1420,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
+     "notice": 10423,
+     "dates": "7-9 décembre 2026",
+     "end": "2026-12-09",
+     "n": 1884,
+     "a": 43.0,
+     "b": 57.0
+    },
     {
      "pollster": "Ifop",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
@@ -6171,11 +6427,11 @@
     }
    ],
    "average": {
-    "a": 43.5,
-    "b": 56.5,
-    "polls": 6,
-    "from": "2026-11-05",
-    "to": "2026-11-30"
+    "a": 43.7,
+    "b": 56.3,
+    "polls": 7,
+    "from": "2026-11-12",
+    "to": "2026-12-11"
    }
   },
   {
@@ -6184,6 +6440,26 @@
    "b": "marine-le-pen",
    "label": "Lisnard – Le Pen",
    "polls": [
+    {
+     "pollster": "Elabe",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
+     "notice": 10430,
+     "dates": "10-11 décembre 2026",
+     "end": "2026-12-11",
+     "n": 1420,
+     "a": 50.5,
+     "b": 49.5
+    },
+    {
+     "pollster": "Ifop",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
+     "notice": 10423,
+     "dates": "7-9 décembre 2026",
+     "end": "2026-12-09",
+     "n": 1884,
+     "a": 50.0,
+     "b": 50.0
+    },
     {
      "pollster": "Harris",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
@@ -6216,11 +6492,11 @@
     }
    ],
    "average": {
-    "a": 47.3,
-    "b": 52.7,
-    "polls": 3,
+    "a": 48.5,
+    "b": 51.5,
+    "polls": 5,
     "from": "2026-11-26",
-    "to": "2026-12-03"
+    "to": "2026-12-11"
    }
   },
   {
