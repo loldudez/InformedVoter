@@ -1,16 +1,16 @@
 {
  "meta": {
-  "updated": "2026-12-13T13:32+00:00",
+  "updated": "2026-12-14T06:44+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 242160180
+    "revid": 242274384
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242248623
+    "revid": 242281439
    }
   ],
   "windowDays": 30,
@@ -27,6 +27,10 @@
    "missing": []
   },
   "checks": [
+   {
+    "fr": "Marine Tondelier est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
+    "en": "Marine Tondelier is a candidate (checked) but missing from Wikipedia’s list."
+   },
    {
     "fr": "franceinfo indique que Karim Bouamrane s’est retiré(e) : à vérifier.",
     "en": "franceinfo marks Karim Bouamrane as withdrawn: to check."
@@ -175,8 +179,8 @@
    "article": "Olivier Becht",
    "name": "Olivier Becht",
    "short": "Becht",
-   "party": "RE",
-   "partyName": "Renaissance (parti)",
+   "party": null,
+   "partyName": "Divers centre",
    "declared": true,
    "status": "declared",
    "statusSource": {
@@ -773,34 +777,6 @@
    }
   },
   {
-   "id": "marine-tondelier",
-   "article": "Marine Tondelier",
-   "name": "Marine Tondelier",
-   "short": "Tondelier",
-   "party": "LE",
-   "partyName": "Les Écologistes",
-   "declared": true,
-   "status": "declared",
-   "statusSource": {
-    "outlet": "franceinfo",
-    "title": "La patronne des Ecologistes, Marine Tondelier, se déclare candidate à l'élection présidentielle de 2027",
-    "url": "https://www.franceinfo.fr/elections/presidentielle/la-patronne-des-ecologistes-marine-tondelier-se-declare-candidate-a-l-election-presidentielle-de-2027_7568824.html",
-    "date": "2025-10-22"
-   },
-   "statusNote": null,
-   "wiki": true,
-   "role": "Secrétaire nationale des Écologistes (depuis 2022)",
-   "slogan": "",
-   "photo": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Huma2023MarineTondelier.jpg/330px-Huma2023MarineTondelier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "file": "Huma2023MarineTondelier.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier.jpg",
-    "artist": "Selbymay",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-   }
-  },
-  {
    "id": "dominique-de-villepin",
    "article": "Dominique de Villepin",
    "name": "Dominique de Villepin",
@@ -1016,6 +992,34 @@
    "role": "Ancien cadre de l’aéronautique",
    "slogan": "",
    "photo": null
+  },
+  {
+   "id": "marine-tondelier",
+   "article": "Marine Tondelier",
+   "name": "Marine Tondelier",
+   "short": "Tondelier",
+   "party": "LE",
+   "partyName": "Les Écologistes",
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "franceinfo",
+    "title": "La patronne des Ecologistes, Marine Tondelier, se déclare candidate à l'élection présidentielle de 2027",
+    "url": "https://www.franceinfo.fr/elections/presidentielle/la-patronne-des-ecologistes-marine-tondelier-se-declare-candidate-a-l-election-presidentielle-de-2027_7568824.html",
+    "date": "2025-10-22"
+   },
+   "statusNote": null,
+   "wiki": true,
+   "role": "",
+   "slogan": "",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Huma2023MarineTondelier.jpg/330px-Huma2023MarineTondelier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "file": "Huma2023MarineTondelier.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier.jpg",
+    "artist": "Selbymay",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   }
   },
   {
    "id": "francois-hollande",
