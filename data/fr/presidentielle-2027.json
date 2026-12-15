@@ -1,16 +1,16 @@
 {
  "meta": {
-  "updated": "2026-12-14T06:44+00:00",
+  "updated": "2026-12-15T05:34+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 242274384
+    "revid": 242311517
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242281439
+    "revid": 242306329
    }
   ],
   "windowDays": 30,
@@ -28,12 +28,12 @@
   },
   "checks": [
    {
-    "fr": "Marine Tondelier est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
-    "en": "Marine Tondelier is a candidate (checked) but missing from Wikipedia’s list."
-   },
-   {
     "fr": "franceinfo indique que Karim Bouamrane s’est retiré(e) : à vérifier.",
     "en": "franceinfo marks Karim Bouamrane as withdrawn: to check."
+   },
+   {
+    "fr": "Marine Tondelier est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
+    "en": "Marine Tondelier is a candidate (checked) but missing from Wikipedia’s list."
    },
    {
     "fr": "La liste des notices de la Commission des sondages n’a pas pu être lue : pas de recoupement des sondages aujourd’hui.",
@@ -180,7 +180,7 @@
    "name": "Olivier Becht",
    "short": "Becht",
    "party": null,
-   "partyName": "Divers centre",
+   "partyName": "Extrême centre",
    "declared": true,
    "status": "declared",
    "statusSource": {
@@ -5590,7 +5590,7 @@
    "label": "Mélenchon – Le Pen",
    "polls": [
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
      "notice": 10430,
      "dates": "10-11 décembre 2026",
@@ -5600,7 +5600,7 @@
      "b": 67.5
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
      "notice": 10423,
      "dates": "7-9 décembre 2026",
@@ -5610,7 +5610,7 @@
      "b": 67.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
      "notice": 10414,
      "dates": "2-3 décembre 2026",
@@ -5620,7 +5620,7 @@
      "b": 69.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
      "notice": 10405,
      "dates": "27-30 novembre 2026",
@@ -5630,7 +5630,7 @@
      "b": 68.0
     },
     {
-     "pollster": "OpinonWay",
+     "pollster": "OpinonWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
      "notice": 10400,
      "dates": "25-26 novembre 2026",
@@ -5640,7 +5640,7 @@
      "b": 69.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf",
      "notice": 10393,
      "dates": "18-19 novembre 2026",
@@ -5650,7 +5650,7 @@
      "b": 65.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
      "notice": 10382,
      "dates": "12-17 novembre 2026",
@@ -5660,7 +5660,7 @@
      "b": 63.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
      "notice": 10375,
      "dates": "12-13 novembre 2026",
@@ -5670,7 +5670,7 @@
      "b": 68.5
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
      "notice": 10371,
      "dates": "10-12 novembre 2026",
@@ -5680,7 +5680,7 @@
      "b": 68.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
      "notice": 10362,
      "dates": "3-5 novembre 2026",
@@ -5690,7 +5690,7 @@
      "b": 68.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
      "notice": 10333,
      "dates": "21-22 octobre 2026",
@@ -5700,7 +5700,7 @@
      "b": 69.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
      "notice": 10332,
      "dates": "19-21 octobre 2026",
@@ -5710,7 +5710,7 @@
      "b": 70.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
      "notice": 10327,
      "dates": "17-19 octobre 2026",
@@ -5720,7 +5720,7 @@
      "b": 68.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
      "notice": 10324,
      "dates": "14-16 octobre 2026",
@@ -5730,7 +5730,7 @@
      "b": 69.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
      "notice": 10323,
      "dates": "12-15 octobre 2026",
@@ -5740,7 +5740,7 @@
      "b": 68.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
      "notice": 10319,
      "dates": "13-14 octobre 2026",
@@ -5750,7 +5750,7 @@
      "b": 68.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
      "notice": 10305,
      "dates": "5-8 octobre 2026",
@@ -5760,7 +5760,7 @@
      "b": 67.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
      "notice": 10277,
      "dates": "22-24 septembre 2026",
@@ -5770,7 +5770,7 @@
      "b": 69.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
      "notice": 10270,
      "dates": "17-21 septembre 2026",
@@ -5780,7 +5780,7 @@
      "b": 64.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
      "notice": 10260,
      "dates": "9-10 septembre 2026",
@@ -5790,7 +5790,7 @@
      "b": 67.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
      "notice": 10263,
      "dates": "8-10 septembre 2026",
@@ -5800,7 +5800,7 @@
      "b": 67.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour Le Journal du dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
      "notice": 10252,
      "dates": "2-3 septembre 2026",
@@ -5810,7 +5810,7 @@
      "b": 66.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
      "notice": 10245,
      "dates": "26-28 août 2026",
@@ -5820,7 +5820,7 @@
      "b": 69.5
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
      "notice": 10242,
      "dates": "24-25 août 2026",
@@ -5830,7 +5830,7 @@
      "b": 67.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
      "notice": 10239,
      "dates": "18-19 août 2026",
@@ -5840,7 +5840,7 @@
      "b": 68.0
     },
     {
-     "pollster": "Cluster17",
+     "pollster": "Cluster17\npour Le Grand Continent",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
      "notice": 10246,
      "dates": "22-24 juillet 2026",
@@ -5850,7 +5850,7 @@
      "b": 61.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
      "notice": 10226,
      "dates": "9-10 juillet 2026",
@@ -5860,7 +5860,7 @@
      "b": 67.5
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI et Le Figaro",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
      "notice": 10222,
      "dates": "7-8 juillet 2026",
@@ -5870,7 +5870,7 @@
      "b": 70.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
      "notice": 10223,
      "dates": "7-8 juillet 2026",
@@ -5880,7 +5880,7 @@
      "b": 67.0
     },
     {
-     "pollster": "Cluster 17",
+     "pollster": "Cluster 17\npour Picardie Debout",
      "url": "https://www.commission-des-sondages.fr/files/notices/2024/avril/9753-pdt-ruffin-cluster-17-picardie-debout-21-avril-2024.pdf",
      "notice": 9753,
      "dates": "2-5 avril 2024",
@@ -5890,7 +5890,7 @@
      "b": 65.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour Valeurs actuelles",
      "url": "https://www.commission-des-sondages.fr/files/notices/2024/fevrier/9715-pdtielle-ifop-valeurs-actuelles-7-fevrier.pdf",
      "notice": 9715,
      "dates": "31 janvier - 1er février 2024",
@@ -5915,7 +5915,7 @@
    "label": "Glucksmann – Le Pen",
    "polls": [
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
      "notice": 10430,
      "dates": "10-11 décembre 2026",
@@ -5925,7 +5925,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
      "notice": 10423,
      "dates": "7-9 décembre 2026",
@@ -5935,7 +5935,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
      "notice": 10405,
      "dates": "27-30 novembre 2026",
@@ -5945,7 +5945,7 @@
      "b": 59.0
     },
     {
-     "pollster": "OpinonWay",
+     "pollster": "OpinonWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
      "notice": 10400,
      "dates": "25-26 novembre 2026",
@@ -5955,7 +5955,7 @@
      "b": 58.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
      "notice": 10382,
      "dates": "12-17 novembre 2026",
@@ -5965,7 +5965,7 @@
      "b": 58.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
      "notice": 10375,
      "dates": "12-13 novembre 2026",
@@ -5975,7 +5975,7 @@
      "b": 55.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
      "notice": 10371,
      "dates": "10-12 novembre 2026",
@@ -5985,7 +5985,7 @@
      "b": 58.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
      "notice": 10362,
      "dates": "3-5 novembre 2026",
@@ -5995,7 +5995,7 @@
      "b": 60.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
      "notice": 10333,
      "dates": "21-22 octobre 2026",
@@ -6005,7 +6005,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
      "notice": 10332,
      "dates": "19-21 octobre 2026",
@@ -6015,7 +6015,7 @@
      "b": 59.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
      "notice": 10327,
      "dates": "17-19 octobre 2026",
@@ -6025,7 +6025,7 @@
      "b": 57.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
      "notice": 10324,
      "dates": "14-16 octobre 2026",
@@ -6035,7 +6035,7 @@
      "b": 53.5
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
      "notice": 10323,
      "dates": "12-15 octobre 2026",
@@ -6045,7 +6045,7 @@
      "b": 55.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
      "notice": 10319,
      "dates": "13-14 octobre 2026",
@@ -6055,7 +6055,7 @@
      "b": 56.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
      "notice": 10270,
      "dates": "17-21 septembre 2026",
@@ -6065,7 +6065,7 @@
      "b": 59.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
      "notice": 10245,
      "dates": "26-28 août 2026",
@@ -6075,7 +6075,7 @@
      "b": 57.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
      "notice": 10242,
      "dates": "24-25 août 2026",
@@ -6085,7 +6085,7 @@
      "b": 55.0
     },
     {
-     "pollster": "Cluster17",
+     "pollster": "Cluster17\npour Le Grand Continent",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
      "notice": 10246,
      "dates": "22-24 juillet 2026",
@@ -6095,7 +6095,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
      "notice": 10226,
      "dates": "9-10 juillet 2026",
@@ -6120,7 +6120,7 @@
    "label": "Philippe – Le Pen",
    "polls": [
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
      "notice": 10430,
      "dates": "10-11 décembre 2026",
@@ -6130,7 +6130,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
      "notice": 10423,
      "dates": "7-9 décembre 2026",
@@ -6140,7 +6140,7 @@
      "b": 57.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
      "notice": 10405,
      "dates": "27-30 novembre 2026",
@@ -6150,7 +6150,7 @@
      "b": 57.0
     },
     {
-     "pollster": "OpinonWay",
+     "pollster": "OpinonWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
      "notice": 10400,
      "dates": "25-26 novembre 2026",
@@ -6160,7 +6160,7 @@
      "b": 59.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
      "notice": 10382,
      "dates": "12-17 novembre 2026",
@@ -6170,7 +6170,7 @@
      "b": 54.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
      "notice": 10375,
      "dates": "12-13 novembre 2026",
@@ -6180,7 +6180,7 @@
      "b": 55.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
      "notice": 10371,
      "dates": "10-12 novembre 2026",
@@ -6190,7 +6190,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
      "notice": 10362,
      "dates": "3-5 novembre 2026",
@@ -6200,7 +6200,7 @@
      "b": 58.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
      "notice": 10333,
      "dates": "21-22 octobre 2026",
@@ -6210,7 +6210,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
      "notice": 10332,
      "dates": "19-21 octobre 2026",
@@ -6220,7 +6220,7 @@
      "b": 57.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
      "notice": 10327,
      "dates": "17-19 octobre 2026",
@@ -6230,7 +6230,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
      "notice": 10324,
      "dates": "14-16 octobre 2026",
@@ -6240,7 +6240,7 @@
      "b": 52.5
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
      "notice": 10323,
      "dates": "12-15 octobre 2026",
@@ -6250,7 +6250,7 @@
      "b": 52.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
      "notice": 10319,
      "dates": "13-14 octobre 2026",
@@ -6260,7 +6260,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
      "notice": 10305,
      "dates": "5-8 octobre 2026",
@@ -6270,7 +6270,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
      "notice": 10277,
      "dates": "22-24 septembre 2026",
@@ -6280,7 +6280,7 @@
      "b": 57.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
      "notice": 10270,
      "dates": "17-21 septembre 2026",
@@ -6290,7 +6290,7 @@
      "b": 55.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
      "notice": 10260,
      "dates": "9-10 septembre 2026",
@@ -6300,7 +6300,7 @@
      "b": 55.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
      "notice": 10263,
      "dates": "8-10 septembre 2026",
@@ -6310,7 +6310,7 @@
      "b": 55.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour Le Journal du dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
      "notice": 10252,
      "dates": "2-3 septembre 2026",
@@ -6320,7 +6320,7 @@
      "b": 52.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
      "notice": 10245,
      "dates": "26-28 août 2026",
@@ -6330,7 +6330,7 @@
      "b": 52.5
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
      "notice": 10242,
      "dates": "24-25 août 2026",
@@ -6340,7 +6340,7 @@
      "b": 52.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
      "notice": 10239,
      "dates": "18-19 août 2026",
@@ -6350,7 +6350,7 @@
      "b": 55.0
     },
     {
-     "pollster": "Cluster17",
+     "pollster": "Cluster17\npour Le Grand Continent",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
      "notice": 10246,
      "dates": "22-24 juillet 2026",
@@ -6360,7 +6360,7 @@
      "b": 52.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
      "notice": 10226,
      "dates": "9-10 juillet 2026",
@@ -6370,7 +6370,7 @@
      "b": 52.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI et Le Figaro",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
      "notice": 10222,
      "dates": "7-8 juillet 2026",
@@ -6380,7 +6380,7 @@
      "b": 54.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
      "notice": 10223,
      "dates": "7-8 juillet 2026",
@@ -6390,7 +6390,7 @@
      "b": 51.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
      "notice": 10166,
      "dates": "25-27 mars 2026",
@@ -6400,7 +6400,7 @@
      "b": 47.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour Hexagone",
      "url": "https://www.commission-des-sondages.fr/files/notices/2025/mai/9930-pres-ifop-hexagone-5-mai.pdf",
      "notice": 9930,
      "dates": "29-30 avril 2025",
@@ -6410,7 +6410,7 @@
      "b": 48.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour Le Figaro Magazine et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2024/avril/9766-pdt-ifop-le-figaro-magazine-26-04.pdf",
      "notice": 9766,
      "dates": "16-18 avril 2024",
@@ -6420,7 +6420,7 @@
      "b": 51.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour Valeurs actuelles",
      "url": "https://www.commission-des-sondages.fr/files/notices/2024/fevrier/9715-pdtielle-ifop-valeurs-actuelles-7-fevrier.pdf",
      "notice": 9715,
      "dates": "31 janvier - 1er février 2024",
@@ -6445,7 +6445,7 @@
    "label": "Lisnard – Le Pen",
    "polls": [
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
      "notice": 10430,
      "dates": "10-11 décembre 2026",
@@ -6455,7 +6455,7 @@
      "b": 49.5
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
      "notice": 10423,
      "dates": "7-9 décembre 2026",
@@ -6465,7 +6465,7 @@
      "b": 50.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6, RTL et L'Express",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
      "notice": 10414,
      "dates": "2-3 décembre 2026",
@@ -6475,7 +6475,7 @@
      "b": 50.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
      "notice": 10405,
      "dates": "27-30 novembre 2026",
@@ -6485,7 +6485,7 @@
      "b": 53.0
     },
     {
-     "pollster": "OpinonWay",
+     "pollster": "OpinonWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
      "notice": 10400,
      "dates": "25-26 novembre 2026",
@@ -6510,7 +6510,7 @@
    "label": "Attal – Le Pen",
    "polls": [
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
      "notice": 10405,
      "dates": "27-30 novembre 2026",
@@ -6520,7 +6520,7 @@
      "b": 60.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
      "notice": 10382,
      "dates": "12-17 novembre 2026",
@@ -6530,7 +6530,7 @@
      "b": 55.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
      "notice": 10327,
      "dates": "17-19 octobre 2026",
@@ -6540,7 +6540,7 @@
      "b": 58.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
      "notice": 10323,
      "dates": "12-15 octobre 2026",
@@ -6550,7 +6550,7 @@
      "b": 55.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
      "notice": 10270,
      "dates": "17-21 septembre 2026",
@@ -6560,7 +6560,7 @@
      "b": 57.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
      "notice": 10263,
      "dates": "8-10 septembre 2026",
@@ -6570,7 +6570,7 @@
      "b": 56.0
     },
     {
-     "pollster": "OpinionWay",
+     "pollster": "OpinionWay\npour Le Journal du dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
      "notice": 10252,
      "dates": "2-3 septembre 2026",
@@ -6580,7 +6580,7 @@
      "b": 55.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
      "notice": 10245,
      "dates": "26-28 août 2026",
@@ -6590,7 +6590,7 @@
      "b": 57.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
      "notice": 10242,
      "dates": "24-25 août 2026",
@@ -6600,7 +6600,7 @@
      "b": 54.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
      "notice": 10239,
      "dates": "18-19 août 2026",
@@ -6610,7 +6610,7 @@
      "b": 57.0
     },
     {
-     "pollster": "Cluster17",
+     "pollster": "Cluster17\npour Le Grand Continent",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
      "notice": 10246,
      "dates": "22-24 juillet 2026",
@@ -6620,7 +6620,7 @@
      "b": 56.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
      "notice": 10226,
      "dates": "9-10 juillet 2026",
@@ -6630,7 +6630,7 @@
      "b": 54.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI et Le Figaro",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
      "notice": 10222,
      "dates": "7-8 juillet 2026",
@@ -6640,7 +6640,7 @@
      "b": 55.0
     },
     {
-     "pollster": "Harris",
+     "pollster": "Harris\npour M6 et RTL",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
      "notice": 10223,
      "dates": "7-8 juillet 2026",
@@ -6650,7 +6650,7 @@
      "b": 55.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
      "notice": 10166,
      "dates": "25-27 mars 2026",
@@ -6660,7 +6660,7 @@
      "b": 51.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour Le Figaro Magazine et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2024/avril/9766-pdt-ifop-le-figaro-magazine-26-04.pdf",
      "notice": 9766,
      "dates": "16-18 avril 2024",
@@ -6670,7 +6670,7 @@
      "b": 53.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour Valeurs actuelles",
      "url": "https://www.commission-des-sondages.fr/files/notices/2024/fevrier/9715-pdtielle-ifop-valeurs-actuelles-7-fevrier.pdf",
      "notice": 9715,
      "dates": "31 janvier - 1er février 2024",
@@ -6695,7 +6695,7 @@
    "label": "Mélenchon – Philippe",
    "polls": [
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
      "notice": 10382,
      "dates": "12-17 novembre 2026",
@@ -6705,7 +6705,7 @@
      "b": 61.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
      "notice": 10323,
      "dates": "12-15 octobre 2026",
@@ -6715,7 +6715,7 @@
      "b": 66.0
     },
     {
-     "pollster": "YouGov",
+     "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
      "notice": 10270,
      "dates": "17-21 septembre 2026",
@@ -6740,7 +6740,7 @@
    "label": "Retailleau – Le Pen",
    "polls": [
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
      "notice": 10405,
      "dates": "27-30 novembre 2026",
@@ -6750,7 +6750,7 @@
      "b": 61.0
     },
     {
-     "pollster": "Ifop",
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
      "notice": 10242,
      "dates": "24-25 août 2026",
@@ -6760,7 +6760,7 @@
      "b": 58.0
     },
     {
-     "pollster": "Cluster17",
+     "pollster": "Cluster17\npour Le Grand Continent",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
      "notice": 10246,
      "dates": "22-24 juillet 2026",
@@ -6770,7 +6770,7 @@
      "b": 57.0
     },
     {
-     "pollster": "Elabe",
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
      "notice": 10226,
      "dates": "9-10 juillet 2026",
