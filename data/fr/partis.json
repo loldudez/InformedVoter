@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-19T14:23+00:00",
+ "updated": "2026-12-20T05:11+00:00",
  "parties": [
   {
    "abbr": "LFI",
    "name": "La France insoumise",
    "en": "France Unbowed",
    "article": "La France insoumise",
-   "revid": 242369906,
+   "revid": 242487479,
    "leaders": [
     {
      "role": "Coordinateur",
@@ -49,7 +49,7 @@
    "name": "Parti communiste français",
    "en": "French Communist Party",
    "article": "Parti communiste français",
-   "revid": 242436813,
+   "revid": 242489508,
    "leaders": [
     {
      "role": "Secrétaire national",
@@ -88,7 +88,7 @@
    "name": "Les Écologistes",
    "en": "The Ecologists",
    "article": "Les Écologistes",
-   "revid": 242388087,
+   "revid": 242460338,
    "leaders": [
     {
      "role": "Secrétaire nationale",
@@ -168,7 +168,7 @@
    "name": "Place publique",
    "en": "Public Place",
    "article": "Place publique (parti politique)",
-   "revid": 242157805,
+   "revid": 242479154,
    "leaders": [
     {
      "role": "Coprésidents",
@@ -220,7 +220,7 @@
    "name": "Renaissance",
    "en": "Renaissance",
    "article": "Renaissance (parti)",
-   "revid": 242435103,
+   "revid": 242492539,
    "leaders": [
     {
      "role": "Secrétaire général",
@@ -300,7 +300,7 @@
    "name": "Horizons",
    "en": "Horizons",
    "article": "Horizons",
-   "revid": 241738774,
+   "revid": 242491165,
    "leaders": [
     {
      "role": "Président",
@@ -338,7 +338,7 @@
    "name": "Les Républicains",
    "en": "The Republicans",
    "article": "Les Républicains",
-   "revid": 241580360,
+   "revid": 242488285,
    "leaders": [
     {
      "role": "Président",
@@ -417,7 +417,7 @@
    "name": "Rassemblement national",
    "en": "National Rally",
    "article": "Rassemblement national",
-   "revid": 242170564,
+   "revid": 242491861,
    "leaders": [
     {
      "role": "Président",
@@ -460,7 +460,7 @@
    "name": "Reconquête",
    "en": "Reconquest",
    "article": "Reconquête (parti politique)",
-   "revid": 241605654,
+   "revid": 242489740,
    "leaders": [
     {
      "role": "Président",
