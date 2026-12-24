@@ -1,16 +1,16 @@
 {
  "meta": {
-  "updated": "2026-12-20T05:08+00:00",
+  "updated": "2026-12-24T06:09+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 242485464
+    "revid": 242640487
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242421972
+    "revid": 242626625
    }
   ],
   "windowDays": 30,
@@ -23,17 +23,21 @@
   "pollCheck": {
    "url": "https://www.commission-des-sondages.fr/notices/",
    "read": false,
-   "newest": 10433,
+   "newest": 10442,
    "missing": []
   },
   "checks": [
+   {
+    "fr": "Marine Tondelier est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
+    "en": "Marine Tondelier is a candidate (checked) but missing from Wikipedia’s list."
+   },
    {
     "fr": "franceinfo indique que Karim Bouamrane s’est retiré(e) : à vérifier.",
     "en": "franceinfo marks Karim Bouamrane as withdrawn: to check."
    },
    {
-    "fr": "Marine Tondelier est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
-    "en": "Marine Tondelier is a candidate (checked) but missing from Wikipedia’s list."
+    "fr": "Seul Wikipédia liste Pierre Legrand comme candidat(e) : à vérifier.",
+    "en": "Only Wikipédia lists Pierre Legrand as a candidate: to check."
    },
    {
     "fr": "La liste des notices de la Commission des sondages n’a pas pu être lue : pas de recoupement des sondages aujourd’hui.",
@@ -42,8 +46,8 @@
   ]
  },
  "rounds": {
-  "r1": "2027-04-18",
-  "r2": "2027-05-02"
+  "r1": "2027-04-11",
+  "r2": "2027-04-25"
  },
  "parties": {
   "LO": "Lutte ouvrière",
@@ -181,7 +185,7 @@
    "name": "Olivier Becht",
    "short": "Becht",
    "party": null,
-   "partyName": "Extrême centre",
+   "partyName": "Divers centre",
    "declared": true,
    "status": "declared",
    "statusSource": {
@@ -349,7 +353,7 @@
    "name": "Selma Labib",
    "short": "Labib",
    "party": null,
-   "partyName": "Nouveau Parti anticapitaliste",
+   "partyName": "Nouveau Parti anticapitaliste - Révolutionnaires",
    "declared": true,
    "status": "declared",
    "statusSource": {
@@ -391,6 +395,22 @@
     "license": "FAL",
     "licenseUrl": "http://artlibre.org/licence/lal/en"
    }
+  },
+  {
+   "id": "pierre-legrand",
+   "article": "Pierre Legrand",
+   "name": "Pierre Legrand",
+   "short": "Legrand",
+   "party": null,
+   "partyName": "Citoyens souverains",
+   "declared": false,
+   "status": "unconfirmed",
+   "statusSource": null,
+   "statusNote": null,
+   "wiki": false,
+   "role": "",
+   "slogan": "",
+   "photo": null
   },
   {
    "id": "marine-le-pen",
@@ -729,27 +749,6 @@
    }
   },
   {
-   "id": "erwan-rohou",
-   "article": "Erwan Rohou",
-   "name": "Erwan Rohou",
-   "short": "Rohou",
-   "party": null,
-   "partyName": "Mouvement écologiste indépendant",
-   "declared": true,
-   "status": "declared",
-   "statusSource": {
-    "outlet": "RCF Alsace",
-    "title": "Présidentielles : le Mouvement Écologiste indépendant lance sa campagne depuis Strasbourg",
-    "url": "https://www.rcf.fr/articles/actualite/presidentielles-le-mouvement-ecologiste-independant-lance-sa-campagne-a",
-    "date": "2026-09-11"
-   },
-   "statusNote": null,
-   "wiki": false,
-   "role": "Trésorier du MEI",
-   "slogan": "L’avenir du vivant",
-   "photo": null
-  },
-  {
    "id": "fabien-roussel",
    "article": "Fabien Roussel",
    "name": "Fabien Roussel",
@@ -949,6 +948,27 @@
    "statusNote": null,
    "wiki": false,
    "role": "Ancien officier de marine",
+   "slogan": "",
+   "photo": null
+  },
+  {
+   "id": "erwan-rohou",
+   "article": "Erwan Rohou",
+   "name": "Erwan Rohou",
+   "short": "Rohou",
+   "party": null,
+   "partyName": "Mouvement écologiste indépendant",
+   "declared": true,
+   "status": "declared",
+   "statusSource": {
+    "outlet": "RCF Alsace",
+    "title": "Présidentielles : le Mouvement Écologiste indépendant lance sa campagne depuis Strasbourg",
+    "url": "https://www.rcf.fr/articles/actualite/presidentielles-le-mouvement-ecologiste-independant-lance-sa-campagne-a",
+    "date": "2026-09-11"
+   },
+   "statusNote": null,
+   "wiki": false,
+   "role": "Trésorier du Mouvement écologiste indépendant",
    "slogan": "",
    "photo": null
   },
@@ -1385,99 +1405,99 @@
  ],
  "r1": {
   "average": {
-   "from": "2026-11-17",
-   "to": "2026-12-15",
-   "polls": 12,
+   "from": "2026-11-19",
+   "to": "2026-12-17",
+   "polls": 14,
    "candidates": [
     {
-     "avg": 32.5,
+     "avg": 32.4,
      "lo": 30.5,
      "hi": 36.0,
-     "polls": 12,
+     "polls": 14,
      "id": "marine-le-pen"
     },
     {
-     "avg": 18.4,
-     "lo": 16.0,
+     "avg": 18.3,
+     "lo": 15.0,
      "hi": 21.0,
-     "polls": 12,
+     "polls": 14,
      "id": "jean-luc-melenchon"
     },
     {
-     "avg": 14.6,
-     "lo": 9.5,
+     "avg": 15.6,
+     "lo": 11.0,
      "hi": 18.5,
-     "polls": 12,
+     "polls": 14,
      "id": "david-lisnard"
     },
     {
-     "avg": 11.6,
+     "avg": 11.7,
      "lo": 10.0,
      "hi": 14.25,
-     "polls": 12,
+     "polls": 14,
      "id": "raphael-glucksmann"
     },
     {
-     "avg": 8.5,
-     "lo": 7.0,
+     "avg": 8.2,
+     "lo": 6.5,
      "hi": 10.25,
-     "polls": 12,
+     "polls": 14,
      "id": "edouard-philippe"
     },
     {
-     "avg": 4.4,
-     "lo": 2.0,
-     "hi": 8.0,
-     "polls": 12,
-     "id": "bruno-retailleau"
-    },
-    {
-     "avg": 4.3,
+     "avg": 4.2,
      "lo": 2.0,
      "hi": 8.25,
-     "polls": 12,
+     "polls": 14,
      "id": "gabriel-attal"
     },
     {
-     "avg": 3.2,
+     "avg": 4.0,
+     "lo": 2.0,
+     "hi": 8.0,
+     "polls": 14,
+     "id": "bruno-retailleau"
+    },
+    {
+     "avg": 3.3,
      "lo": 2.0,
      "hi": 4.0,
-     "polls": 12,
+     "polls": 14,
      "id": "eric-zemmour"
     },
     {
      "avg": 2.3,
-     "lo": 2.0,
+     "lo": 1.75,
      "hi": 3.5,
-     "polls": 12,
+     "polls": 14,
      "id": "dominique-de-villepin"
     },
     {
-     "avg": 1.9,
-     "lo": 1.0,
-     "hi": 4.5,
-     "polls": 11,
-     "id": "marine-tondelier"
-    },
-    {
-     "avg": 1.8,
+     "avg": 2.0,
      "lo": 1.0,
      "hi": 3.0,
-     "polls": 12,
+     "polls": 14,
      "id": "fabien-roussel"
     },
     {
      "avg": 1.8,
      "lo": 1.0,
      "hi": 3.25,
-     "polls": 12,
+     "polls": 14,
      "id": "nicolas-dupont-aignan"
     },
     {
-     "avg": 1.8,
+     "avg": 1.7,
+     "lo": 1.0,
+     "hi": 3.0,
+     "polls": 11,
+     "id": "marine-tondelier"
+    },
+    {
+     "avg": 1.6,
      "lo": 0.5,
      "hi": 4.0,
-     "polls": 12,
+     "polls": 14,
      "id": "teddy-riner"
     },
     {
@@ -1488,22 +1508,133 @@
      "id": "francois-asselineau"
     },
     {
-     "avg": 1.3,
+     "avg": 1.2,
      "lo": 1.0,
      "hi": 2.0,
-     "polls": 5,
+     "polls": 7,
      "id": "natacha-polony"
     },
     {
      "avg": 0.8,
-     "lo": 0.5,
-     "hi": 1.0,
-     "polls": 12,
+     "lo": 0.25,
+     "hi": 1.5,
+     "polls": 14,
      "id": "nathalie-arthaud"
     }
    ]
   },
   "polls": [
+   {
+    "pollster": "Harris\npour M6, RTL et L'Express",
+    "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
+    "notice": 10442,
+    "dates": "15-17 décembre 2026",
+    "end": "2026-12-17",
+    "n": 2059,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 1.0,
+      "raphael-glucksmann": 10.0,
+      "gabriel-attal": 5.0,
+      "edouard-philippe": 6.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 3.0,
+      "david-lisnard": 17.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 31.0,
+      "eric-zemmour": 3.0,
+      "teddy-riner": 1.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 2.0,
+      "raphael-glucksmann": 10.0,
+      "edouard-philippe": 8.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 3.0,
+      "david-lisnard": 18.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 31.0,
+      "eric-zemmour": 4.0,
+      "teddy-riner": 1.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 18.0,
+      "fabien-roussel": 2.0,
+      "raphael-glucksmann": 11.0,
+      "gabriel-attal": 6.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 18.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 4.0,
+      "teddy-riner": 1.0
+     }
+    ]
+   },
+   {
+    "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+    "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
+    "notice": 10434,
+    "dates": "14-16 décembre 2026",
+    "end": "2026-12-16",
+    "n": 1605,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 19.0,
+      "fabien-roussel": 2.0,
+      "raphael-glucksmann": 11.5,
+      "gabriel-attal": 3.0,
+      "edouard-philippe": 6.0,
+      "dominique-de-villepin": 1.5,
+      "bruno-retailleau": 2.5,
+      "david-lisnard": 17.0,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 31.5,
+      "eric-zemmour": 2.5,
+      "teddy-riner": 1.0,
+      "natacha-polony": 1.0
+     },
+     {
+      "nathalie-arthaud": 0.0,
+      "jean-luc-melenchon": 20.0,
+      "fabien-roussel": 2.5,
+      "raphael-glucksmann": 12.0,
+      "edouard-philippe": 8.0,
+      "dominique-de-villepin": 2.0,
+      "david-lisnard": 18.5,
+      "nicolas-dupont-aignan": 1.0,
+      "marine-le-pen": 33.0,
+      "eric-zemmour": 3.0
+     },
+     {
+      "nathalie-arthaud": 0.5,
+      "jean-luc-melenchon": 21.5,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 15.5,
+      "edouard-philippe": 16.5,
+      "nicolas-dupont-aignan": 2.5,
+      "marine-le-pen": 35.5,
+      "eric-zemmour": 5.0
+     },
+     {
+      "nathalie-arthaud": 0.0,
+      "jean-luc-melenchon": 21.5,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 15.0,
+      "david-lisnard": 23.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 33.0,
+      "eric-zemmour": 2.5
+     }
+    ]
+   },
    {
     "pollster": "OpinionWay\npour CNews",
     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
@@ -1526,6 +1657,96 @@
       "marine-le-pen": 32.0,
       "eric-zemmour": 2.0,
       "teddy-riner": 1.0
+     }
+    ]
+   },
+   {
+    "pollster": "YouGov\npour Le HuffPost",
+    "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+    "notice": 10436,
+    "dates": "9-15 décembre 2026",
+    "end": "2026-12-15",
+    "n": 1045,
+    "scenarios": [
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 13.0,
+      "fabien-roussel": 2.0,
+      "marine-tondelier": 2.0,
+      "raphael-glucksmann": 12.0,
+      "gabriel-attal": 3.0,
+      "edouard-philippe": 6.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 14.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 32.0,
+      "eric-zemmour": 4.0,
+      "teddy-riner": 1.0,
+      "natacha-polony": 1.0
+     },
+     {
+      "nathalie-arthaud": 2.0,
+      "jean-luc-melenchon": 14.0,
+      "fabien-roussel": 3.0,
+      "marine-tondelier": 2.0,
+      "raphael-glucksmann": 12.0,
+      "edouard-philippe": 7.0,
+      "dominique-de-villepin": 4.0,
+      "david-lisnard": 17.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 33.0,
+      "eric-zemmour": 4.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 16.0,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 14.0,
+      "dominique-de-villepin": 5.0,
+      "david-lisnard": 20.0,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 35.0,
+      "eric-zemmour": 4.0
+     },
+     {
+      "nathalie-arthaud": 2.0,
+      "jean-luc-melenchon": 16.0,
+      "fabien-roussel": 3.0,
+      "raphael-glucksmann": 15.0,
+      "edouard-philippe": 12.0,
+      "dominique-de-villepin": 5.0,
+      "nicolas-dupont-aignan": 4.0,
+      "marine-le-pen": 39.0,
+      "eric-zemmour": 5.0
+     },
+     {
+      "nathalie-arthaud": 1.0,
+      "jean-luc-melenchon": 15.0,
+      "fabien-roussel": 3.0,
+      "marine-tondelier": 3.0,
+      "raphael-glucksmann": 12.0,
+      "gabriel-attal": 5.0,
+      "dominique-de-villepin": 3.0,
+      "david-lisnard": 18.0,
+      "nicolas-dupont-aignan": 2.0,
+      "marine-le-pen": 34.0,
+      "eric-zemmour": 4.0
+     },
+     {
+      "nathalie-arthaud": 2.0,
+      "jean-luc-melenchon": 15.0,
+      "fabien-roussel": 3.0,
+      "marine-tondelier": 2.0,
+      "raphael-glucksmann": 12.0,
+      "gabriel-attal": 4.0,
+      "edouard-philippe": 5.0,
+      "dominique-de-villepin": 2.0,
+      "bruno-retailleau": 4.0,
+      "david-lisnard": 15.0,
+      "nicolas-dupont-aignan": 3.0,
+      "marine-le-pen": 31.0,
+      "eric-zemmour": 3.0
      }
     ]
    },
@@ -5616,6 +5837,26 @@
    "label": "Mélenchon – Le Pen",
    "polls": [
     {
+     "pollster": "Harris\npour M6, RTL et L'Express",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
+     "notice": 10442,
+     "dates": "15-17 décembre 2026",
+     "end": "2026-12-17",
+     "n": 2059,
+     "a": 34.0,
+     "b": 66.0
+    },
+    {
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
+     "notice": 10434,
+     "dates": "14-16 décembre 2026",
+     "end": "2026-12-16",
+     "n": 1605,
+     "a": 34.0,
+     "b": 66.0
+    },
+    {
      "pollster": "OpinonWay\npour CNews",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
      "notice": 10433,
@@ -5624,6 +5865,16 @@
      "n": 1001,
      "a": 32.0,
      "b": 68.0
+    },
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+     "notice": 10436,
+     "dates": "9-15 décembre 2026",
+     "end": "2026-12-15",
+     "n": 1045,
+     "a": 33.0,
+     "b": 67.0
     },
     {
      "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
@@ -5937,11 +6188,351 @@
     }
    ],
    "average": {
-    "a": 32.9,
-    "b": 67.1,
+    "a": 32.8,
+    "b": 67.2,
+    "polls": 10,
+    "from": "2026-11-19",
+    "to": "2026-12-17"
+   }
+  },
+  {
+   "id": "david-lisnard--marine-le-pen",
+   "a": "david-lisnard",
+   "b": "marine-le-pen",
+   "label": "Lisnard – Le Pen",
+   "polls": [
+    {
+     "pollster": "Harris\npour M6, RTL et L'Express",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
+     "notice": 10442,
+     "dates": "15-17 décembre 2026",
+     "end": "2026-12-17",
+     "n": 2059,
+     "a": 50.0,
+     "b": 50.0
+    },
+    {
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
+     "notice": 10434,
+     "dates": "14-16 décembre 2026",
+     "end": "2026-12-16",
+     "n": 1605,
+     "a": 49.0,
+     "b": 51.0
+    },
+    {
+     "pollster": "OpinonWay\npour CNews",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
+     "notice": 10433,
+     "dates": "14-15 décembre 2026",
+     "end": "2026-12-15",
+     "n": 1001,
+     "a": 51.0,
+     "b": 49.0
+    },
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+     "notice": 10436,
+     "dates": "9-15 décembre 2026",
+     "end": "2026-12-15",
+     "n": 1045,
+     "a": 47.0,
+     "b": 53.0
+    },
+    {
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
+     "notice": 10430,
+     "dates": "10-11 décembre 2026",
+     "end": "2026-12-11",
+     "n": 1420,
+     "a": 50.5,
+     "b": 49.5
+    },
+    {
+     "pollster": "Ifop\npour LCI et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
+     "notice": 10423,
+     "dates": "7-9 décembre 2026",
+     "end": "2026-12-09",
+     "n": 1884,
+     "a": 50.0,
+     "b": 50.0
+    },
+    {
+     "pollster": "Harris\npour M6, RTL et L'Express",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
+     "notice": 10414,
+     "dates": "2-3 décembre 2026",
+     "end": "2026-12-03",
+     "n": 2103,
+     "a": 50.0,
+     "b": 50.0
+    },
+    {
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+     "notice": 10405,
+     "dates": "27-30 novembre 2026",
+     "end": "2026-11-30",
+     "n": 1694,
+     "a": 47.0,
+     "b": 53.0
+    },
+    {
+     "pollster": "OpinonWay\npour CNews",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+     "notice": 10400,
+     "dates": "25-26 novembre 2026",
+     "end": "2026-11-26",
+     "n": 912,
+     "a": 45.0,
+     "b": 55.0
+    }
+   ],
+   "average": {
+    "a": 48.8,
+    "b": 51.2,
+    "polls": 9,
+    "from": "2026-11-26",
+    "to": "2026-12-17"
+   }
+  },
+  {
+   "id": "raphael-glucksmann--marine-le-pen",
+   "a": "raphael-glucksmann",
+   "b": "marine-le-pen",
+   "label": "Glucksmann – Le Pen",
+   "polls": [
+    {
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
+     "notice": 10434,
+     "dates": "14-16 décembre 2026",
+     "end": "2026-12-16",
+     "n": 1605,
+     "a": 45.0,
+     "b": 55.0
+    },
+    {
+     "pollster": "OpinonWay\npour CNews",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
+     "notice": 10433,
+     "dates": "14-15 décembre 2026",
+     "end": "2026-12-15",
+     "n": 1001,
+     "a": 45.0,
+     "b": 55.0
+    },
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+     "notice": 10436,
+     "dates": "9-15 décembre 2026",
+     "end": "2026-12-15",
+     "n": 1045,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
+     "notice": 10430,
+     "dates": "10-11 décembre 2026",
+     "end": "2026-12-11",
+     "n": 1420,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Ifop\npour LCI et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
+     "notice": 10423,
+     "dates": "7-9 décembre 2026",
+     "end": "2026-12-09",
+     "n": 1884,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+     "notice": 10405,
+     "dates": "27-30 novembre 2026",
+     "end": "2026-11-30",
+     "n": 1694,
+     "a": 41.0,
+     "b": 59.0
+    },
+    {
+     "pollster": "OpinonWay\npour CNews",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+     "notice": 10400,
+     "dates": "25-26 novembre 2026",
+     "end": "2026-11-26",
+     "n": 912,
+     "a": 42.0,
+     "b": 58.0
+    },
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+     "notice": 10382,
+     "dates": "12-17 novembre 2026",
+     "end": "2026-11-17",
+     "n": 952,
+     "a": 42.0,
+     "b": 58.0
+    },
+    {
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+     "notice": 10375,
+     "dates": "12-13 novembre 2026",
+     "end": "2026-11-13",
+     "n": 1500,
+     "a": 45.0,
+     "b": 55.0
+    },
+    {
+     "pollster": "OpinionWay\npour CNews",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+     "notice": 10371,
+     "dates": "10-12 novembre 2026",
+     "end": "2026-11-12",
+     "n": 964,
+     "a": 42.0,
+     "b": 58.0
+    },
+    {
+     "pollster": "Harris\npour M6 et RTL",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+     "notice": 10362,
+     "dates": "3-5 novembre 2026",
+     "end": "2026-11-05",
+     "n": 2101,
+     "a": 40.0,
+     "b": 60.0
+    },
+    {
+     "pollster": "OpinionWay\npour CNews",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
+     "notice": 10333,
+     "dates": "21-22 octobre 2026",
+     "end": "2026-10-22",
+     "n": 973,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Harris\npour M6 et RTL",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+     "notice": 10332,
+     "dates": "19-21 octobre 2026",
+     "end": "2026-10-21",
+     "n": 2094,
+     "a": 41.0,
+     "b": 59.0
+    },
+    {
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+     "notice": 10327,
+     "dates": "17-19 octobre 2026",
+     "end": "2026-10-19",
+     "n": 2081,
+     "a": 43.0,
+     "b": 57.0
+    },
+    {
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+     "notice": 10324,
+     "dates": "14-16 octobre 2026",
+     "end": "2026-10-16",
+     "n": 1701,
+     "a": 46.5,
+     "b": 53.5
+    },
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+     "notice": 10323,
+     "dates": "12-15 octobre 2026",
+     "end": "2026-10-15",
+     "n": 1094,
+     "a": 45.0,
+     "b": 55.0
+    },
+    {
+     "pollster": "OpinionWay\npour CNews",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+     "notice": 10319,
+     "dates": "13-14 octobre 2026",
+     "end": "2026-10-14",
+     "n": 1043,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+     "notice": 10270,
+     "dates": "17-21 septembre 2026",
+     "end": "2026-09-21",
+     "n": 1103,
+     "a": 41.0,
+     "b": 59.0
+    },
+    {
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+     "notice": 10245,
+     "dates": "26-28 août 2026",
+     "end": "2026-08-28",
+     "n": 1503,
+     "a": 43.0,
+     "b": 57.0
+    },
+    {
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+     "notice": 10242,
+     "dates": "24-25 août 2026",
+     "end": "2026-08-25",
+     "n": 1598,
+     "a": 45.0,
+     "b": 55.0
+    },
+    {
+     "pollster": "Cluster17\npour Le Grand Continent",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+     "notice": 10246,
+     "dates": "22-24 juillet 2026",
+     "end": "2026-07-24",
+     "n": 1506,
+     "a": 44.0,
+     "b": 56.0
+    },
+    {
+     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+     "notice": 10226,
+     "dates": "9-10 juillet 2026",
+     "end": "2026-07-10",
+     "n": 1503,
+     "a": 41.5,
+     "b": 58.5
+    }
+   ],
+   "average": {
+    "a": 43.4,
+    "b": 56.6,
     "polls": 8,
     "from": "2026-11-17",
-    "to": "2026-12-15"
+    "to": "2026-12-16"
    }
   },
   {
@@ -5950,6 +6541,26 @@
    "b": "marine-le-pen",
    "label": "Philippe – Le Pen",
    "polls": [
+    {
+     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
+     "notice": 10434,
+     "dates": "14-16 décembre 2026",
+     "end": "2026-12-16",
+     "n": 1605,
+     "a": 43.0,
+     "b": 57.0
+    },
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+     "notice": 10436,
+     "dates": "9-15 décembre 2026",
+     "end": "2026-12-15",
+     "n": 1045,
+     "a": 42.0,
+     "b": 58.0
+    },
     {
      "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
@@ -6262,301 +6873,11 @@
     }
    ],
    "average": {
-    "a": 43.7,
-    "b": 56.3,
+    "a": 43.1,
+    "b": 56.9,
     "polls": 7,
-    "from": "2026-11-12",
-    "to": "2026-12-11"
-   }
-  },
-  {
-   "id": "raphael-glucksmann--marine-le-pen",
-   "a": "raphael-glucksmann",
-   "b": "marine-le-pen",
-   "label": "Glucksmann – Le Pen",
-   "polls": [
-    {
-     "pollster": "OpinonWay\npour CNews",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
-     "notice": 10433,
-     "dates": "14-15 décembre 2026",
-     "end": "2026-12-15",
-     "n": 1001,
-     "a": 45.0,
-     "b": 55.0
-    },
-    {
-     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
-     "notice": 10430,
-     "dates": "10-11 décembre 2026",
-     "end": "2026-12-11",
-     "n": 1420,
-     "a": 44.0,
-     "b": 56.0
-    },
-    {
-     "pollster": "Ifop\npour LCI et Sud Radio",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
-     "notice": 10423,
-     "dates": "7-9 décembre 2026",
-     "end": "2026-12-09",
-     "n": 1884,
-     "a": 44.0,
-     "b": 56.0
-    },
-    {
-     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
-     "notice": 10405,
-     "dates": "27-30 novembre 2026",
-     "end": "2026-11-30",
-     "n": 1694,
-     "a": 41.0,
-     "b": 59.0
-    },
-    {
-     "pollster": "OpinonWay\npour CNews",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
-     "notice": 10400,
-     "dates": "25-26 novembre 2026",
-     "end": "2026-11-26",
-     "n": 912,
-     "a": 42.0,
-     "b": 58.0
-    },
-    {
-     "pollster": "YouGov\npour Le HuffPost",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-     "notice": 10382,
-     "dates": "12-17 novembre 2026",
-     "end": "2026-11-17",
-     "n": 952,
-     "a": 42.0,
-     "b": 58.0
-    },
-    {
-     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-     "notice": 10375,
-     "dates": "12-13 novembre 2026",
-     "end": "2026-11-13",
-     "n": 1500,
-     "a": 45.0,
-     "b": 55.0
-    },
-    {
-     "pollster": "OpinionWay\npour CNews",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
-     "notice": 10371,
-     "dates": "10-12 novembre 2026",
-     "end": "2026-11-12",
-     "n": 964,
-     "a": 42.0,
-     "b": 58.0
-    },
-    {
-     "pollster": "Harris\npour M6 et RTL",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-     "notice": 10362,
-     "dates": "3-5 novembre 2026",
-     "end": "2026-11-05",
-     "n": 2101,
-     "a": 40.0,
-     "b": 60.0
-    },
-    {
-     "pollster": "OpinionWay\npour CNews",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
-     "notice": 10333,
-     "dates": "21-22 octobre 2026",
-     "end": "2026-10-22",
-     "n": 973,
-     "a": 44.0,
-     "b": 56.0
-    },
-    {
-     "pollster": "Harris\npour M6 et RTL",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-     "notice": 10332,
-     "dates": "19-21 octobre 2026",
-     "end": "2026-10-21",
-     "n": 2094,
-     "a": 41.0,
-     "b": 59.0
-    },
-    {
-     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-     "notice": 10327,
-     "dates": "17-19 octobre 2026",
-     "end": "2026-10-19",
-     "n": 2081,
-     "a": 43.0,
-     "b": 57.0
-    },
-    {
-     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-     "notice": 10324,
-     "dates": "14-16 octobre 2026",
-     "end": "2026-10-16",
-     "n": 1701,
-     "a": 46.5,
-     "b": 53.5
-    },
-    {
-     "pollster": "YouGov\npour Le HuffPost",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-     "notice": 10323,
-     "dates": "12-15 octobre 2026",
-     "end": "2026-10-15",
-     "n": 1094,
-     "a": 45.0,
-     "b": 55.0
-    },
-    {
-     "pollster": "OpinionWay\npour CNews",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
-     "notice": 10319,
-     "dates": "13-14 octobre 2026",
-     "end": "2026-10-14",
-     "n": 1043,
-     "a": 44.0,
-     "b": 56.0
-    },
-    {
-     "pollster": "YouGov\npour Le HuffPost",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-     "notice": 10270,
-     "dates": "17-21 septembre 2026",
-     "end": "2026-09-21",
-     "n": 1103,
-     "a": 41.0,
-     "b": 59.0
-    },
-    {
-     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-     "notice": 10245,
-     "dates": "26-28 août 2026",
-     "end": "2026-08-28",
-     "n": 1503,
-     "a": 43.0,
-     "b": 57.0
-    },
-    {
-     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-     "notice": 10242,
-     "dates": "24-25 août 2026",
-     "end": "2026-08-25",
-     "n": 1598,
-     "a": 45.0,
-     "b": 55.0
-    },
-    {
-     "pollster": "Cluster17\npour Le Grand Continent",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-     "notice": 10246,
-     "dates": "22-24 juillet 2026",
-     "end": "2026-07-24",
-     "n": 1506,
-     "a": 44.0,
-     "b": 56.0
-    },
-    {
-     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-     "notice": 10226,
-     "dates": "9-10 juillet 2026",
-     "end": "2026-07-10",
-     "n": 1503,
-     "a": 41.5,
-     "b": 58.5
-    }
-   ],
-   "average": {
-    "a": 43.0,
-    "b": 57.0,
-    "polls": 6,
     "from": "2026-11-17",
-    "to": "2026-12-15"
-   }
-  },
-  {
-   "id": "david-lisnard--marine-le-pen",
-   "a": "david-lisnard",
-   "b": "marine-le-pen",
-   "label": "Lisnard – Le Pen",
-   "polls": [
-    {
-     "pollster": "OpinonWay\npour CNews",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
-     "notice": 10433,
-     "dates": "14-15 décembre 2026",
-     "end": "2026-12-15",
-     "n": 1001,
-     "a": 51.0,
-     "b": 49.0
-    },
-    {
-     "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf",
-     "notice": 10430,
-     "dates": "10-11 décembre 2026",
-     "end": "2026-12-11",
-     "n": 1420,
-     "a": 50.5,
-     "b": 49.5
-    },
-    {
-     "pollster": "Ifop\npour LCI et Sud Radio",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
-     "notice": 10423,
-     "dates": "7-9 décembre 2026",
-     "end": "2026-12-09",
-     "n": 1884,
-     "a": 50.0,
-     "b": 50.0
-    },
-    {
-     "pollster": "Harris\npour M6, RTL et L'Express",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
-     "notice": 10414,
-     "dates": "2-3 décembre 2026",
-     "end": "2026-12-03",
-     "n": 2103,
-     "a": 50.0,
-     "b": 50.0
-    },
-    {
-     "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
-     "notice": 10405,
-     "dates": "27-30 novembre 2026",
-     "end": "2026-11-30",
-     "n": 1694,
-     "a": 47.0,
-     "b": 53.0
-    },
-    {
-     "pollster": "OpinonWay\npour CNews",
-     "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
-     "notice": 10400,
-     "dates": "25-26 novembre 2026",
-     "end": "2026-11-26",
-     "n": 912,
-     "a": 45.0,
-     "b": 55.0
-    }
-   ],
-   "average": {
-    "a": 48.9,
-    "b": 51.1,
-    "polls": 6,
-    "from": "2026-11-26",
-    "to": "2026-12-15"
+    "to": "2026-12-16"
    }
   },
   {
@@ -6565,6 +6886,16 @@
    "b": "marine-le-pen",
    "label": "Attal – Le Pen",
    "polls": [
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+     "notice": 10436,
+     "dates": "9-15 décembre 2026",
+     "end": "2026-12-15",
+     "n": 1045,
+     "a": 40.0,
+     "b": 60.0
+    },
     {
      "pollster": "Ifop\npour LCI, Le Figaro et Sud Radio",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
@@ -6737,11 +7068,11 @@
     }
    ],
    "average": {
-    "a": 42.5,
-    "b": 57.5,
-    "polls": 2,
+    "a": 41.7,
+    "b": 58.3,
+    "polls": 3,
     "from": "2026-11-17",
-    "to": "2026-11-30"
+    "to": "2026-12-15"
    }
   },
   {
@@ -6750,6 +7081,16 @@
    "b": "edouard-philippe",
    "label": "Mélenchon – Philippe",
    "polls": [
+    {
+     "pollster": "YouGov\npour Le HuffPost",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+     "notice": 10436,
+     "dates": "9-15 décembre 2026",
+     "end": "2026-12-15",
+     "n": 1045,
+     "a": 38.0,
+     "b": 62.0
+    },
     {
      "pollster": "YouGov\npour Le HuffPost",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
@@ -6782,11 +7123,11 @@
     }
    ],
    "average": {
-    "a": 39.0,
-    "b": 61.0,
-    "polls": 1,
+    "a": 38.5,
+    "b": 61.5,
+    "polls": 2,
     "from": "2026-11-17",
-    "to": "2026-11-17"
+    "to": "2026-12-15"
    }
   },
   {
