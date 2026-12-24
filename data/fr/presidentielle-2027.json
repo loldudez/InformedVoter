@@ -1,11 +1,11 @@
 {
  "meta": {
-  "updated": "2026-12-24T06:09+00:00",
+  "updated": "2026-12-24T21:28+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 242640487
+    "revid": 242655905
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
@@ -18,7 +18,7 @@
   "crossCheck": {
    "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
    "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
-   "read": true
+   "read": false
   },
   "pollCheck": {
    "url": "https://www.commission-des-sondages.fr/notices/",
@@ -28,16 +28,20 @@
   },
   "checks": [
    {
+    "fr": "Nouveau candidat : Pierre Legrand. À vérifier et à ajouter à candidats_2027.py avec sa source.",
+    "en": "New candidate: Pierre Legrand. Check and add to candidats_2027.py with a source."
+   },
+   {
+    "fr": "Karim Bouamrane est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
+    "en": "Karim Bouamrane is a candidate (checked) but missing from Wikipedia’s list."
+   },
+   {
     "fr": "Marine Tondelier est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
     "en": "Marine Tondelier is a candidate (checked) but missing from Wikipedia’s list."
    },
    {
-    "fr": "franceinfo indique que Karim Bouamrane s’est retiré(e) : à vérifier.",
-    "en": "franceinfo marks Karim Bouamrane as withdrawn: to check."
-   },
-   {
-    "fr": "Seul Wikipédia liste Pierre Legrand comme candidat(e) : à vérifier.",
-    "en": "Only Wikipédia lists Pierre Legrand as a candidate: to check."
+    "fr": "La liste de franceinfo n’a pas pu être lue : pas de double vérification aujourd’hui.",
+    "en": "franceinfo’s list couldn’t be read: no cross-check today."
    },
    {
     "fr": "La liste des notices de la Commission des sondages n’a pas pu être lue : pas de recoupement des sondages aujourd’hui.",
@@ -403,8 +407,8 @@
    "short": "Legrand",
    "party": null,
    "partyName": "Citoyens souverains",
-   "declared": false,
-   "status": "unconfirmed",
+   "declared": true,
+   "status": "declared",
    "statusSource": null,
    "statusNote": null,
    "wiki": false,
@@ -1080,13 +1084,13 @@
    "short": "Bouamrane",
    "party": null,
    "partyName": null,
-   "declared": false,
-   "status": "withdrawn",
+   "declared": true,
+   "status": "declared",
    "statusSource": {
-    "outlet": "franceinfo",
-    "title": "PORTRAITS. Qui sont les candidats (déjà) déclarés à l'élection présidentielle de 2027 ?",
-    "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
-    "date": "2026-11-25"
+    "outlet": "Le Figaro",
+    "title": "Présidentielle 2027 : «Je suis candidat», annonce le maire socialiste de Saint-Ouen Karim Bouamrane",
+    "url": "https://www.lefigaro.fr/politique/presidentielle-2027-je-suis-candidat-annonce-karim-bouamrane-ps-20260609",
+    "date": "2026-06-09"
    },
    "statusNote": null,
    "wiki": true,
@@ -1445,21 +1449,21 @@
      "id": "edouard-philippe"
     },
     {
-     "avg": 4.2,
+     "avg": 3.9,
      "lo": 2.0,
-     "hi": 8.25,
+     "hi": 6.0,
      "polls": 14,
      "id": "gabriel-attal"
     },
     {
-     "avg": 4.0,
+     "avg": 3.7,
      "lo": 2.0,
-     "hi": 8.0,
+     "hi": 7.0,
      "polls": 14,
      "id": "bruno-retailleau"
     },
     {
-     "avg": 3.3,
+     "avg": 3.2,
      "lo": 2.0,
      "hi": 4.0,
      "polls": 14,
@@ -1480,7 +1484,7 @@
      "id": "fabien-roussel"
     },
     {
-     "avg": 1.8,
+     "avg": 1.7,
      "lo": 1.0,
      "hi": 3.25,
      "polls": 14,
@@ -1520,6 +1524,13 @@
      "hi": 1.5,
      "polls": 14,
      "id": "nathalie-arthaud"
+    },
+    {
+     "avg": 0.2,
+     "lo": 0.0,
+     "hi": 0.5,
+     "polls": 2,
+     "id": "karim-bouamrane"
     }
    ]
   },
