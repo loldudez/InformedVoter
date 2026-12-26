@@ -1,16 +1,16 @@
 {
  "meta": {
-  "updated": "2026-12-25T15:51+00:00",
+  "updated": "2026-12-26T06:00+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Élection_présidentielle_française_de_2027",
-    "revid": 242668858
+    "revid": 242695325
    },
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242626625
+    "revid": 242685876
    }
   ],
   "windowDays": 30,
@@ -28,16 +28,16 @@
   },
   "checks": [
    {
+    "fr": "Karim Bouamrane est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
+    "en": "Karim Bouamrane is a candidate (checked) but missing from Wikipedia’s list."
+   },
+   {
     "fr": "Nouveau candidat : Pierre Legrand. À vérifier et à ajouter à candidats_2027.py avec sa source.",
     "en": "New candidate: Pierre Legrand. Check and add to candidats_2027.py with a source."
    },
    {
     "fr": "Marine Tondelier est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
     "en": "Marine Tondelier is a candidate (checked) but missing from Wikipedia’s list."
-   },
-   {
-    "fr": "Karim Bouamrane est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
-    "en": "Karim Bouamrane is a candidate (checked) but missing from Wikipedia’s list."
    },
    {
     "fr": "La liste de franceinfo n’a pas pu être lue : pas de double vérification aujourd’hui.",
@@ -5908,7 +5908,7 @@
      "b": 67.0
     },
     {
-     "pollster": "Harris\npour M6 et RTL",
+     "pollster": "Harris\npour M6, RTL et L'Express",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
      "notice": 10414,
      "dates": "2-3 décembre 2026",
@@ -5938,7 +5938,7 @@
      "b": 69.0
     },
     {
-     "pollster": "Harris\npour M6 et RTL",
+     "pollster": "Harris\npour M6, RTL et L'Express",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf",
      "notice": 10393,
      "dates": "18-19 novembre 2026",
@@ -6174,6 +6174,16 @@
      "dates": "7-8 juillet 2026",
      "end": "2026-07-08",
      "n": 1592,
+     "a": 33.0,
+     "b": 67.0
+    },
+    {
+     "pollster": "Harris\npour M6 et RTL",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+     "notice": 10192,
+     "dates": "25-27 mai 2026",
+     "end": "2026-05-27",
+     "n": 1744,
      "a": 33.0,
      "b": 67.0
     },
@@ -6843,6 +6853,16 @@
      "b": 51.0
     },
     {
+     "pollster": "Harris\npour M6 et RTL",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+     "notice": 10192,
+     "dates": "25-27 mai 2026",
+     "end": "2026-05-27",
+     "n": 1744,
+     "a": 48.0,
+     "b": 52.0
+    },
+    {
      "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
      "url": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
      "notice": 10166,
@@ -7046,6 +7066,16 @@
      "n": 1592,
      "a": 45.0,
      "b": 55.0
+    },
+    {
+     "pollster": "Harris\npour M6 et RTL",
+     "url": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+     "notice": 10192,
+     "dates": "25-27 mai 2026",
+     "end": "2026-05-27",
+     "n": 1744,
+     "a": 46.0,
+     "b": 54.0
     },
     {
      "pollster": "Elabe\npour BFM TV et La Tribune Dimanche",
