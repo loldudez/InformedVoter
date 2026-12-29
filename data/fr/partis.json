@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-28T19:09+00:00",
+ "updated": "2026-12-29T17:01+00:00",
  "parties": [
   {
    "abbr": "LFI",
    "name": "La France insoumise",
    "en": "France Unbowed",
    "article": "La France insoumise",
-   "revid": 242770000,
+   "revid": 242788781,
    "leaders": [
     {
      "role": "Coordinateur",
@@ -49,7 +49,7 @@
    "name": "Parti communiste français",
    "en": "French Communist Party",
    "article": "Parti communiste français",
-   "revid": 242489508,
+   "revid": 242792243,
    "leaders": [
     {
      "role": "Secrétaire national",
@@ -131,7 +131,7 @@
    "name": "Parti socialiste",
    "en": "Socialist Party",
    "article": "Parti socialiste (France)",
-   "revid": 242776688,
+   "revid": 242791570,
    "leaders": [
     {
      "role": "Premier secrétaire",
@@ -168,7 +168,7 @@
    "name": "Place publique",
    "en": "Public Place",
    "article": "Place publique (parti politique)",
-   "revid": 242765898,
+   "revid": 242801870,
    "leaders": [
     {
      "role": "Coprésidents",
@@ -220,7 +220,7 @@
    "name": "Renaissance",
    "en": "Renaissance",
    "article": "Renaissance (parti)",
-   "revid": 242732555,
+   "revid": 242792214,
    "leaders": [
     {
      "role": "Secrétaire général",
@@ -300,7 +300,7 @@
    "name": "Horizons",
    "en": "Horizons",
    "article": "Horizons",
-   "revid": 242536023,
+   "revid": 242792222,
    "leaders": [
     {
      "role": "Président",
@@ -338,7 +338,7 @@
    "name": "Les Républicains",
    "en": "The Republicans",
    "article": "Les Républicains",
-   "revid": 242691876,
+   "revid": 242779445,
    "leaders": [
     {
      "role": "Président",
