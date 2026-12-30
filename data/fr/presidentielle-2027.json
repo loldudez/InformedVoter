@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-30T06:22+00:00",
+  "updated": "2026-12-30T22:14+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
@@ -32,12 +32,12 @@
     "en": "Marine Tondelier is a candidate (checked) but missing from Wikipedia’s list."
    },
    {
-    "fr": "Nouveau candidat : Pierre Legrand. À vérifier et à ajouter à candidats_2027.py avec sa source.",
-    "en": "New candidate: Pierre Legrand. Check and add to candidats_2027.py with a source."
-   },
-   {
     "fr": "Karim Bouamrane est candidat(e) (vérifié), mais absent(e) de la liste de Wikipédia.",
     "en": "Karim Bouamrane is a candidate (checked) but missing from Wikipedia’s list."
+   },
+   {
+    "fr": "Nouveau candidat : Pierre Legrand. À vérifier et à ajouter à candidats_2027.py avec sa source.",
+    "en": "New candidate: Pierre Legrand. Check and add to candidats_2027.py with a source."
    },
    {
     "fr": "La liste de franceinfo n’a pas pu être lue : pas de double vérification aujourd’hui.",
