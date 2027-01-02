@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2027-01-01T06:59+00:00",
+  "updated": "2027-01-02T06:16+00:00",
   "sources": [
    {
     "title": "Élection présidentielle française de 2027",
@@ -10,7 +10,7 @@
    {
     "title": "Liste de sondages sur l'élection présidentielle française de 2027",
     "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l'élection_présidentielle_française_de_2027",
-    "revid": 242685876
+    "revid": 242913578
    }
   ],
   "windowDays": 30,
@@ -2161,9 +2161,9 @@
       "nicolas-dupont-aignan": 1.5,
       "marine-le-pen": 34.0,
       "eric-zemmour": 2.0,
+      "teddy-riner": 1.5,
       "karim-bouamrane": 0.0,
-      "natacha-polony": 1.0,
-      "teddy-riner": 1.5
+      "natacha-polony": 1.0
      },
      {
       "nathalie-arthaud": 0.5,
@@ -2283,8 +2283,8 @@
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 33.0,
       "eric-zemmour": 3.0,
-      "karim-bouamrane": 0.5,
-      "teddy-riner": 2.0
+      "teddy-riner": 2.0,
+      "karim-bouamrane": 0.5
      }
     ]
    },
@@ -2359,9 +2359,9 @@
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 28.5,
       "eric-zemmour": 2.0,
+      "teddy-riner": 2.0,
       "francois-asselineau": 1.5,
-      "natacha-polony": 2.0,
-      "teddy-riner": 2.0
+      "natacha-polony": 2.0
      }
     ]
    },
@@ -2582,8 +2582,8 @@
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 31.0,
       "eric-zemmour": 3.0,
-      "natacha-polony": 1.5,
-      "teddy-riner": 4.5
+      "teddy-riner": 4.5,
+      "natacha-polony": 1.5
      }
     ]
    },
@@ -2608,8 +2608,8 @@
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 31.0,
       "eric-zemmour": 3.0,
-      "karim-bouamrane": 0.5,
-      "teddy-riner": 4.0
+      "teddy-riner": 4.0,
+      "karim-bouamrane": 0.5
      },
      {
       "nathalie-arthaud": 1.0,
@@ -2739,10 +2739,10 @@
       "nicolas-dupont-aignan": 2.0,
       "marine-le-pen": 27.0,
       "eric-zemmour": 2.0,
+      "teddy-riner": 2.0,
       "francois-asselineau": 1.0,
       "christine-lagarde": 8.0,
       "natacha-polony": 2.5,
-      "teddy-riner": 2.0,
       "francois-ruffin": 1.5
      }
     ]
